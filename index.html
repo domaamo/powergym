@@ -111,6 +111,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid #d81f26;outline-offset
 .barcode-box{text-align:center;padding:24px 16px}
 .barcode-box svg{width:100%;max-width:420px;height:auto}
 .member-no-big{font-size:42px;font-weight:800;letter-spacing:6px;direction:ltr}
+/* Stage 3 — reception screen (big, readable from a step away) */
+.reception-scan input{font-size:26px;font-weight:800;padding:18px;text-align:center;letter-spacing:2px}
+.reception-scan input::placeholder{font-size:17px;font-weight:700;letter-spacing:0}
+.alert-strong{background:#d81f26;color:#ffffff;border-radius:10px;padding:16px;font-weight:800;font-size:18px;margin-top:16px;text-align:center}
+.checkin-ok{background:#fdeaea;border:1px solid #d81f26;border-radius:10px;padding:16px;margin-top:16px;text-align:center}
+.checkin-ok .big{font-size:22px;font-weight:800;color:#a3151c}
+.pay-row{padding:14px 0;border-bottom:1px solid #e6e6e8}
+.pay-row:last-child{border-bottom:0}
+.pay-row .row-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800}
+.pay-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pay-actions .btn{flex:1;min-width:140px}
+.proof-img{max-width:100%;border:1px solid #e6e6e8;border-radius:10px;margin-top:12px}
 /* Banner + toast */
 .banner{background:#17181b;color:#ffffff;text-align:center;padding:10px 16px;font-weight:700;font-size:14px}
 .banner b{color:#ffffff}
@@ -155,6 +167,7 @@ footer.site .logo-foot{height:44px;width:auto;background:#ffffff;border-radius:8
       <p id="footHours">يوميًا من 7 صباحًا حتى 12 منتصف الليل</p>
       <h3 class="mt">تواصل معنا</h3>
       <p id="footPhone">01000000000</p>
+      <p class="mt"><a href="#/reception" style="color:#ffffff;opacity:.75;font-size:13px">دخول الموظفين</a></p>
     </div>
   </div>
 </footer>
@@ -392,6 +405,7 @@ function payStatusText(pay, st){
 function viewAccount(){
   if (!currentUser) return '<div class="card center"><h2>لازم تسجّل دخول الأول</h2><a class="btn mt" href="#/login">تسجيل الدخول</a></div>';
   if (!currentMember) return '<div class="card center"><p>جارٍ تحميل بياناتك…</p></div>';
+  if (staffChecked && currentStaff) return '<div class="card center"><h2>ده حساب موظف</h2><p class="muted">الحساب ده مسجّل كموظف — صفحة «حسابي» للأعضاء بس. روح لشاشة الاستقبال.</p><a class="btn mt" href="#/reception">شاشة الاستقبال</a></div>';
   const m = currentMember, pay = m._pay, st = currentStatus;
   const unread = currentMessages.filter(function(x){ return !x.is_read; }).length;
   let subHtml;
@@ -621,6 +635,12 @@ function render(keepScroll){
     app.innerHTML = viewInbox();
     bindInbox();
   }
+  else if (path === "reception") {
+    app.innerHTML = viewReception();
+    bindReception();
+    if (currentUser && !staffChecked) loadStaff();
+    if (currentUser && currentStaff) { loadPayQueue(); loadRecVisits(); }
+  }
   else if (path === "settings") {
     app.innerHTML = viewSettings();
     bindSettings();
@@ -651,6 +671,11 @@ async function signOut(){
   currentVisits = []; visitsLoaded = false;
   currentMessages = []; messagesLoaded = false;
   pushAsked = false;
+  currentStaff = null; staffChecked = false;
+  recMember = null; recStatus = null; recResult = null; recError = null; recLastNo = "";
+  recPayments = []; recPaymentsLoaded = false; recPaymentsError = null;
+  recVisits = []; recVisitsLoaded = false;
+  recProofOpen = null; recProofUrl = null; recRejectFor = null;
   location.hash = "#/";
   render();
   toast("تم تسجيل الخروج.");
@@ -907,6 +932,289 @@ async function loadCatalog(){
   } catch (e) { /* keep seed fallback, banner already hidden; UI still works */ }
 }
 
+/* ---------------- Stage 3 — reception screen ---------------- */
+/* Staff-only. The browser NEVER decides status / days / sessions:
+   every decision runs in the server functions in stage3-schema.sql
+   (staff_member_status, check_in, confirm_payment, reject_payment).
+   The browser only displays what they return. No member photos are
+   ever shown on this screen — name, number, plan and status only.
+   A barcode scanner acts as a keyboard (number + Enter); the box
+   submits on Enter, no scanner setup / plugin / app. */
+let currentStaff = null, staffChecked = false;
+let recMember = null, recStatus = null, recResult = null, recError = null, recLastNo = "";
+let recPayments = [], recPaymentsLoaded = false, recPaymentsError = null;
+let recVisits = [], recVisitsLoaded = false;
+let recProofOpen = null, recProofUrl = null, recRejectFor = null;
+
+async function loadStaff(){
+  if (!sb || !currentUser) { currentStaff = null; staffChecked = true; return; }
+  const res = await sb.from("staff").select("*").eq("id", currentUser.id).single();
+  currentStaff = res.data || null;
+  staffChecked = true;
+  const h = location.hash || "#/";
+  if (h === "#/reception" || h === "#/account") render(true);
+}
+function staffName(){ return currentStaff && currentStaff.full_name ? currentStaff.full_name : "موظف"; }
+function methodLabel(m){ return {vodafone_cash:"فودافون كاش", instapay:"انستا باي", cash:"كاش في الجيم"}[m] || m || "—"; }
+function focusScan(){ setTimeout(function(){ const i = $("#scanInput"); if (i) i.focus(); }, 50); }
+
+function viewReception(){
+  if (!currentUser) return viewReceptionLogin();
+  if (!staffChecked) return '<div class="card center"><p>جارٍ التحقق من صلاحياتك…</p></div>';
+  if (!currentStaff) return '<section class="block"><div class="card center"><h2>مش حساب موظف</h2><p class="muted">الحساب اللي داخل بيه مش مسجّل كموظف استقبال أو أدمن. لو انت موظف، ادخل بالإيميل الصح، أو كلّم صاحب الجيم.</p><div class="center mt"><button class="btn ghost" id="btnStaffSignOut">تسجيل الخروج</button> <a class="btn mt" href="#/account">رجوع لحسابي</a></div></div></section>';
+  return '<section class="block" id="receptionScreen">' +
+    '<div class="card"><h2>شاشة الاستقبال</h2>' +
+    '<p class="muted">مسجّل دخول كـ <b>' + esc(staffName()) + '</b> (' + esc(currentStaff.role === "admin" ? "أدمن" : "استقبال") + ') — <button class="btn ghost small" id="btnStaffSignOut">تسجيل الخروج</button></p>' +
+    '<form id="scanForm" class="reception-scan mt">' +
+    '<label for="scanInput">رقم العضو</label>' +
+    '<input id="scanInput" type="text" inputmode="numeric" autocomplete="off" placeholder="امسح الباركود أو اكتب الرقم" dir="ltr">' +
+    '<button class="btn block mt" type="submit">تسجيل الزيارة</button>' +
+    '<p class="hint center">الماسح بيكتب الرقم ويدوس Enter لوحده — مفيش أي إعداد للماسح.</p>' +
+    '</form>' +
+    '<div id="scanResult">' + recResultHtml() + '</div>' +
+    '</div>' +
+    '<div class="card mt"><h3>طلبات دفع</h3><button class="btn ghost small" id="btnRefreshQueue">تحديث القائمة</button><div id="payQueue" class="mt">' + payQueueHtml() + '</div></div>' +
+    '<div class="card mt"><h3>آخر الزيارات — النهاردة</h3><div id="recVisits" class="mt">' + recVisitsHtml() + '</div></div>' +
+    '</section>';
+}
+
+function viewReceptionLogin(){
+  return '<section class="block"><form class="auth card" id="staffLoginForm">' +
+    "<h2>دخول الموظفين</h2>" +
+    '<p class="muted">الصفحة دي للاستقبال والإدارة بس. سجّل دخول بإيميل الموظف وكلمة السر.</p>' +
+    '<div id="formError"></div>' +
+    '<label for="sEmail">الإيميل</label><input id="sEmail" type="email" required autocomplete="email">' +
+    '<label for="sPass">كلمة السر</label><input id="sPass" type="password" required autocomplete="current-password">' +
+    '<button class="btn block mt" type="submit">دخول شاشة الاستقبال</button>' +
+    "</form></section>";
+}
+function bindReceptionLogin(){
+  const form = $("#staffLoginForm");
+  if (!form) return;
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+    const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
+    try {
+      if (!CONFIGURED) { showFormError("الداتابيز لسه متوصلتش."); return; }
+      const res = await sb.auth.signInWithPassword({ email: $("#sEmail").value.trim(), password: $("#sPass").value });
+      if (res.error) { showFormError("تعذّر الدخول: " + res.error.message); return; }
+      currentUser = res.data.user;
+      staffChecked = false; currentStaff = null;
+      await loadStaff();
+      if (!currentStaff) showFormError("الحساب ده مش حساب موظف — الصفحة دي للاستقبال والإدارة بس.");
+      else toast("أهلاً " + staffName() + ".");
+      render(true);
+    } finally { btn.disabled = false; }
+  });
+}
+
+function recResultHtml(){
+  if (recError) return '<div class="alert-strong">' + esc(recError) + '</div>';
+  if (recResult && !recResult.ok && !recResult.found) return '<div class="alert-strong">مفيش عضو برقم ' + esc(recLastNo) + ' — اتأكد من الرقم وحاول تاني.</div>';
+  if (!recMember || !recStatus) return '<p class="hint center mt">امسح باركود عضو أو اكتب رقمه فوق — هتظهر بياناته وحالة اشتراكه هنا.</p>';
+  const st = recStatus;
+  const leftLine = st.plan_sessions != null
+    ? "فاضل " + st.sessions_left + " حصة من " + st.plan_sessions
+    : "فاضل " + daysText(st.days_left == null ? 0 : st.days_left);
+  let h = '<div class="card mt" style="border:2px solid #d81f26"><h3>' + esc(st.full_name) + '</h3>' +
+    '<p class="muted">رقم العضو: <b dir="ltr">' + esc(st.member_no) + '</b></p><dl class="mt">' +
+    '<div class="kv"><dt>الباقة</dt><dd>' + esc(st.plan_name || "—") + '</dd></div>' +
+    '<div class="kv"><dt>الحالة</dt><dd>' + statusPill(st.status) + '</dd></div>' +
+    '<div class="kv"><dt>المتبقي</dt><dd>' + esc(leftLine) + '</dd></div>' +
+    '<div class="kv"><dt>ينتهي</dt><dd>' + fmtDate(st.ends_at) + '</dd></div></dl>';
+  if (recResult && recResult.ok) {
+    if (recResult.duplicate) h += '<div class="checkin-ok"><div class="big">متسجّل دخوله قبل كده</div><p>آخر دخول: ' + fmtDateTime(recResult.checked_in_at) + ' — مفيش خصم تاني.</p></div>';
+    else h += '<div class="checkin-ok"><div class="big">تم تسجيل الدخول</div><p>الساعة ' + fmtDateTime(recResult.checked_in_at) + (st.plan_sessions != null ? ' — فاضل ' + recResult.sessions_left + ' حصة.' : '.') + '</p></div>';
+  } else if (recResult && !recResult.ok) {
+    if (st.status === "pending") h += '<div class="alert-strong">الاشتراك لسه متفعلش — لازم تأكيد الدفع الأول من «طلبات دفع» تحت.</div>';
+    else if (st.status === "expired") h += '<div class="alert-strong">الاشتراك خلص — مينفعش يدخل. لازم تجديد.</div>';
+    else if (st.status === "frozen") h += '<div class="alert-strong">الاشتراك مجمّد — مينفعش يدخل.</div>';
+    else if (st.status === "cancelled") h += '<div class="alert-strong">الاشتراك ملغي.</div>';
+    else h += '<div class="alert-strong">العضو ده معندوش اشتراك.</div>';
+  }
+  if (st.status === "active") h += '<button class="btn block mt" id="btnManualCheckin">تسجيل زيارة</button>';
+  h += '</div>';
+  return h;
+}
+function bindScanResult(){
+  const b = $("#btnManualCheckin");
+  if (b && recMember) b.addEventListener("click", function(){ doCheckin(recMember.member_no, "manual"); });
+}
+
+/* Scan / type + Enter = look up AND check in (one server call).
+   The manual button below the member card calls the same function;
+   the 60-second dedup in the server function makes a second attempt
+   harmless. */
+async function doCheckin(memberNo, method){
+  recError = null; recResult = null; recMember = null; recStatus = null; recLastNo = String(memberNo);
+  renderReceptionParts();
+  const res = await sb.rpc("check_in", { p_member_no: memberNo, p_method: method });
+  if (res.error) { recError = "تعذّر الاتصال بالسيرفر: " + res.error.message + " — حدّث الصفحة وحاول تاني."; renderReceptionParts(); focusScan(); return; }
+  const r = res.data || {};
+  if (r.found) {
+    recMember = { member_no: r.member_no, full_name: r.full_name, phone: r.phone };
+    recStatus = r;
+    if (r.ok && !r.duplicate && r.sessions_left != null) recStatus.sessions_left = r.sessions_left;
+  }
+  recResult = r;
+  if (r.ok) loadRecVisits();
+  renderReceptionParts();
+  focusScan();
+}
+
+function payQueueHtml(){
+  if (!recPaymentsLoaded) return '<p class="muted">جارٍ تحميل طلبات الدفع…</p>';
+  if (recPaymentsError) return '<div class="error">تعذّر تحميل طلبات الدفع: ' + esc(recPaymentsError) + '</div>';
+  if (!recPayments.length) return '<p class="muted">مفيش طلبات دفع معلقة دلوقتي.</p>';
+  return recPayments.map(function(p){
+    const m = p.members || {};
+    const pl = p.plans || {};
+    let h = '<div class="pay-row" data-id="' + p.id + '">' +
+      '<div class="row-head"><span>' + esc(m.full_name || "—") + ' — عضو رقم <span dir="ltr">' + esc(m.member_no) + '</span></span><span>' + fmtPrice(p.amount) + '</span></div>' +
+      '<div class="muted">الباقة: ' + esc(pl.name || "—") + ' • ' + methodLabel(p.method) + (p.transaction_number ? ' • رقم العملية: <span dir="ltr">' + esc(p.transaction_number) + '</span>' : ' • من غير رقم عملية') + ' • ' + fmtDateTime(p.created_at) + '</div>' +
+      '<div class="pay-actions">' +
+      (p.proof_url ? '<button class="btn ghost small" data-act="proof" data-id="' + p.id + '" data-path="' + esc(p.proof_url) + '">' + (recProofOpen === p.id ? "إخفاء صورة التحويل" : "عرض صورة التحويل") + '</button>' : '<span class="muted">من غير صورة تحويل</span>') +
+      '<button class="btn small" data-act="confirm" data-id="' + p.id + '">تأكيد الدفع وتفعيل الاشتراك</button>' +
+      '<button class="btn ghost small" data-act="reject" data-id="' + p.id + '">رفض</button>' +
+      '</div>';
+    if (recProofOpen === p.id) {
+      h += recProofUrl ? '<img class="proof-img" src="' + esc(recProofUrl) + '" alt="صورة التحويل">' : '<p class="muted mt">جارٍ تحميل صورة التحويل…</p>';
+    }
+    if (recRejectFor === p.id) {
+      h += '<div class="mt"><label for="rejectReason">سبب الرفض (هيوصل للعضو في البريد الوارد)</label><textarea id="rejectReason" rows="2" placeholder="مثال: صورة التحويل مش واضحة"></textarea><button class="btn block mt" id="btnDoReject">تأكيد الرفض</button></div>';
+    }
+    return h + '</div>';
+  }).join("");
+}
+function bindPayQueue(){
+  document.querySelectorAll("#payQueue [data-act]").forEach(function(btn){
+    btn.addEventListener("click", async function(){
+      const act = btn.getAttribute("data-act");
+      const id = btn.getAttribute("data-id");
+      if (act === "proof") { openProof(id, btn.getAttribute("data-path")); return; }
+      if (act === "confirm") { await confirmPaymentFlow(id, btn); return; }
+      if (act === "reject") {
+        recRejectFor = recRejectFor === id ? null : id;
+        renderReceptionParts();
+      }
+    });
+  });
+  const dr = $("#btnDoReject");
+  if (dr) dr.addEventListener("click", async function(){
+    const reason = ($("#rejectReason").value || "").trim();
+    if (reason.length < 3) { toast("اكتب سبب الرفض الأول."); return; }
+    await rejectPaymentFlow(recRejectFor, reason);
+  });
+}
+async function loadPayQueue(){
+  if (!sb || !currentStaff) return;
+  const res = await sb.from("payments")
+    .select("*, members(full_name, member_no, phone), plans(name)")
+    .eq("status", "pending").order("created_at", { ascending: false });
+  if (res.error) { recPaymentsError = res.error.message; recPaymentsLoaded = true; }
+  else { recPayments = res.data || []; recPaymentsLoaded = true; recPaymentsError = null; }
+  renderReceptionParts();
+}
+/* The payment-proofs bucket is private; the Stage 1 policy already
+   lets staff read any proof, so a signed URL (1 hour) opens it. */
+async function openProof(paymentId, path){
+  if (recProofOpen === paymentId) { recProofOpen = null; recProofUrl = null; renderReceptionParts(); return; }
+  recProofOpen = paymentId; recProofUrl = null; renderReceptionParts();
+  const res = await sb.storage.from("payment-proofs").createSignedUrl(path, 3600);
+  if (res.error) { toast("تعذّر فتح صورة التحويل: " + res.error.message); recProofOpen = null; }
+  else recProofUrl = res.data.signedUrl;
+  renderReceptionParts();
+}
+async function confirmPaymentFlow(id, btn){
+  if (!btn._armed) {
+    btn._armed = true;
+    btn.textContent = "اضغط تاني للتأكيد";
+    setTimeout(function(){ if (btn.isConnected) { btn._armed = false; btn.textContent = "تأكيد الدفع وتفعيل الاشتراك"; } }, 5000);
+    return;
+  }
+  btn.disabled = true;
+  const res = await sb.rpc("confirm_payment", { p_payment_id: id });
+  if (res.error) { toast("تعذّر تأكيد الدفع: " + res.error.message); btn.disabled = false; return; }
+  const r = res.data || {};
+  if (!r.ok) { toast("تعذّر تأكيد الدفع: " + (r.reason || "خطأ غير معروف")); return; }
+  toast("تم تأكيد الدفع وتفعيل اشتراك " + (r.full_name || "") + " (" + (r.plan_name || "") + ").");
+  recRejectFor = null; recProofOpen = null; recProofUrl = null;
+  await loadPayQueue();
+}
+async function rejectPaymentFlow(id, reason){
+  const res = await sb.rpc("reject_payment", { p_payment_id: id, p_reason: reason });
+  if (res.error) { toast("تعذّر رفض الطلب: " + res.error.message); return; }
+  const r = res.data || {};
+  if (!r.ok) { toast("تعذّر رفض الطلب: " + (r.reason || "خطأ غير معروف")); return; }
+  toast("تم رفض الطلب — وصل للعضو سبب الرفض في البريد الوارد.");
+  recRejectFor = null; recProofOpen = null; recProofUrl = null;
+  await loadPayQueue();
+}
+
+async function loadRecVisits(){
+  if (!sb || !currentStaff) return;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const res = await sb.from("visits")
+    .select("*, members(full_name, member_no)")
+    .order("checked_in_at", { ascending: false })
+    .gte("checked_in_at", today.toISOString()).limit(20);
+  recVisits = res.data || [];
+  recVisitsLoaded = true;
+  renderReceptionParts();
+}
+function recVisitsHtml(){
+  if (!recVisitsLoaded) return '<p class="muted">جارٍ تحميل الزيارات…</p>';
+  if (!recVisits.length) return '<p class="muted">لسه مفيش زيارات النهاردة.</p>';
+  return recVisits.map(function(v){
+    const m = v.members || {};
+    return '<div class="visit-row"><span>' + esc(m.full_name || "—") + ' — عضو رقم <b dir="ltr">' + esc(m.member_no) + '</b>' + (v.sessions_deducted ? ' • اتخصم حصة' : '') + '</span><span>' + fmtDateTime(v.checked_in_at) + '</span></div>';
+  }).join("");
+}
+
+function renderReceptionParts(){
+  const sr = $("#scanResult");
+  if (sr) { sr.innerHTML = recResultHtml(); bindScanResult(); }
+  const pq = $("#payQueue");
+  if (pq) { pq.innerHTML = payQueueHtml(); bindPayQueue(); }
+  const rv = $("#recVisits");
+  if (rv) rv.innerHTML = recVisitsHtml();
+}
+function bindReception(){
+  const so = $("#btnStaffSignOut");
+  if (so) so.onclick = signOut;
+  const loginForm = $("#staffLoginForm");
+  if (loginForm) bindReceptionLogin();
+  const scanForm = $("#scanForm");
+  if (scanForm) {
+    scanForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      const input = $("#scanInput");
+      const raw = (input.value || "").trim();
+      if (!/^[0-9]+$/.test(raw)) {
+        recError = "اكتب رقم عضو صحيح (أرقام بس).";
+        recResult = null; recMember = null; recStatus = null;
+        renderReceptionParts(); focusScan(); return;
+      }
+      input.value = "";
+      doCheckin(parseInt(raw, 10), "barcode");
+    });
+    focusScan();
+  }
+  const rq = $("#btnRefreshQueue");
+  if (rq) rq.addEventListener("click", async function(){
+    recPaymentsLoaded = false; recVisitsLoaded = false;
+    renderReceptionParts();
+    await loadPayQueue(); await loadRecVisits();
+  });
+  const scr = $("#receptionScreen");
+  if (scr) scr.addEventListener("click", function(e){
+    const t = e.target;
+    if (!t) return;
+    if (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "BUTTON" || t.tagName === "A" || t.closest("button") || t.closest("a")) return;
+    focusScan();
+  });
+}
+
 /* ---------------- Init ---------------- */
 (async function init(){
   await loadCatalog();
@@ -914,19 +1222,17 @@ async function loadCatalog(){
     const { data } = await sb.auth.getSession();
     currentUser = data.session ? data.session.user : null;
     if (currentUser) {
-      const { data: m } = await sb.from("members").select("*").eq("id", currentUser.id).single();
-      if (m) {
-        // Google avatar: pulled once at Google sign-in (see README).
-        // If the member cleared it, avatar_cleared stays true and we
-        // never re-pull it.
-        currentMember = m;
-        loadMemberStatus();
-      }
+      // Stage 3 fix: loadAccount() (not a bare member query) so the
+      // latest payment row (_pay) is loaded too — the bare query left
+      // "حالة الدفع" as "—" after a page refresh. Also load the staff
+      // row so the reception screen knows this user is staff.
+      await loadAccount();
+      await loadStaff();
     }
     sb.auth.onAuthStateChange(async (_ev, session) => {
       currentUser = session ? session.user : null;
-      if (currentUser) loadMemberStatus();
-      else { currentStatus = null; statusError = false; }
+      if (currentUser) { loadMemberStatus(); loadStaff(); }
+      else { currentStatus = null; statusError = false; currentStaff = null; staffChecked = false; }
       if (currentUser && session.user.app_metadata && session.user.app_metadata.provider === "google") {
         const { data: m } = await sb.from("members").select("avatar_url,avatar_source,avatar_cleared").eq("id", currentUser.id).single();
         const gAvatar = session.user.user_metadata && session.user.user_metadata.avatar_url;
