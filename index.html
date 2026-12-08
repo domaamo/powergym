@@ -288,6 +288,15 @@ footer.site .staff-link{opacity:.75;font-size:13px}
 .stat-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;text-align:center}
 .stat-card .num{font-size:30px;font-weight:800;color:var(--red)}
 .stat-card .lbl{font-weight:700;color:var(--muted)}
+/* Dashboard overview — today at a glance. Phone-first cards: big
+   numbers, whole card is the tap target, no horizontal scrolling. */
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ov-card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 16px;text-decoration:none;color:var(--text);transition:transform .2s ease,border-color .2s ease}
+.ov-card:hover{transform:translateY(-4px);border-color:var(--red)}
+.ov-card:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ov-num{font-size:40px;font-weight:800;line-height:1;color:var(--red)}
+.ov-lbl{font-weight:700;margin-top:8px}
+.ov-link{font-size:13px;color:var(--muted);margin-top:8px}
 #printCard{display:none}
 @media print{
   body *{visibility:hidden !important}
@@ -388,18 +397,18 @@ if (CONFIGURED && window.supabase) {
    only source of truth and these values are never used. Prices are
    never a hard-coded constant in the UI: they come from PLANS. */
 const SEED_PLANS = [
-  {id:"seed-daily", slug:"daily", name:"كل يوم", price:400, duration_days:30, sessions:null, can_freeze:true,  is_popular:true,  sort_order:1, features:["دخول غير محدود كل يوم","كل الأجهزة والكلاسات","تجميد الاشتراك عند السفر"]},
-  {id:"seed-4days", slug:"4days", name:"٤ أيام في الأسبوع", price:350, duration_days:30, sessions:null, can_freeze:true,  is_popular:false, sort_order:2, features:["٤ أيام تمرين في الأسبوع","كل الأجهزة والكلاسات","تجميد الاشتراك عند السفر"]},
-  {id:"seed-3days", slug:"3days", name:"٣ أيام في الأسبوع", price:300, duration_days:30, sessions:null, can_freeze:true,  is_popular:false, sort_order:3, features:["٣ أيام تمرين في الأسبوع","كل الأجهزة والكلاسات","تجميد الاشتراك عند السفر"]},
-  {id:"seed-2days", slug:"2days", name:"يومين في الأسبوع", price:250, duration_days:30, sessions:null, can_freeze:true,  is_popular:false, sort_order:4, features:["يومين تمرين في الأسبوع","كل الأجهزة","تجميد الاشتراك عند السفر"]},
-  {id:"seed-s8", slug:"sessions-8", name:"باقة حصص — ٨ حصص", price:350, duration_days:60, sessions:8,  can_freeze:false, is_popular:false, sort_order:5, features:["٨ حصص تمرين","صالحة لمدة ٦٠ يوم","كل حصة = دخول واحد"]},
-  {id:"seed-s12", slug:"sessions-12", name:"باقة حصص — ١٢ حصة", price:500, duration_days:90, sessions:12, can_freeze:false, is_popular:false, sort_order:6, features:["١٢ حصة تمرين","صالحة لمدة ٩٠ يوم","كل حصة = دخول واحد"]},
-  {id:"seed-coach", slug:"coach-10", name:"باقة كابتن خاص — ١٠ حصص", price:1200, duration_days:60, sessions:10, can_freeze:false, is_popular:false, sort_order:7, features:["١٠ حصص مع كابتن خاص","برنامج تمرين مخصص","متابعة شخصية"]}
+  {id:"seed-daily", slug:"daily", name:"كل يوم", name_en:"Every day", price:400, duration_days:30, sessions:null, can_freeze:true,  is_popular:true,  sort_order:1, features:["دخول غير محدود كل يوم","كل الأجهزة والكلاسات","تجميد الاشتراك عند السفر"], features_en:["Unlimited entry every day","All equipment and classes","Freeze your subscription when travelling"]},
+  {id:"seed-4days", slug:"4days", name:"٤ أيام في الأسبوع", name_en:"4 days a week", price:350, duration_days:30, sessions:null, can_freeze:true,  is_popular:false, sort_order:2, features:["٤ أيام تمرين في الأسبوع","كل الأجهزة والكلاسات","تجميد الاشتراك عند السفر"], features_en:["4 training days a week","All equipment and classes","Freeze your subscription when travelling"]},
+  {id:"seed-3days", slug:"3days", name:"٣ أيام في الأسبوع", name_en:"3 days a week", price:300, duration_days:30, sessions:null, can_freeze:true,  is_popular:false, sort_order:3, features:["٣ أيام تمرين في الأسبوع","كل الأجهزة والكلاسات","تجميد الاشتراك عند السفر"], features_en:["3 training days a week","All equipment and classes","Freeze your subscription when travelling"]},
+  {id:"seed-2days", slug:"2days", name:"يومين في الأسبوع", name_en:"2 days a week", price:250, duration_days:30, sessions:null, can_freeze:true,  is_popular:false, sort_order:4, features:["يومين تمرين في الأسبوع","كل الأجهزة","تجميد الاشتراك عند السفر"], features_en:["2 training days a week","All equipment","Freeze your subscription when travelling"]},
+  {id:"seed-s8", slug:"sessions-8", name:"باقة حصص — ٨ حصص", name_en:"Sessions pack — 8 sessions", price:350, duration_days:60, sessions:8,  can_freeze:false, is_popular:false, sort_order:5, features:["٨ حصص تمرين","صالحة لمدة ٦٠ يوم","كل حصة = دخول واحد"], features_en:["8 training sessions","Valid for 60 days","Each session = one entry"]},
+  {id:"seed-s12", slug:"sessions-12", name:"باقة حصص — ١٢ حصة", name_en:"Sessions pack — 12 sessions", price:500, duration_days:90, sessions:12, can_freeze:false, is_popular:false, sort_order:6, features:["١٢ حصة تمرين","صالحة لمدة ٩٠ يوم","كل حصة = دخول واحد"], features_en:["12 training sessions","Valid for 90 days","Each session = one entry"]},
+  {id:"seed-coach", slug:"coach-10", name:"باقة كابتن خاص — ١٠ حصص", name_en:"Private coach — 10 sessions", price:1200, duration_days:60, sessions:10, can_freeze:false, is_popular:false, sort_order:7, features:["١٠ حصص مع كابتن خاص","برنامج تمرين مخصص","متابعة شخصية"], features_en:["10 sessions with a private coach","Personal training program","One-to-one follow-up"]}
 ];
 const SEED_SETTINGS = {
-  gym_name:"Power Gym", phone:"01000000000", address:"المحلة الكبرى، الغربية",
-  working_hours:"يوميًا من 7 صباحًا حتى 12 منتصف الليل",
-  prices_text:"الباقات تبدأ من 250 ج.م في الشهر"
+  gym_name:"Power Gym", phone:"01000000000", address:"المحلة الكبرى، الغربية", address_en:"El Mahalla El Kubra, Gharbia",
+  working_hours:"يوميًا من 7 صباحًا حتى 12 منتصف الليل", working_hours_en:"Daily from 7 AM to 12 midnight",
+  prices_text:"الباقات تبدأ من 250 ج.م في الشهر", prices_text_en:"Plans start from 250 EGP per month"
 };
 let PLANS = SEED_PLANS.slice();
 let SETTINGS = Object.assign({}, SEED_SETTINGS);
@@ -418,9 +427,44 @@ function planMeta(p){
   parts.push(p.can_freeze ? t("canFreeze") : t("noFreeze"));
   return parts.join(" • ");
 }
+/* ---- Bilingual database content (stage6-schema.sql) ----
+   Plans and settings carry Arabic + English columns (name_en,
+   features_en, address_en, working_hours_en, prices_text_en).
+   EN is used only when it exists and is not blank; otherwise the
+   Arabic value is the fallback, so nothing ever disappears before
+   the English fields are filled in (or before stage6-schema.sql
+   is run — the columns are simply absent then, same fallback). */
+function dbText(ar, en){
+  if (LANG === "en" && en != null && String(en).trim() !== "") return en;
+  return ar == null ? "" : ar;
+}
+function planName(p){ return dbText(p && p.name, p && p.name_en); }
+function planFeatures(p){
+  const f = (LANG === "en" && Array.isArray(p && p.features_en) && p.features_en.length) ? p.features_en : (p && p.features);
+  return Array.isArray(f) ? f : [];
+}
+/* Plan name that came back from a server function (plan_name only,
+   no *_en columns there): look the plan up in the loaded catalogue
+   by its Arabic name and use its English name in EN mode. Falls
+   back to the Arabic name when the plan is not in PLANS (a stopped
+   plan is not in the public catalogue, or stage6 not run yet). */
+function planNameByAr(arName){
+  if (!arName) return "";
+  if (LANG !== "en") return arName;
+  const p = PLANS.find(function(x){ return x.name === arName; });
+  return p ? planName(p) : arName;
+}
+/* Status object from member_status / staff_member_status: it
+   carries plan_id AND plan_name, so prefer the exact catalogue
+   match by id, then the name lookup. */
+function planNameOf(st){
+  if (!st) return "";
+  if (st.plan_id) { const p = planById(st.plan_id); if (p) return planName(p); }
+  return planNameByAr(st.plan_name);
+}
 function avatarHtml(member, size){
   const url = member && member.avatar_url;
-  const letter = member && member.full_name ? member.full_name.trim().charAt(0) : "؟";
+  const letter = member && member.full_name ? member.full_name.trim().charAt(0) : (LANG === "en" ? "?" : "؟");
   const st = size ? ' style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size/2.4) + 'px"' : "";
   if (url) return '<span class="avatar-circle"' + st + '><img src="' + esc(url) + '" alt="" onerror="this.parentElement.textContent=\'' + esc(letter) + '\'"></span>';
   return '<span class="avatar-circle"' + st + '>' + esc(letter) + '</span>';
@@ -600,7 +644,11 @@ ar: {
   sessionDeductedFull:" • اتخصم حصة",
   genericErr:"خطأ غير معروف",
   dashTitle:"الداشبورد", dashAdminOnly:"إدارة الباقات للأدمن بس.",
-  tabMembers:"الأعضاء", tabAlerts:"التنبيهات", tabReports:"التقارير", tabMessages:"رسايل", tabPlans:"الباقات",
+  tabMembers:"الأعضاء", tabAlerts:"التنبيهات", tabReports:"التقارير", tabMessages:"رسايل", tabPlans:"الباقات", tabOverview:"نظرة اليوم",
+  ovTitle:"نظرة اليوم", ovSub:"أرقام النهاردة — اضغط على أي رقم يفتح القايمة بتاعته.",
+  ovActive:"أعضاء نشطين", ovExpiring:"اشتراكات تخلص الأسبوع ده", ovLowSessions:"حصصهم قليلة",
+  ovPendingPays:"مدفوعات مستنية التأكيد", ovVisitsToday:"دخلوا النهاردة",
+  ovOpen:"عرض القايمة ←", ovRefresh:"تحديث الأرقام", ovLoading:"جارٍ تحميل أرقام النهاردة…", ovPartial:"بعض الأرقام مش ظاهرة — حدّث الصفحة أو جرّب تاني.",
   addMember:"إضافة عضو جديد",
   memberAdded:"تمت إضافة {name} — عضو رقم {no}.",
   addMemberHint:"العضو المضاف يدويًا مالوش حساب دخول أونلاين — رقمه بيتسجل من الاستقبال، وتقدر تطبع الكارت من صفحة العضو بعد الحفظ.",
@@ -834,7 +882,11 @@ en: {
   sessionDeductedFull:" • Session deducted",
   genericErr:"Unknown error",
   dashTitle:"Dashboard", dashAdminOnly:"Plans management is for admins only.",
-  tabMembers:"Members", tabAlerts:"Alerts", tabReports:"Reports", tabMessages:"Messages", tabPlans:"Plans",
+  tabMembers:"Members", tabAlerts:"Alerts", tabReports:"Reports", tabMessages:"Messages", tabPlans:"Plans", tabOverview:"Today",
+  ovTitle:"Today at a glance", ovSub:"Today's numbers — tap any number to open its list.",
+  ovActive:"Active members", ovExpiring:"Expiring this week", ovLowSessions:"Low on sessions",
+  ovPendingPays:"Payments waiting", ovVisitsToday:"Checked in today",
+  ovOpen:"View list →", ovRefresh:"Refresh numbers", ovLoading:"Loading today's numbers…", ovPartial:"Some numbers could not load — refresh or try again.",
   addMember:"Add a new member",
   memberAdded:"Added {name} — member no. {no}.",
   addMemberHint:"A member added by hand has no online login — their number is recorded at reception, and you can print their card from the member page after saving.",
@@ -1013,8 +1065,8 @@ function renderNav(){
   const soM = $("#navSignOutM");
   if (soM) soM.onclick = signOut;
   $("#footPhone").textContent = SETTINGS.phone;
-  $("#footHours").textContent = SETTINGS.working_hours;
-  $("#footInfo").textContent = SETTINGS.address;
+  $("#footHours").textContent = dbText(SETTINGS.working_hours, SETTINGS.working_hours_en);
+  $("#footInfo").textContent = dbText(SETTINGS.address, SETTINGS.address_en);
   applyStaticI18n();
   updateToggles();
 }
@@ -1022,10 +1074,10 @@ function renderNav(){
 function planCard(p){
   return '<article class="card plan-card reveal' + (p.is_popular ? " popular" : "") + '">' +
     (p.is_popular ? '<span class="badge-pop">' + t("popular") + '</span>' : "") +
-    "<h3>" + esc(p.name) + "</h3>" +
+    "<h3>" + esc(planName(p)) + "</h3>" +
     '<div class="plan-price">' + fmtPrice(p.price) + ' <small>' + (p.sessions ? t("perSessions", { n: p.sessions }) : t("perMonth")) + "</small></div>" +
     '<div class="plan-meta">' + esc(planMeta(p)) + "</div>" +
-    '<ul class="plan-feats">' + p.features.map(f => "<li>" + esc(f) + "</li>").join("") + "</ul>" +
+    '<ul class="plan-feats">' + planFeatures(p).map(f => "<li>" + esc(f) + "</li>").join("") + "</ul>" +
     '<a class="btn block" href="#/signup?plan=' + encodeURIComponent(p.id) + '">' + t("subscribe") + '</a>' +
     ' <a class="btn ghost block mt" href="#/plan/' + encodeURIComponent(p.id) + '">' + t("details") + '</a>' +
     "</article>";
@@ -1042,7 +1094,7 @@ function viewHome(){
     '<span class="line"><span class="line-in l2 accent">' + t("heroH1b") + '</span></span></h1>' +
     '<p class="sub">' + t("heroSub") + '</p>' +
     '<div class="cta-row"><a class="btn" href="#/plans">' + t("heroCtaPlans") + '</a><a class="btn light-ghost" href="#/signup">' + t("heroCtaJoin") + '</a></div>' +
-    '<div class="hero-strip">' + t("heroHours") + ' <span>' + esc(SETTINGS.working_hours) + '</span> &nbsp;•&nbsp; ' + t("heroContact") + ' <span dir="ltr">' + esc(SETTINGS.phone) + '</span></div>' +
+    '<div class="hero-strip">' + t("heroHours") + ' <span>' + esc(dbText(SETTINGS.working_hours, SETTINGS.working_hours_en)) + '</span> &nbsp;•&nbsp; ' + t("heroContact") + ' <span dir="ltr">' + esc(SETTINGS.phone) + '</span></div>' +
     '</div></section>' +
     '<div class="marquee" aria-hidden="true"><div class="mq-track">' +
     '<span>POWER GYM <i>•</i> TRAIN LIKE A WARRIOR <i>•</i> </span>' +
@@ -1072,8 +1124,8 @@ function viewHome(){
     '<section class="block reveal" id="about"><div class="sec-rule"></div><div class="sec-kicker">' + t("aboutKicker") + '</div><h2>' + t("aboutTitle") + '</h2>' +
     '<div class="about-grid"><div><p>' + t("aboutText") + '</p></div>' +
     '<div class="info-card"><dl>' +
-    '<div class="kv"><dt>' + t("aboutHoursH") + '</dt><dd>' + esc(SETTINGS.working_hours) + '</dd></div>' +
-    '<div class="kv"><dt>' + t("aboutAddrH") + '</dt><dd>' + esc(SETTINGS.address) + '</dd></div>' +
+    '<div class="kv"><dt>' + t("aboutHoursH") + '</dt><dd>' + esc(dbText(SETTINGS.working_hours, SETTINGS.working_hours_en)) + '</dd></div>' +
+    '<div class="kv"><dt>' + t("aboutAddrH") + '</dt><dd>' + esc(dbText(SETTINGS.address, SETTINGS.address_en)) + '</dd></div>' +
     '<div class="kv"><dt>' + t("aboutPhoneH") + '</dt><dd><a href="tel:' + esc(SETTINGS.phone) + '" dir="ltr">' + esc(SETTINGS.phone) + '</a></dd></div>' +
     '</dl></div></div></section>';
 }
@@ -1088,10 +1140,10 @@ function viewPlanDetail(id){
   if (!p) return '<div class="card center"><h2>' + t("planNotFound") + '</h2><p class="muted">' + t("planNotFoundSub") + '</p><a class="btn mt" href="#/plans">' + t("plansAll") + '</a></div>';
   return '<section class="block"><div class="card">' +
     (p.is_popular ? '<span class="status-pill">' + t("popular") + '</span>' : "") +
-    "<h2>" + esc(p.name) + "</h2>" +
+    "<h2>" + esc(planName(p)) + "</h2>" +
     '<div class="plan-price">' + fmtPrice(p.price) + "</div>" +
     '<div class="plan-meta">' + esc(planMeta(p)) + "</div>" +
-    '<ul class="plan-feats">' + p.features.map(f => "<li>" + esc(f) + "</li>").join("") + "</ul>" +
+    '<ul class="plan-feats">' + planFeatures(p).map(f => "<li>" + esc(f) + "</li>").join("") + "</ul>" +
     '<a class="btn block" href="#/signup?plan=' + encodeURIComponent(p.id) + '">' + t("subscribeThis") + '</a>' +
     ' <a class="btn ghost block mt" href="#/plans">' + t("backToPlans") + '</a>' +
     "</div></section>";
@@ -1104,7 +1156,7 @@ function googleButtonHtml(){
 
 function viewSignup(planId){
   const p = planId ? planById(planId) : null;
-  const opts = PLANS.map(pl => '<option value="' + esc(pl.id) + '"' + (p && pl.id === p.id ? " selected" : "") + ">" + esc(pl.name) + " — " + fmtPrice(pl.price) + "</option>").join("");
+  const opts = PLANS.map(pl => '<option value="' + esc(pl.id) + '"' + (p && pl.id === p.id ? " selected" : "") + ">" + esc(planName(pl)) + " — " + fmtPrice(pl.price) + "</option>").join("");
   return '<section class="block"><form class="auth card" id="signupForm">' +
     "<h2>" + t("signupTitle") + "</h2>" +
     '<p class="muted">' + t("signupIntro") + '</p>' +
@@ -1206,7 +1258,7 @@ function viewAccount(){
       ? t("sessionsLeftOf", { left: st.sessions_left, total: st.plan_sessions })
       : t("daysLeft", { days: daysText(st.days_left == null ? 0 : st.days_left) });
     subHtml = '<dl>' +
-      '<div class="kv"><dt>' + t("subPlan") + '</dt><dd>' + esc(st.plan_name || "—") + '</dd></div>' +
+      '<div class="kv"><dt>' + t("subPlan") + '</dt><dd>' + esc(planNameOf(st) || "—") + '</dd></div>' +
       '<div class="kv"><dt>' + t("subStatus") + '</dt><dd>' + statusPill(st.status) + '</dd></div>' +
       '<div class="kv"><dt>' + t("subStarted") + '</dt><dd>' + fmtDate(st.started_at) + '</dd></div>' +
       '<div class="kv"><dt>' + t("subEnds") + '</dt><dd>' + fmtDate(st.ends_at) + '</dd></div>' +
@@ -1439,11 +1491,12 @@ function render(keepScroll){
       if (currentUser && !staffChecked) loadStaff();
       if (currentUser && currentStaff && ((!dashMemberLoaded && !dashMemberLoading) || dashMemberNo !== dashNo)) loadDashMember(dashNo);
     } else {
-      const dashTab = seg[1] || "members";
+      const dashTab = seg[1] || "overview";
       app.innerHTML = viewDashboard(dashTab);
       bindDashboard(dashTab);
       if (currentUser && !staffChecked) loadStaff();
       if (currentUser && currentStaff) {
+        if (dashTab === "overview" && !dashOv.loaded && !dashOv.loading) loadDashOverview();
         if (dashTab === "members" && !dashMembersLoaded && !dashMembersLoading) loadDashMembers(false);
         if (dashTab === "alerts" && !dashAlertsLoaded && !dashAlertsLoading) loadDashAlerts();
         if (dashTab === "reports" && !dashReportsLoaded && !dashReportsLoading) loadDashReports();
@@ -1843,7 +1896,7 @@ function recResultHtml(){
     : t("daysLeft", { days: daysText(st.days_left == null ? 0 : st.days_left) });
   let h = '<div class="card mt" style="border:2px solid #d81f26"><h3>' + esc(st.full_name) + '</h3>' +
     '<p class="muted">' + t("memberNoColon") + '<b dir="ltr">' + esc(st.member_no) + '</b></p><dl class="mt">' +
-    '<div class="kv"><dt>' + t("subPlan") + '</dt><dd>' + esc(st.plan_name || "—") + '</dd></div>' +
+    '<div class="kv"><dt>' + t("subPlan") + '</dt><dd>' + esc(planNameOf(st) || "—") + '</dd></div>' +
     '<div class="kv"><dt>' + t("subStatus") + '</dt><dd>' + statusPill(st.status) + '</dd></div>' +
     '<div class="kv"><dt>' + t("subLeft") + '</dt><dd>' + esc(leftLine) + '</dd></div>' +
     '<div class="kv"><dt>' + t("subEnds") + '</dt><dd>' + fmtDate(st.ends_at) + '</dd></div></dl>';
@@ -1896,7 +1949,7 @@ function payQueueHtml(){
     const pl = p.plans || {};
     let h = '<div class="pay-row" data-id="' + p.id + '">' +
       '<div class="row-head"><span>' + esc(m.full_name || "—") + ' — ' + t("memberNoShort") + '<span dir="ltr">' + esc(m.member_no) + '</span></span><span>' + fmtPrice(p.amount) + '</span></div>' +
-      '<div class="muted">' + t("planL") + '' + esc(pl.name || "—") + ' • ' + methodLabel(p.method) + (p.transaction_number ? ' ' + t("txnL") + '<span dir="ltr">' + esc(p.transaction_number) + '</span>' : ' ' + t("noTxn") + '') + ' • ' + fmtDateTime(p.created_at) + '</div>' +
+      '<div class="muted">' + t("planL") + '' + esc(planName(pl) || "—") + ' • ' + methodLabel(p.method) + (p.transaction_number ? ' ' + t("txnL") + '<span dir="ltr">' + esc(p.transaction_number) + '</span>' : ' ' + t("noTxn") + '') + ' • ' + fmtDateTime(p.created_at) + '</div>' +
       '<div class="pay-actions">' +
       (p.proof_url ? '<button class="btn ghost small" data-act="proof" data-id="' + p.id + '" data-path="' + esc(p.proof_url) + '">' + (recProofOpen === p.id ? t("hideProof") : t("showProof")) + '</button>' : '<span class="muted">' + t("noProof") + '</span>') +
       '<button class="btn small" data-act="confirm" data-id="' + p.id + '">' + t("confirmPay") + '</button>' +
@@ -1934,7 +1987,7 @@ function bindPayQueue(){
 async function loadPayQueue(){
   if (!sb || !currentStaff) return;
   const res = await sb.from("payments")
-    .select("*, members(full_name, member_no, phone), plans(name)")
+    .select("*, members(full_name, member_no, phone), plans(name, name_en)")
     .eq("status", "pending").order("created_at", { ascending: false });
   if (res.error) { recPaymentsError = res.error.message; recPaymentsLoaded = true; }
   else { recPayments = res.data || []; recPaymentsLoaded = true; recPaymentsError = null; }
@@ -1962,7 +2015,7 @@ async function confirmPaymentFlow(id, btn){
   if (res.error) { toast("" + t("errConfirmPayPrefix") + "" + res.error.message); btn.disabled = false; return; }
   const r = res.data || {};
   if (!r.ok) { toast("" + t("errConfirmPayPrefix") + "" + (r.reason || t("genericErr"))); return; }
-  toast(t("payConfirmedName", { name: r.full_name || "", plan: r.plan_name || "" }));
+  toast(t("payConfirmedName", { name: r.full_name || "", plan: planNameByAr(r.plan_name) }));
   recRejectFor = null; recProofOpen = null; recProofUrl = null;
   await loadPayQueue();
 }
@@ -2060,6 +2113,14 @@ let dashPlans = [], dashPlansLoaded = false, dashPlansLoading = false;
 let dashMember = null, dashMemberVisits = [], dashMemberPayments = [], dashMemberLoaded = false, dashMemberLoading = false, dashMemberError = null, dashMemberNo = null;
 let dashPlanEdit = null; /* null = list, "new" = new plan, plan object = editing */
 let dashMsgResolved = null; /* {member_id, full_name, member_no} for one-member messages */
+/* ---- Dashboard overview (today at a glance) ----
+   One object holds the five numbers; it is filled by
+   loadDashOverview() from the EXISTING server calls only
+   (staff_reports, staff_alerts, plus a plain pending-payments
+   count) — no new RPC was needed, so there is no extra SQL to run.
+   A failed source leaves its cards showing "—" and sets partial,
+   so the overview degrades instead of breaking. */
+let dashOv = { active: null, expiring: null, lowSessions: null, pending: null, visits: null, loaded: false, loading: false, partial: false };
 
 function isAdmin(){ return !!(currentStaff && currentStaff.role === "admin"); }
 function waLink(phone, text){
@@ -2079,13 +2140,14 @@ function viewDashboard(tab){
   if (gate) return gate;
   const admin = isAdmin();
   tab = tab || "members";
-  const tabs = [["members", t("tabMembers")], ["alerts", t("tabAlerts")], ["reports", t("tabReports")], ["messages", t("tabMessages")]];
+  const tabs = [["overview", t("tabOverview")], ["members", t("tabMembers")], ["alerts", t("tabAlerts")], ["reports", t("tabReports")], ["messages", t("tabMessages")]];
   if (admin) tabs.push(["plans", t("tabPlans")]);
   const tabsHtml = tabs.map(function(t){
     return '<a href="#/dashboard/' + t[0] + '" class="' + (tab === t[0] ? "active" : "") + '">' + t[1] + '</a>';
   }).join("");
   let body = "";
-  if (tab === "members") body = dashMembersHtml();
+  if (tab === "overview") body = dashOverviewHtml();
+  else if (tab === "members") body = dashMembersHtml();
   else if (tab === "alerts") body = dashAlertsHtml();
   else if (tab === "reports") body = dashReportsHtml();
   else if (tab === "messages") body = dashMessagesHtml();
@@ -2101,10 +2163,86 @@ function bindDashboard(tab){
   if (lf) { bindReceptionLogin(); return; }
   const so = $("#btnStaffSignOut");
   if (so) so.onclick = signOut;
-  tab = tab || "members";
-  if (tab === "members") bindDashMembers();
+  tab = tab || "overview";
+  if (tab === "overview") bindDashOverview();
+  else if (tab === "members") bindDashMembers();
   else if (tab === "messages") bindDashMessages();
   else if (tab === "plans" && isAdmin()) bindDashPlans();
+}
+
+/* ---- Overview — today at a glance (first screen of the dashboard) ----
+   Five numbers, each a link into the list behind it:
+   active members → members tab; expiring this week (days_left ≤ 7)
+   and low on sessions (sessions_left ≤ 2) → alerts tab (both are
+   counted from the staff_alerts() rows, so no new RPC); payments
+   waiting → reception payment queue; check-ins today → reception
+   visits. staff_reports() supplies active members + today's visits.
+   All three calls share state with their tabs, so opening a tab
+   afterwards does not re-fetch. */
+async function loadDashOverview(){
+  if (!sb || !currentStaff) return;
+  if (dashOv.loading) return;
+  dashOv.loading = true; dashOv.partial = false;
+  const r = await sb.rpc("staff_reports");
+  const a = await sb.rpc("staff_alerts");
+  const p = await sb.from("payments").select("id").eq("status", "pending");
+  dashOv.loading = false;
+  if (!r.error && r.data) {
+    dashReports = r.data; dashReportsLoaded = true;
+    dashOv.active = r.data.active_members; dashOv.visits = r.data.visits_today;
+  } else dashOv.partial = true;
+  if (!a.error) {
+    dashAlerts = a.data || []; dashAlertsLoaded = true;
+    dashOv.expiring = dashAlerts.filter(function(x){ return x.days_left != null && x.days_left <= 7; }).length;
+    dashOv.lowSessions = dashAlerts.filter(function(x){ return x.plan_sessions != null && x.sessions_left != null && x.sessions_left <= 2; }).length;
+  } else { dashAlertsError = a.error.message; dashOv.partial = true; }
+  if (!p.error) dashOv.pending = (p.data || []).length;
+  else dashOv.partial = true;
+  dashOv.loaded = true;
+  if ((location.hash || "#/") === "#/dashboard" || (location.hash || "#/").indexOf("#/dashboard/overview") === 0) render(true);
+}
+function dashOverviewHtml(){
+  if (!dashOv.loaded) return '<div class="card"><p class="muted">' + t("ovLoading") + '</p></div>';
+  const card = function(href, n, lbl){
+    return '<a class="ov-card" href="' + href + '">' +
+      '<div class="ov-num" data-n="' + (n == null ? "" : n) + '">' + (n == null ? "—" : "0") + '</div>' +
+      '<div class="ov-lbl">' + lbl + '</div>' +
+      '<div class="ov-link">' + t("ovOpen") + '</div></a>';
+  };
+  return '<div class="card"><h3>' + t("ovTitle") + '</h3><p class="muted">' + t("ovSub") + '</p>' +
+    '<div class="ov-grid mt">' +
+    card("#/dashboard/members", dashOv.active, t("ovActive")) +
+    card("#/dashboard/alerts", dashOv.expiring, t("ovExpiring")) +
+    card("#/dashboard/alerts", dashOv.lowSessions, t("ovLowSessions")) +
+    card("#/reception", dashOv.pending, t("ovPendingPays")) +
+    card("#/reception", dashOv.visits, t("ovVisitsToday")) +
+    '</div>' +
+    (dashOv.partial ? '<p class="hint mt">' + t("ovPartial") + '</p>' : "") +
+    '<button class="btn ghost mt" id="btnOvRefresh">' + t("ovRefresh") + '</button></div>';
+}
+function bindDashOverview(){
+  const b = $("#btnOvRefresh");
+  if (b) b.onclick = function(){ dashOv.loaded = false; loadDashOverview(); render(true); };
+  animateOvNumbers();
+}
+/* Quiet motion only: numbers count up once over ~0.7 s when the
+   overview opens. prefers-reduced-motion (or a 0) sets the final
+   number at once — nothing flickers, nothing re-animates on scroll. */
+function animateOvNumbers(){
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".ov-num[data-n]").forEach(function(el){
+    const raw = el.getAttribute("data-n");
+    if (raw === "" || raw == null) return; /* "—" card: nothing to count */
+    const target = Number(raw) || 0;
+    if (reduced || target === 0) { el.textContent = target.toLocaleString("en-US"); return; }
+    const start = performance.now(), dur = 700;
+    const step = function(now){
+      const k = Math.min(1, (now - start) / dur);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3))).toLocaleString("en-US");
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
 }
 
 /* ---- Members list ---- */
@@ -2129,7 +2267,7 @@ function dashMembersHtml(){
     '<form id="addMemberForm">' +
     '<label for="amName">' + t("fName") + '</label><input id="amName" type="text" placeholder="' + t("fNamePh") + '" required>' +
     '<label for="amPhone">' + t("fPhone") + '</label><input id="amPhone" type="tel" placeholder="01xxxxxxxxx" inputmode="numeric" required>' +
-    '<label for="amPlan">' + t("fPlan") + '</label><select id="amPlan">' + PLANS.map(function(pl){ return '<option value="' + esc(pl.id) + '">' + esc(pl.name) + ' — ' + fmtPrice(pl.price) + '</option>'; }).join("") + '</select>' +
+    '<label for="amPlan">' + t("fPlan") + '</label><select id="amPlan">' + PLANS.map(function(pl){ return '<option value="' + esc(pl.id) + '">' + esc(planName(pl)) + ' — ' + fmtPrice(pl.price) + '</option>'; }).join("") + '</select>' +
     '<label>' + t("payMethod") + '</label><div class="radio-row">' +
     '<label class="radio-pill"><input type="radio" name="amMethod" value="vodafone_cash" checked> ' + t("methodVc") + '</label>' +
     '<label class="radio-pill"><input type="radio" name="amMethod" value="instapay"> ' + t("methodIp") + '</label>' +
@@ -2153,7 +2291,7 @@ function dashMembersHtml(){
         '<div class="row1">' + avatarHtml({ full_name: m.full_name, avatar_url: m.avatar_url }, 56) +
         '<div class="meta"><div class="name">' + esc(m.full_name) + '</div>' +
         '<div class="muted">' + t("memberNoShort") + '<b dir="ltr">' + m.member_no + '</b> • <span dir="ltr">' + esc(m.phone || "") + '</span></div>' +
-        '<div class="mt">' + (m.plan_name ? esc(m.plan_name) + ' ' : '' + t("noSub") + '') + statusPill(m.status) + '</div>' +
+        '<div class="mt">' + (m.plan_name ? esc(planNameByAr(m.plan_name)) + ' ' : '' + t("noSub") + '') + statusPill(m.status) + '</div>' +
         '</div></div></a>';
     }).join("");
     if (dashMembers.length < dashMembersTotal) h += '<button class="btn ghost block mt" id="btnMoreMembers">' + t("moreMembers") + '</button>';
@@ -2212,7 +2350,7 @@ async function loadDashMember(no){
   const mr = await sb.from("members").select("avatar_url, created_at").eq("id", info.member_id).single();
   if (mr.data) { dashMember.avatar_url = mr.data.avatar_url; dashMember.member_created_at = mr.data.created_at; }
   const v = await sb.from("visits").select("*").eq("member_id", info.member_id).order("checked_in_at", { ascending: false }).limit(20);
-  const p = await sb.from("payments").select("*, plans(name)").eq("member_id", info.member_id).order("created_at", { ascending: false });
+  const p = await sb.from("payments").select("*, plans(name, name_en)").eq("member_id", info.member_id).order("created_at", { ascending: false });
   dashMemberVisits = v.data || [];
   dashMemberPayments = p.data || [];
   dashMemberLoaded = true; dashMemberLoading = false;
@@ -2224,7 +2362,7 @@ function dashSubCardHtml(st){
     ? t("sessionsLeftOf", { left: st.sessions_left, total: st.plan_sessions })
     : t("daysLeft", { days: daysText(st.days_left == null ? 0 : st.days_left) });
   return '<dl>' +
-    '<div class="kv"><dt>' + t("subPlan") + '</dt><dd>' + esc(st.plan_name || "—") + '</dd></div>' +
+    '<div class="kv"><dt>' + t("subPlan") + '</dt><dd>' + esc(planNameOf(st) || "—") + '</dd></div>' +
     '<div class="kv"><dt>' + t("subStatus") + '</dt><dd>' + statusPill(st.status) + '</dd></div>' +
     '<div class="kv"><dt>' + t("subStarted") + '</dt><dd>' + fmtDate(st.started_at) + '</dd></div>' +
     '<div class="kv"><dt>' + t("subEnds") + '</dt><dd>' + fmtDate(st.ends_at) + '</dd></div>' +
@@ -2234,12 +2372,12 @@ function dashSubCardHtml(st){
 function viewDashMember(no){
   const gate = dashGateHtml();
   if (gate) return gate;
-  if (!dashMemberLoaded) return '<div class="card center"><p>' + t("loadingDashMember") + '</p><a class="btn ghost mt" href="#/dashboard">' + t("backToMembers") + '</a></div>';
-  if (dashMemberError === "not_found") return '<div class="card center"><h2>' + t("noMemberDash") + '</h2><a class="btn mt" href="#/dashboard">' + t("backToMembers") + '</a></div>';
-  if (dashMemberError) return '<div class="card center"><div class="error">' + t("errDashMemberPrefix") + '' + esc(dashMemberError) + '</div><a class="btn ghost mt" href="#/dashboard">' + t("backToMembers") + '</a></div>';
+  if (!dashMemberLoaded) return '<div class="card center"><p>' + t("loadingDashMember") + '</p><a class="btn ghost mt" href="#/dashboard/members">' + t("backToMembers") + '</a></div>';
+  if (dashMemberError === "not_found") return '<div class="card center"><h2>' + t("noMemberDash") + '</h2><a class="btn mt" href="#/dashboard/members">' + t("backToMembers") + '</a></div>';
+  if (dashMemberError) return '<div class="card center"><div class="error">' + t("errDashMemberPrefix") + '' + esc(dashMemberError) + '</div><a class="btn ghost mt" href="#/dashboard/members">' + t("backToMembers") + '</a></div>';
   const st = dashMember;
   const pending = dashMemberPayments.filter(function(p){ return p.status === "pending"; });
-  const renewOpts = PLANS.map(function(pl){ return '<option value="' + esc(pl.id) + '">' + esc(pl.name) + ' — ' + fmtPrice(pl.price) + '</option>'; }).join("");
+  const renewOpts = PLANS.map(function(pl){ return '<option value="' + esc(pl.id) + '">' + esc(planName(pl)) + ' — ' + fmtPrice(pl.price) + '</option>'; }).join("");
   let h = '<section class="block"><div class="card">' +
     '<div class="avatar-row">' + avatarHtml({ full_name: st.full_name, avatar_url: st.avatar_url }, 84) +
     '<div><h2>' + esc(st.full_name) + '</h2><p class="muted">' + t("memberNoColon") + '<b dir="ltr">' + esc(st.member_no) + '</b> &nbsp;•&nbsp; <span dir="ltr">' + esc(st.phone || "") + '</span>' + (st.member_created_at ? ' &nbsp;•&nbsp; ' + t("memberSince") + '' + fmtDate(st.member_created_at) : '') + '</p></div></div>' +
@@ -2267,7 +2405,7 @@ function viewDashMember(no){
   if (pending.length) {
     h += '<div class="card mt"><h3>' + t("pendingPays") + '</h3>' + pending.map(function(p){
       const pl = p.plans || {};
-      return '<div class="pay-row"><div class="row-head"><span>' + esc(pl.name || "—") + '</span><span>' + fmtPrice(p.amount) + '</span></div>' +
+      return '<div class="pay-row"><div class="row-head"><span>' + esc(planName(pl) || "—") + '</span><span>' + fmtPrice(p.amount) + '</span></div>' +
         '<div class="muted">' + methodLabel(p.method) + (p.transaction_number ? ' ' + t("txnL") + '<span dir="ltr">' + esc(p.transaction_number) + '</span>' : ' ' + t("noTxn") + '') + ' • ' + fmtDateTime(p.created_at) + '</div>' +
         '<div class="pay-actions">' +
         (p.proof_url ? '<button class="btn ghost small" data-proof="' + esc(p.proof_url) + '">' + t("showProof") + '</button>' : "") +
@@ -2281,20 +2419,20 @@ function viewDashMember(no){
     (dashMemberPayments.length ? dashMemberPayments.map(function(p){
       const pl = p.plans || {};
       const pill = p.status === "pending" ? t("payPending") : p.status === "confirmed" ? t("payConfirmed") : t("payRejected");
-      return '<div class="visit-row"><span>' + esc(pl.name || "—") + ' • ' + methodLabel(p.method) + ' • ' + fmtPrice(p.amount) + (p.rejection_reason ? ' ' + t("rejectReasonSep") + '' + esc(p.rejection_reason) : '') + '</span><span>' + pill + ' — ' + fmtDateTime(p.created_at) + '</span></div>';
+      return '<div class="visit-row"><span>' + esc(planName(pl) || "—") + ' • ' + methodLabel(p.method) + ' • ' + fmtPrice(p.amount) + (p.rejection_reason ? ' ' + t("rejectReasonSep") + '' + esc(p.rejection_reason) : '') + '</span><span>' + pill + ' — ' + fmtDateTime(p.created_at) + '</span></div>';
     }).join("") : '<p class="muted">' + t("noPays") + '</p>') + '</div></div>';
   /* Visit history */
   h += '<div class="card mt"><h3>' + t("visitHistory") + '</h3><div class="mt">' +
     (dashMemberVisits.length ? dashMemberVisits.map(function(v){
       return '<div class="visit-row"><span>' + t("visit") + (v.sessions_deducted ? ' ' + t("sessionDeductedFull") + '' : '') + '</span><span>' + fmtDateTime(v.checked_in_at) + '</span></div>';
     }).join("") : '<p class="muted">' + t("noVisits") + '</p>') + '</div></div>' +
-    '<div class="center mt"><a class="btn ghost" href="#/dashboard">' + t("backToMembers") + '</a></div></section>';
+    '<div class="center mt"><a class="btn ghost" href="#/dashboard/members">' + t("backToMembers") + '</a></div></section>';
   /* Print-only member card (visible only when printing). */
   h += '<div id="printCard"><h2>Power Gym — ' + t("city") + '</h2><p>' + t("cardTitle") + '</p>' +
     '<svg id="printBarcode"></svg>' +
     '<div class="member-no-big" dir="ltr">' + esc(st.member_no) + '</div>' +
     '<p><b>' + esc(st.full_name) + '</b></p>' +
-    '<p class="muted">' + esc(st.plan_name || t("noSub")) + '</p></div>';
+    '<p class="muted">' + esc(planNameOf(st) || t("noSub")) + '</p></div>';
   return h;
 }
 function dashReloadMember(){ dashMemberLoaded = false; loadDashMember(dashMemberNo); }
@@ -2363,7 +2501,7 @@ function bindDashMember(){
       if (res.error) { toast("" + t("errRenewPrefix") + "" + res.error.message); return; }
       const r = res.data || {};
       if (!r.ok) { toast(t("errRenewPrefix") + (r.reason === "already_pending" ? t("renewAlreadyPending") : (r.reason || t("genericErr")))); return; }
-      toast(t("renewCreated", { plan: r.plan_name, amount: fmtPrice(r.amount) }));
+      toast(t("renewCreated", { plan: planNameByAr(r.plan_name), amount: fmtPrice(r.amount) }));
       dashReloadMember();
     } finally { btn.disabled = false; }
   });
@@ -2438,7 +2576,7 @@ function dashAlertsHtml(){
     const leftTxt = a.plan_sessions != null ? t("leftSessions", { n: a.sessions_left }) : t("leftDays", { days: daysText(a.days_left == null ? 0 : a.days_left) });
     const msg = t("waAlert", { name: a.full_name, left: leftTxt });
     return '<div class="visit-row"><span><b>' + esc(a.full_name) + '</b> — ' + t("memberNoShort") + '<b dir="ltr">' + esc(a.member_no) + '</b><br>' +
-      '<span class="muted">' + esc(a.plan_name || "—") + ' • ' + esc(leftTxt) + ' ' + t("endsAtL") + '' + fmtDate(a.ends_at) + '</span></span>' +
+      '<span class="muted">' + esc(planNameByAr(a.plan_name) || "—") + ' • ' + esc(leftTxt) + ' ' + t("endsAtL") + '' + fmtDate(a.ends_at) + '</span></span>' +
       '<span><a class="btn small" href="' + waLink(a.phone, msg) + '" target="_blank" rel="noopener">' + t("whatsapp") + '</a> ' +
       '<a class="btn ghost small" href="#/dashboard/member/' + a.member_no + '">' + t("openMember") + '</a></span></div>';
   }).join("") + '</div></div>';
@@ -2456,7 +2594,7 @@ async function loadDashReports(){
   if ((location.hash || "#/").indexOf("#/dashboard/reports") === 0) render(true);
 }
 function dashReportsHtml(){
-  const monthName = new Date().toLocaleDateString("ar-EG-u-nu-latn", { month: "long", year: "numeric" });
+  const monthName = new Date().toLocaleDateString(LANG === "en" ? "en-GB" : "ar-EG-u-nu-latn", { month: "long", year: "numeric" });
   if (!dashReportsLoaded) return '<div class="card"><p class="muted">' + t("loadingReports") + '</p></div>';
   if (dashReportsError) return '<div class="card"><div class="error">' + t("errReportsPrefix") + '' + esc(dashReportsError) + '</div></div>';
   const r = dashReports || {};
@@ -2552,7 +2690,7 @@ function dashPlansHtml(){
     '<button class="btn block mt" id="btnNewPlan">' + t("newPlanBtn") + '</button></div>';
   if (dashPlanEdit) {
     const p = dashPlanEdit === "new" ? null : dashPlanEdit;
-    h += '<div class="card mt"><h3>' + (p ? t("editPlan", { name: p.name }) : t("newPlanTitle")) + '</h3>' +
+    h += '<div class="card mt"><h3>' + (p ? t("editPlan", { name: planName(p) }) : t("newPlanTitle")) + '</h3>' +
       '<form id="planForm">' +
       '<label for="plName">' + t("plName") + '</label><input id="plName" type="text" value="' + esc(p ? p.name : "") + '" required>' +
       '<label for="plPrice">' + t("plPrice") + '</label><input id="plPrice" type="number" min="0" step="1" value="' + (p ? p.price : "") + '" required>' +
@@ -2567,7 +2705,7 @@ function dashPlansHtml(){
       '</form></div>';
   }
   h += '<div class="card mt"><div class="mt">' + (dashPlans.length ? dashPlans.map(function(p){
-    return '<div class="pay-row"><div class="row-head"><span>' + esc(p.name) + (p.is_popular ? ' <span class="status-pill">' + t("popular") + '</span>' : '') + (p.is_active ? '' : ' <span class="status-pill off">' + t("stopped") + '</span>') + '</span><span>' + fmtPrice(p.price) + '</span></div>' +
+    return '<div class="pay-row"><div class="row-head"><span>' + esc(planName(p)) + (p.is_popular ? ' <span class="status-pill">' + t("popular") + '</span>' : '') + (p.is_active ? '' : ' <span class="status-pill off">' + t("stopped") + '</span>') + '</span><span>' + fmtPrice(p.price) + '</span></div>' +
       '<div class="muted">' + esc(planMeta(p)) + '</div>' +
       '<div class="pay-actions">' +
       '<button class="btn ghost small" data-edit-plan="' + p.id + '">' + t("edit") + '</button>' +
