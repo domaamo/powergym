@@ -972,11 +972,19 @@ function loadJsBarcode(){
 async function loadCatalog(){
   if (!CONFIGURED) { $("#configBanner").style.display = "block"; return; }
   try {
-    const { data: plans } = await sb.from("plans").select("*").eq("is_active", true).order("sort_order");
-    if (plans && plans.length) PLANS = plans;
-    const { data: st } = await sb.from("settings").select("*").eq("id", 1).single();
+    const { data: plans, error: pErr } = await sb.from("plans").select("*").eq("is_active", true).order("sort_order");
+    if (pErr) throw pErr;
+    if (!plans || !plans.length) throw new Error("no plans");
+    PLANS = plans;
+    const { data: st, error: sErr } = await sb.from("settings").select("*").eq("id", 1).single();
+    if (sErr) throw sErr;
     if (st) SETTINGS = Object.assign({}, SEED_SETTINGS, st);
-  } catch (e) { /* keep seed fallback, banner already hidden; UI still works */ }
+  } catch (e) {
+    /* Stage 5 fix: the seed prices are a fallback, never the live
+       price list. If the live catalog cannot be loaded, say so with
+       the banner instead of silently showing seed prices. */
+    $("#configBanner").style.display = "block";
+  }
 }
 
 /* ---------------- Stage 3 — reception screen ---------------- */
@@ -1364,7 +1372,7 @@ function dashMembersHtml(){
     '<form id="dashSearchForm" class="mt"><label for="dashSearchInput">بحث — اسم أو رقم عضو أو موبايل</label>' +
     '<input id="dashSearchInput" type="text" placeholder="مثال: أحمد أو 500 أو 01012345678" value="' + esc(dashSearch) + '">' +
     '<button class="btn block mt" type="submit">بحث</button></form>' +
-    '<div id="dashSearchError"></div><div class="mt">';
+    '<div class="mt">';
   if (!dashMembersLoaded) h += '<p class="muted">جارٍ تحميل الأعضاء…</p>';
   else if (dashMembersError) h += '<div class="error">تعذّر تحميل الأعضاء: ' + esc(dashMembersError) + '</div>';
   else if (!dashMembers.length) h += '<p class="muted">مفيش أعضاء مطابقين للبحث.</p>';
