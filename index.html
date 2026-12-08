@@ -378,6 +378,17 @@ function fmtDateTime(iso){
 /* Stage 2 — member dashboard. Subscription status (active / days or
    sessions left) comes ONLY from the server function member_status()
    (stage2-schema.sql) — the browser never computes it. */
+/* Payment status: prefer the payment row; if it is missing for any
+   reason, fall back to the server-computed subscription status — a
+   pending subscription always means a pending payment, and an
+   active/expired/frozen/cancelled one means the payment was confirmed. */
+function payStatusText(pay, st){
+  if (pay) return pay.status === "pending" ? "قيد الانتظار" : pay.status === "confirmed" ? "تم تأكيد الدفع" : "مرفوض";
+  if (!st || !st.subscription_id) return "—";
+  if (st.status === "pending") return "قيد الانتظار";
+  if (st.status === "active" || st.status === "expired" || st.status === "frozen" || st.status === "cancelled") return "تم تأكيد الدفع";
+  return "—";
+}
 function viewAccount(){
   if (!currentUser) return '<div class="card center"><h2>لازم تسجّل دخول الأول</h2><a class="btn mt" href="#/login">تسجيل الدخول</a></div>';
   if (!currentMember) return '<div class="card center"><p>جارٍ تحميل بياناتك…</p></div>';
@@ -410,7 +421,7 @@ function viewAccount(){
   return '<section class="block"><div class="card">' +
     '<div class="avatar-row">' + avatarHtml(m, 84) +
     '<div><h2>' + esc(m.full_name) + '</h2><p class="muted">رقم العضو: <b dir="ltr">' + esc(m.member_no) + '</b> &nbsp;•&nbsp; <span dir="ltr">' + esc(m.phone || "") + '</span></p></div></div>' +
-    '<dl class="mt"><div class="kv"><dt>حالة الدفع</dt><dd><span class="status-pill">' + (pay ? (pay.status === "pending" ? "قيد الانتظار" : pay.status === "confirmed" ? "تم تأكيد الدفع" : "مرفوض") : "—") + '</span></dd></div>' +
+    '<dl class="mt"><div class="kv"><dt>حالة الدفع</dt><dd><span class="status-pill">' + payStatusText(pay, st) + '</span></dd></div>' +
     (pay && pay.method ? '<div class="kv"><dt>طريقة الدفع</dt><dd>' + esc({vodafone_cash:"فودافون كاش", instapay:"انستا باي", cash:"كاش في الجيم"}[pay.method] || pay.method) + '</dd></div>' : "") +
     (pay && pay.rejection_reason ? '<div class="kv"><dt>سبب الرفض</dt><dd>' + esc(pay.rejection_reason) + '</dd></div>' : "") +
     '</dl>' +
