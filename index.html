@@ -99,7 +99,7 @@ nav.main a:hover{color:var(--red)}
 .hero-copy{position:relative;z-index:2;padding:0;max-width:780px}
 .hero-kicker{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:14px;letter-spacing:1px;padding:6px 14px;margin-bottom:20px;transform:skewX(-8deg)}
 .hero-kicker span{display:inline-block;transform:skewX(8deg)}
-.hero-wordmark{font-size:clamp(50px,11vw,124px);font-weight:800;line-height:.95;letter-spacing:-1px;white-space:nowrap}
+.hero-wordmark{font-size:clamp(50px,11vw,124px);font-weight:800;line-height:.95;letter-spacing:-1px;white-space:nowrap;text-align:start}
 .hero-wordmark .accent{color:var(--red)}
 .hero-rule{width:72px;height:6px;background:var(--red);margin:22px 0}
 .hero h1{font-size:clamp(30px,5.5vw,52px);font-weight:800;line-height:1.12;letter-spacing:-.5px}
@@ -1037,7 +1037,7 @@ function viewHome(){
   return '<section class="hero">' +
     '<div class="wrap hero-copy">' +
     '<span class="hero-kicker"><span>' + t("heroKicker") + '</span></span>' +
-    '<div class="hero-wordmark" dir="ltr">POWER <span class="accent">GYM</span></div>' +
+    '<div class="hero-wordmark"><span dir="ltr">POWER <span class="accent">GYM</span></span></div>' +
     '<div class="hero-rule" aria-hidden="true"></div>' +
     '<h1><span class="line"><span class="line-in">' + t("heroH1a") + '</span></span>' +
     '<span class="line"><span class="line-in l2 accent">' + t("heroH1b") + '</span></span></h1>' +
