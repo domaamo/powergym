@@ -142,6 +142,26 @@ footer.site .logo-foot{height:44px;width:auto;background:#ffffff;border-radius:8
   nav.main a{padding:8px}
   .btn{padding:12px 16px}
 }
+/* Stage 4 — dashboard (phone-first cards, never wide tables) */
+.dash-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.dash-tabs a{padding:10px 16px;border:1px solid #e6e6e8;border-radius:10px;font-weight:800;color:#141518;background:#ffffff}
+.dash-tabs a.active{background:#d81f26;color:#ffffff;border-color:#d81f26}
+.member-card{display:block;padding:16px 0;border-bottom:1px solid #e6e6e8;color:#141518}
+.member-card:last-child{border-bottom:0}
+.member-card .row1{display:flex;gap:12px;align-items:center}
+.member-card .row1 .meta{flex:1;min-width:0}
+.member-card .row1 .name{font-weight:800;font-size:17px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.stat-card{background:#ffffff;border:1px solid #e6e6e8;border-radius:14px;padding:16px;text-align:center}
+.stat-card .num{font-size:30px;font-weight:800;color:#d81f26}
+.stat-card .lbl{font-weight:700;color:#24262b}
+#printCard{display:none}
+@media print{
+  body *{visibility:hidden !important}
+  #printCard, #printCard *{visibility:visible !important}
+  #printCard{display:block !important;position:absolute;top:0;left:0;right:0;padding:32px 16px;text-align:center;background:#ffffff;color:#141518}
+  #printCard svg{width:100%;max-width:420px;height:auto;margin:0 auto}
+}
 </style>
 </head>
 <body>
@@ -253,7 +273,8 @@ function renderNav(){
     '<a href="#/plans" class="' + (h.indexOf("#/plans") === 0 || h.indexOf("#/plan/") === 0 ? "active" : "") + '">الباقات</a>' +
     (currentUser
       ? '<a href="#/account" class="' + (h === "#/account" ? "active" : "") + '">حسابي</a>'
-      : '<a href="#/login" class="' + (h === "#/login" ? "active" : "") + '">دخول</a>');
+      : '<a href="#/login" class="' + (h === "#/login" ? "active" : "") + '">دخول</a>') +
+    (currentStaff ? '<a href="#/dashboard" class="' + (h.indexOf("#/dashboard") === 0 ? "active" : "") + '">الداشبورد</a>' : "");
   $("#headerAuth").innerHTML = currentUser
     ? '<button class="btn ghost small" id="btnSignOut">تسجيل الخروج</button>'
     : '<a class="btn small" href="#/signup">اشترك الآن</a>';
@@ -641,6 +662,26 @@ function render(keepScroll){
     if (currentUser && !staffChecked) loadStaff();
     if (currentUser && currentStaff) { loadPayQueue(); loadRecVisits(); }
   }
+  else if (seg[0] === "dashboard") {
+    if (seg[1] === "member" && seg[2]) {
+      const dashNo = decodeURIComponent(seg[2]);
+      app.innerHTML = viewDashMember(dashNo);
+      bindDashMember();
+      if (currentUser && !staffChecked) loadStaff();
+      if (currentUser && currentStaff && ((!dashMemberLoaded && !dashMemberLoading) || dashMemberNo !== dashNo)) loadDashMember(dashNo);
+    } else {
+      const dashTab = seg[1] || "members";
+      app.innerHTML = viewDashboard(dashTab);
+      bindDashboard(dashTab);
+      if (currentUser && !staffChecked) loadStaff();
+      if (currentUser && currentStaff) {
+        if (dashTab === "members" && !dashMembersLoaded && !dashMembersLoading) loadDashMembers(false);
+        if (dashTab === "alerts" && !dashAlertsLoaded && !dashAlertsLoading) loadDashAlerts();
+        if (dashTab === "reports" && !dashReportsLoaded && !dashReportsLoading) loadDashReports();
+        if (dashTab === "plans" && isAdmin() && !dashPlansLoaded && !dashPlansLoading) loadDashPlans();
+      }
+    }
+  }
   else if (path === "settings") {
     app.innerHTML = viewSettings();
     bindSettings();
@@ -676,6 +717,12 @@ async function signOut(){
   recPayments = []; recPaymentsLoaded = false; recPaymentsError = null;
   recVisits = []; recVisitsLoaded = false;
   recProofOpen = null; recProofUrl = null; recRejectFor = null;
+  dashMembers = []; dashMembersTotal = 0; dashMembersLoaded = false; dashMembersLoading = false; dashMembersError = null; dashSearch = ""; dashOffset = 0;
+  dashAlerts = []; dashAlertsLoaded = false; dashAlertsLoading = false; dashAlertsError = null;
+  dashReports = null; dashReportsLoaded = false; dashReportsLoading = false; dashReportsError = null;
+  dashPlans = []; dashPlansLoaded = false; dashPlansLoading = false;
+  dashMember = null; dashMemberVisits = []; dashMemberPayments = []; dashMemberLoaded = false; dashMemberLoading = false; dashMemberError = null; dashMemberNo = null;
+  dashPlanEdit = null; dashMsgResolved = null;
   location.hash = "#/";
   render();
   toast("تم تسجيل الخروج.");
@@ -952,7 +999,7 @@ async function loadStaff(){
   currentStaff = res.data || null;
   staffChecked = true;
   const h = location.hash || "#/";
-  if (h === "#/reception" || h === "#/account") render(true);
+  if (h === "#/reception" || h === "#/account" || h.indexOf("#/dashboard") === 0) render(true);
 }
 function staffName(){ return currentStaff && currentStaff.full_name ? currentStaff.full_name : "موظف"; }
 function methodLabel(m){ return {vodafone_cash:"فودافون كاش", instapay:"انستا باي", cash:"كاش في الجيم"}[m] || m || "—"; }
@@ -964,7 +1011,7 @@ function viewReception(){
   if (!currentStaff) return '<section class="block"><div class="card center"><h2>مش حساب موظف</h2><p class="muted">الحساب اللي داخل بيه مش مسجّل كموظف استقبال أو أدمن. لو انت موظف، ادخل بالإيميل الصح، أو كلّم صاحب الجيم.</p><div class="center mt"><button class="btn ghost" id="btnStaffSignOut">تسجيل الخروج</button> <a class="btn mt" href="#/account">رجوع لحسابي</a></div></div></section>';
   return '<section class="block" id="receptionScreen">' +
     '<div class="card"><h2>شاشة الاستقبال</h2>' +
-    '<p class="muted">مسجّل دخول كـ <b>' + esc(staffName()) + '</b> (' + esc(currentStaff.role === "admin" ? "أدمن" : "استقبال") + ') — <button class="btn ghost small" id="btnStaffSignOut">تسجيل الخروج</button></p>' +
+    '<p class="muted">مسجّل دخول كـ <b>' + esc(staffName()) + '</b> (' + esc(currentStaff.role === "admin" ? "أدمن" : "استقبال") + ') — <a class="btn ghost small" href="#/dashboard">الداشبورد</a> <button class="btn ghost small" id="btnStaffSignOut">تسجيل الخروج</button></p>' +
     '<form id="scanForm" class="reception-scan mt">' +
     '<label for="scanInput">رقم العضو</label>' +
     '<input id="scanInput" type="text" inputmode="numeric" autocomplete="off" placeholder="امسح الباركود أو اكتب الرقم" dir="ltr">' +
@@ -1215,6 +1262,605 @@ function bindReception(){
   });
 }
 
+</script>
+<script>
+/* ---------------- Stage 4 — admin dashboard ---------------- */
+/* Staff-only. Every decision runs in the server functions in
+   stage4-schema.sql (staff_members_overview, staff_alerts,
+   staff_reports, staff_create_renewal, staff_freeze_subscription,
+   staff_cancel_subscription, staff_add_member, staff_send_message,
+   staff_save_plan, staff_set_plan_active). Activation still goes
+   through the Stage 3 confirm_payment() — there is no second
+   activation path. Plans management is ADMIN only (the RLS policy
+   was tightened in stage4-schema.sql too); reception never sees
+   that section. */
+let dashMembers = [], dashMembersTotal = 0, dashMembersLoaded = false, dashMembersLoading = false, dashMembersError = null, dashSearch = "", dashOffset = 0;
+const DASH_PAGE = 30;
+let dashAlerts = [], dashAlertsLoaded = false, dashAlertsLoading = false, dashAlertsError = null;
+let dashReports = null, dashReportsLoaded = false, dashReportsLoading = false, dashReportsError = null;
+let dashPlans = [], dashPlansLoaded = false, dashPlansLoading = false;
+let dashMember = null, dashMemberVisits = [], dashMemberPayments = [], dashMemberLoaded = false, dashMemberLoading = false, dashMemberError = null, dashMemberNo = null;
+let dashPlanEdit = null; /* null = list, "new" = new plan, plan object = editing */
+let dashMsgResolved = null; /* {member_id, full_name, member_no} for one-member messages */
+
+function isAdmin(){ return !!(currentStaff && currentStaff.role === "admin"); }
+function waLink(phone, text){
+  const d = String(phone || "").replace(/\D/g, "");
+  const num = d.indexOf("2") === 0 ? d : (d.charAt(0) === "0" ? "2" + d : "20" + d);
+  return "https://wa.me/" + num + "?text=" + encodeURIComponent(text);
+}
+function dashGateHtml(){
+  if (!currentUser) return viewReceptionLogin();
+  if (!staffChecked) return '<div class="card center"><p>جارٍ التحقق من صلاحياتك…</p></div>';
+  if (!currentStaff) return '<section class="block"><div class="card center"><h2>مش حساب موظف</h2><p class="muted">الحساب اللي داخل بيه مش مسجّل كموظف استقبال أو أدمن. لو انت موظف، ادخل بالإيميل الصح، أو كلّم صاحب الجيم.</p><div class="center mt"><button class="btn ghost" id="btnStaffSignOut">تسجيل الخروج</button></div></div></section>';
+  return null;
+}
+
+function viewDashboard(tab){
+  const gate = dashGateHtml();
+  if (gate) return gate;
+  const admin = isAdmin();
+  tab = tab || "members";
+  const tabs = [["members", "الأعضاء"], ["alerts", "التنبيهات"], ["reports", "التقارير"], ["messages", "رسايل"]];
+  if (admin) tabs.push(["plans", "الباقات"]);
+  const tabsHtml = tabs.map(function(t){
+    return '<a href="#/dashboard/' + t[0] + '" class="' + (tab === t[0] ? "active" : "") + '">' + t[1] + '</a>';
+  }).join("");
+  let body = "";
+  if (tab === "members") body = dashMembersHtml();
+  else if (tab === "alerts") body = dashAlertsHtml();
+  else if (tab === "reports") body = dashReportsHtml();
+  else if (tab === "messages") body = dashMessagesHtml();
+  else if (tab === "plans") body = admin ? dashPlansHtml() : '<div class="error">إدارة الباقات للأدمن بس.</div>';
+  else body = dashMembersHtml();
+  return '<section class="block"><div class="card"><h2>الداشبورد</h2>' +
+    '<p class="muted">مسجّل دخول كـ <b>' + esc(staffName()) + '</b> (' + (admin ? "أدمن" : "استقبال") + ') — <a class="btn ghost small" href="#/reception">شاشة الاستقبال</a> <button class="btn ghost small" id="btnStaffSignOut">تسجيل الخروج</button></p>' +
+    '<div class="dash-tabs">' + tabsHtml + '</div></div>' +
+    '<div class="mt" id="dashBody">' + body + '</div></section>';
+}
+function bindDashboard(tab){
+  const lf = $("#staffLoginForm");
+  if (lf) { bindReceptionLogin(); return; }
+  const so = $("#btnStaffSignOut");
+  if (so) so.onclick = signOut;
+  tab = tab || "members";
+  if (tab === "members") bindDashMembers();
+  else if (tab === "messages") bindDashMessages();
+  else if (tab === "plans" && isAdmin()) bindDashPlans();
+}
+
+/* ---- Members list ---- */
+async function loadDashMembers(reset){
+  if (!sb || !currentStaff) return;
+  if (reset) { dashOffset = 0; dashMembers = []; }
+  dashMembersLoading = true; dashMembersError = null;
+  const res = await sb.rpc("staff_members_overview", { p_search: dashSearch, p_limit: DASH_PAGE, p_offset: dashOffset });
+  dashMembersLoading = false;
+  if (res.error) { dashMembersError = res.error.message; dashMembersLoaded = true; }
+  else {
+    const d = res.data || {};
+    dashMembersTotal = d.total || 0;
+    const rows = d.rows || [];
+    dashMembers = dashOffset > 0 ? dashMembers.concat(rows) : rows;
+    dashMembersLoaded = true;
+  }
+  if ((location.hash || "#/").indexOf("#/dashboard") === 0) render(true);
+}
+function dashMembersHtml(){
+  let h = '<div class="card"><h3>إضافة عضو جديد</h3>' +
+    '<form id="addMemberForm">' +
+    '<label for="amName">الاسم بالكامل</label><input id="amName" type="text" placeholder="مثال: أحمد محمود" required>' +
+    '<label for="amPhone">رقم الموبايل</label><input id="amPhone" type="tel" placeholder="01xxxxxxxxx" inputmode="numeric" required>' +
+    '<label for="amPlan">الباقة</label><select id="amPlan">' + PLANS.map(function(pl){ return '<option value="' + esc(pl.id) + '">' + esc(pl.name) + ' — ' + fmtPrice(pl.price) + '</option>'; }).join("") + '</select>' +
+    '<label>طريقة الدفع</label><div class="radio-row">' +
+    '<label class="radio-pill"><input type="radio" name="amMethod" value="vodafone_cash" checked> فودافون كاش</label>' +
+    '<label class="radio-pill"><input type="radio" name="amMethod" value="instapay"> انستا باي</label>' +
+    '<label class="radio-pill"><input type="radio" name="amMethod" value="cash"> كاش في الجيم</label></div>' +
+    '<label for="amTxn">رقم العملية (اختياري)</label><input id="amTxn" type="text" placeholder="رقم عملية التحويل">' +
+    '<button class="btn block mt" type="submit" id="btnAddMember">حفظ العضو</button>' +
+    '<p class="hint">العضو المضاف يدويًا مالوش حساب دخول أونلاين — رقمه بيتسجل من الاستقبال، وتقدر تطبع الكارت من صفحة العضو بعد الحفظ.</p>' +
+    '</form></div>' +
+    '<div class="card mt"><h3>الأعضاء</h3>' +
+    '<form id="dashSearchForm" class="mt"><label for="dashSearchInput">بحث — اسم أو رقم عضو أو موبايل</label>' +
+    '<input id="dashSearchInput" type="text" placeholder="مثال: أحمد أو 500 أو 01012345678" value="' + esc(dashSearch) + '">' +
+    '<button class="btn block mt" type="submit">بحث</button></form>' +
+    '<div id="dashSearchError"></div><div class="mt">';
+  if (!dashMembersLoaded) h += '<p class="muted">جارٍ تحميل الأعضاء…</p>';
+  else if (dashMembersError) h += '<div class="error">تعذّر تحميل الأعضاء: ' + esc(dashMembersError) + '</div>';
+  else if (!dashMembers.length) h += '<p class="muted">مفيش أعضاء مطابقين للبحث.</p>';
+  else {
+    h += '<p class="muted">' + dashMembers.length + ' من ' + dashMembersTotal + ' عضو</p>';
+    h += dashMembers.map(function(m){
+      return '<a class="member-card" href="#/dashboard/member/' + m.member_no + '">' +
+        '<div class="row1">' + avatarHtml({ full_name: m.full_name, avatar_url: m.avatar_url }, 56) +
+        '<div class="meta"><div class="name">' + esc(m.full_name) + '</div>' +
+        '<div class="muted">عضو رقم <b dir="ltr">' + m.member_no + '</b> • <span dir="ltr">' + esc(m.phone || "") + '</span></div>' +
+        '<div class="mt">' + (m.plan_name ? esc(m.plan_name) + ' ' : 'من غير اشتراك ') + statusPill(m.status) + '</div>' +
+        '</div></div></a>';
+    }).join("");
+    if (dashMembers.length < dashMembersTotal) h += '<button class="btn ghost block mt" id="btnMoreMembers">عرض المزيد</button>';
+  }
+  return h + '</div></div>';
+}
+function bindDashMembers(){
+  const sf = $("#dashSearchForm");
+  if (sf) sf.addEventListener("submit", function(e){
+    e.preventDefault();
+    dashSearch = ($("#dashSearchInput").value || "").trim();
+    dashOffset = 0; dashMembers = []; dashMembersLoaded = false;
+    loadDashMembers(false);
+  });
+  const more = $("#btnMoreMembers");
+  if (more) more.addEventListener("click", function(){
+    dashOffset += DASH_PAGE; dashMembersLoaded = false;
+    loadDashMembers(false);
+  });
+  const af = $("#addMemberForm");
+  if (af) af.addEventListener("submit", async function(e){
+    e.preventDefault();
+    const btn = $("#btnAddMember"); btn.disabled = true;
+    try {
+      const name = $("#amName").value.trim();
+      const phone = $("#amPhone").value.trim();
+      const plan = planById($("#amPlan").value);
+      const method = (document.querySelector('input[name="amMethod"]:checked') || {}).value || "cash";
+      const txn = $("#amTxn").value.trim();
+      if (name.length < 2) { showFormError("اكتب اسم العضو بالكامل."); return; }
+      if (!/^01[0-9]{9}$/.test(phone)) { showFormError("رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01."); return; }
+      if (!plan || plan.id.indexOf("seed-") === 0) { showFormError("الباقات من قاعدة البيانات لسه متحملتش — حدّث الصفحة وحاول تاني."); return; }
+      const res = await sb.rpc("staff_add_member", { p_full_name: name, p_phone: phone, p_plan_id: plan.id, p_method: method, p_transaction_number: txn || null });
+      if (res.error) { showFormError("تعذّرت إضافة العضو: " + res.error.message); return; }
+      const r = res.data || {};
+      if (!r.ok) { showFormError("تعذّرت إضافة العضو: " + (r.reason || "خطأ غير معروف")); return; }
+      toast("تمت إضافة " + r.full_name + " — عضو رقم " + r.member_no + ".");
+      dashMembersLoaded = false; dashMembers = []; dashOffset = 0;
+      dashMemberLoaded = false; dashMemberNo = null;
+      location.hash = "#/dashboard/member/" + r.member_no;
+    } finally { btn.disabled = false; }
+  });
+}
+
+/* ---- Member page ---- */
+async function loadDashMember(no){
+  if (!sb || !currentStaff) return;
+  dashMemberLoading = true; dashMemberError = null; dashMemberNo = String(no);
+  const res = await sb.rpc("staff_member_status", { p_member_no: parseInt(no, 10) });
+  if (res.error) { dashMemberError = res.error.message; dashMemberLoaded = true; dashMemberLoading = false; render(true); return; }
+  const info = res.data;
+  if (!info || !info.found) { dashMemberError = "not_found"; dashMemberLoaded = true; dashMemberLoading = false; render(true); return; }
+  dashMember = info;
+  /* staff_member_status returns no photo — fetch the avatar (and
+     join date) straight from the member row (staff RLS allows it). */
+  const mr = await sb.from("members").select("avatar_url, created_at").eq("id", info.member_id).single();
+  if (mr.data) { dashMember.avatar_url = mr.data.avatar_url; dashMember.member_created_at = mr.data.created_at; }
+  const v = await sb.from("visits").select("*").eq("member_id", info.member_id).order("checked_in_at", { ascending: false }).limit(20);
+  const p = await sb.from("payments").select("*, plans(name)").eq("member_id", info.member_id).order("created_at", { ascending: false });
+  dashMemberVisits = v.data || [];
+  dashMemberPayments = p.data || [];
+  dashMemberLoaded = true; dashMemberLoading = false;
+  if ((location.hash || "#/").indexOf("#/dashboard/member/") === 0) render(true);
+}
+function dashSubCardHtml(st){
+  if (!st || !st.subscription_id) return '<p class="muted">معندوش اشتراك حاليًا.</p>';
+  const leftLine = st.plan_sessions != null
+    ? "فاضل " + st.sessions_left + " حصة من " + st.plan_sessions
+    : "فاضل " + daysText(st.days_left == null ? 0 : st.days_left);
+  return '<dl>' +
+    '<div class="kv"><dt>الباقة</dt><dd>' + esc(st.plan_name || "—") + '</dd></div>' +
+    '<div class="kv"><dt>الحالة</dt><dd>' + statusPill(st.status) + '</dd></div>' +
+    '<div class="kv"><dt>بدأ</dt><dd>' + fmtDate(st.started_at) + '</dd></div>' +
+    '<div class="kv"><dt>ينتهي</dt><dd>' + fmtDate(st.ends_at) + '</dd></div>' +
+    '<div class="kv"><dt>المتبقي</dt><dd>' + esc(leftLine) + '</dd></div>' +
+    '</dl>';
+}
+function viewDashMember(no){
+  const gate = dashGateHtml();
+  if (gate) return gate;
+  if (!dashMemberLoaded) return '<div class="card center"><p>جارٍ تحميل بيانات العضو…</p><a class="btn ghost mt" href="#/dashboard">رجوع للأعضاء</a></div>';
+  if (dashMemberError === "not_found") return '<div class="card center"><h2>مفيش عضو بالرقم ده</h2><a class="btn mt" href="#/dashboard">رجوع للأعضاء</a></div>';
+  if (dashMemberError) return '<div class="card center"><div class="error">تعذّر تحميل بيانات العضو: ' + esc(dashMemberError) + '</div><a class="btn ghost mt" href="#/dashboard">رجوع للأعضاء</a></div>';
+  const st = dashMember;
+  const pending = dashMemberPayments.filter(function(p){ return p.status === "pending"; });
+  const renewOpts = PLANS.map(function(pl){ return '<option value="' + esc(pl.id) + '">' + esc(pl.name) + ' — ' + fmtPrice(pl.price) + '</option>'; }).join("");
+  let h = '<section class="block"><div class="card">' +
+    '<div class="avatar-row">' + avatarHtml({ full_name: st.full_name, avatar_url: st.avatar_url }, 84) +
+    '<div><h2>' + esc(st.full_name) + '</h2><p class="muted">رقم العضو: <b dir="ltr">' + esc(st.member_no) + '</b> &nbsp;•&nbsp; <span dir="ltr">' + esc(st.phone || "") + '</span>' + (st.member_created_at ? ' &nbsp;•&nbsp; عضو من ' + fmtDate(st.member_created_at) : '') + '</p></div></div>' +
+    '<div class="mt"><h3>الاشتراك الحالي</h3>' + dashSubCardHtml(st) + '</div>' +
+    '<div class="acct-actions"><button class="btn" id="btnPrintCard">طباعة الكارت</button>' +
+    (st.status === "active" ? '<button class="btn ghost" id="btnFreeze">تجميد الاشتراك</button>' : "") +
+    (st.status === "frozen" ? '<button class="btn ghost" id="btnUnfreeze">إلغاء التجميد</button>' : "") +
+    ((st.status === "active" || st.status === "frozen") ? '<button class="btn ghost" id="btnCancelSub">إلغاء الاشتراك</button>' : "") +
+    '</div>' +
+    '<div class="barcode-box"><svg id="dashBarcode"></svg><div class="member-no-big" dir="ltr">' + esc(st.member_no) + '</div></div>' +
+    '</div>';
+  /* Renewal */
+  h += '<div class="card mt"><h3>تجديد الاشتراك</h3>' +
+    '<form id="renewForm">' +
+    '<label for="rPlan">الباقة الجديدة</label><select id="rPlan">' + renewOpts + '</select>' +
+    '<label>طريقة الدفع</label><div class="radio-row">' +
+    '<label class="radio-pill"><input type="radio" name="rMethod" value="vodafone_cash" checked> فودافون كاش</label>' +
+    '<label class="radio-pill"><input type="radio" name="rMethod" value="instapay"> انستا باي</label>' +
+    '<label class="radio-pill"><input type="radio" name="rMethod" value="cash"> كاش في الجيم</label></div>' +
+    '<label for="rTxn">رقم العملية (اختياري)</label><input id="rTxn" type="text" placeholder="رقم عملية التحويل">' +
+    '<button class="btn block mt" type="submit" id="btnRenew">إنشاء طلب تجديد</button>' +
+    '<p class="hint">طلب التجديد بيتسجل قيد الانتظار — لو الاشتراك الحالي لسه شغال، الجديد هيبدأ من اليوم اللي بعد ما الحالي يخلص، بعد تأكيد الدفع من هنا أو من شاشة الاستقبال.</p>' +
+    '</form></div>';
+  /* Pending payments — confirm / reject right here (same Stage 3 RPCs). */
+  if (pending.length) {
+    h += '<div class="card mt"><h3>طلبات دفع معلقة</h3>' + pending.map(function(p){
+      const pl = p.plans || {};
+      return '<div class="pay-row"><div class="row-head"><span>' + esc(pl.name || "—") + '</span><span>' + fmtPrice(p.amount) + '</span></div>' +
+        '<div class="muted">' + methodLabel(p.method) + (p.transaction_number ? ' • رقم العملية: <span dir="ltr">' + esc(p.transaction_number) + '</span>' : ' • من غير رقم عملية') + ' • ' + fmtDateTime(p.created_at) + '</div>' +
+        '<div class="pay-actions">' +
+        (p.proof_url ? '<button class="btn ghost small" data-proof="' + esc(p.proof_url) + '">عرض صورة التحويل</button>' : "") +
+        '<button class="btn small" data-confirm="' + p.id + '">تأكيد الدفع وتفعيل الاشتراك</button>' +
+        '<button class="btn ghost small" data-reject="' + p.id + '">رفض</button>' +
+        '</div><div class="dash-proof"></div><div class="dash-reject"></div></div>';
+    }).join("") + '</div>';
+  }
+  /* Payment history */
+  h += '<div class="card mt"><h3>سجل المدفوعات</h3><div class="mt">' +
+    (dashMemberPayments.length ? dashMemberPayments.map(function(p){
+      const pl = p.plans || {};
+      const pill = p.status === "pending" ? "قيد الانتظار" : p.status === "confirmed" ? "تم تأكيد الدفع" : "مرفوض";
+      return '<div class="visit-row"><span>' + esc(pl.name || "—") + ' • ' + methodLabel(p.method) + ' • ' + fmtPrice(p.amount) + (p.rejection_reason ? ' • السبب: ' + esc(p.rejection_reason) : '') + '</span><span>' + pill + ' — ' + fmtDateTime(p.created_at) + '</span></div>';
+    }).join("") : '<p class="muted">لسه مفيش مدفوعات مسجلة.</p>') + '</div></div>';
+  /* Visit history */
+  h += '<div class="card mt"><h3>سجل الزيارات</h3><div class="mt">' +
+    (dashMemberVisits.length ? dashMemberVisits.map(function(v){
+      return '<div class="visit-row"><span>زيارة' + (v.sessions_deducted ? ' • اتخصم حصة' : '') + '</span><span>' + fmtDateTime(v.checked_in_at) + '</span></div>';
+    }).join("") : '<p class="muted">لسه مفيش زيارات مسجلة.</p>') + '</div></div>' +
+    '<div class="center mt"><a class="btn ghost" href="#/dashboard">رجوع للأعضاء</a></div></section>';
+  /* Print-only member card (visible only when printing). */
+  h += '<div id="printCard"><h2>Power Gym — طنطا</h2><p>كارت العضو</p>' +
+    '<svg id="printBarcode"></svg>' +
+    '<div class="member-no-big" dir="ltr">' + esc(st.member_no) + '</div>' +
+    '<p><b>' + esc(st.full_name) + '</b></p>' +
+    '<p class="muted">' + esc(st.plan_name || "من غير اشتراك") + '</p></div>';
+  return h;
+}
+function dashReloadMember(){ dashMemberLoaded = false; loadDashMember(dashMemberNo); }
+function bindDashMember(){
+  const lf = $("#staffLoginForm");
+  if (lf) { bindReceptionLogin(); return; }
+  const st = dashMember;
+  if (!st || !dashMemberLoaded) return;
+  /* Barcodes (screen + print card). */
+  if (window.JsBarcode) {
+    try { window.JsBarcode("#dashBarcode", String(st.member_no), { format: "CODE128", width: 3, height: 100, displayValue: false, margin: 10, background: "#ffffff", lineColor: "#141518" }); } catch (e) {}
+    try { window.JsBarcode("#printBarcode", String(st.member_no), { format: "CODE128", width: 3, height: 120, displayValue: false, margin: 12, background: "#ffffff", lineColor: "#141518" }); } catch (e) {}
+  }
+  const pc = $("#btnPrintCard");
+  if (pc) pc.addEventListener("click", function(){ window.print(); });
+  /* Freeze / unfreeze */
+  const fz = $("#btnFreeze");
+  if (fz) fz.addEventListener("click", async function(){
+    fz.disabled = true;
+    const res = await sb.rpc("staff_freeze_subscription", { p_subscription_id: st.subscription_id, p_freeze: true });
+    fz.disabled = false;
+    if (res.error) { toast("تعذّر التجميد: " + res.error.message); return; }
+    const r = res.data || {};
+    if (!r.ok) { toast("تعذّر التجميد: " + (r.reason || "خطأ غير معروف")); return; }
+    toast("تم تجميد الاشتراك.");
+    dashReloadMember();
+  });
+  const uf = $("#btnUnfreeze");
+  if (uf) uf.addEventListener("click", async function(){
+    uf.disabled = true;
+    const res = await sb.rpc("staff_freeze_subscription", { p_subscription_id: st.subscription_id, p_freeze: false });
+    uf.disabled = false;
+    if (res.error) { toast("تعذّر إلغاء التجميد: " + res.error.message); return; }
+    const r = res.data || {};
+    if (!r.ok) { toast("تعذّر إلغاء التجميد: " + (r.reason || "خطأ غير معروف")); return; }
+    toast(r.status === "expired" ? "الاشتراك خلص أثناء التجميد — بقى «خلص»." : "تم إلغاء التجميد — الاشتراك نشط تاني.");
+    dashReloadMember();
+  });
+  /* Cancel (two-tap). */
+  const cx = $("#btnCancelSub");
+  if (cx) cx.addEventListener("click", async function(){
+    if (!cx._armed) {
+      cx._armed = true; cx.textContent = "اضغط تاني لتأكيد الإلغاء";
+      setTimeout(function(){ if (cx.isConnected) { cx._armed = false; cx.textContent = "إلغاء الاشتراك"; } }, 5000);
+      return;
+    }
+    cx.disabled = true;
+    const res = await sb.rpc("staff_cancel_subscription", { p_subscription_id: st.subscription_id });
+    if (res.error) { toast("تعذّر الإلغاء: " + res.error.message); cx.disabled = false; return; }
+    const r = res.data || {};
+    if (!r.ok) { toast("تعذّر الإلغاء: " + (r.reason || "خطأ غير معروف")); cx.disabled = false; return; }
+    toast("تم إلغاء الاشتراك.");
+    dashReloadMember();
+  });
+  /* Renewal form */
+  const rf = $("#renewForm");
+  if (rf) rf.addEventListener("submit", async function(e){
+    e.preventDefault();
+    const btn = $("#btnRenew"); btn.disabled = true;
+    try {
+      const plan = planById($("#rPlan").value);
+      const method = (document.querySelector('input[name="rMethod"]:checked') || {}).value || "cash";
+      const txn = $("#rTxn").value.trim();
+      if (!plan || plan.id.indexOf("seed-") === 0) { toast("الباقات من قاعدة البيانات لسه متحملتش — حدّث الصفحة وحاول تاني."); return; }
+      const res = await sb.rpc("staff_create_renewal", { p_member_id: st.member_id, p_plan_id: plan.id, p_method: method, p_transaction_number: txn || null });
+      if (res.error) { toast("تعذّر إنشاء طلب التجديد: " + res.error.message); return; }
+      const r = res.data || {};
+      if (!r.ok) { toast("تعذّر إنشاء طلب التجديد: " + (r.reason === "already_pending" ? "في طلب تجديد معلق أصلًا — أكّد الدفع الأول." : (r.reason || "خطأ غير معروف"))); return; }
+      toast("تم إنشاء طلب تجديد " + r.plan_name + " (" + fmtPrice(r.amount) + ") — قيد الانتظار، أكّد الدفع من هنا.");
+      dashReloadMember();
+    } finally { btn.disabled = false; }
+  });
+  /* Pending payments: proof / confirm / reject (same Stage 3 RPCs). */
+  document.querySelectorAll("[data-proof]").forEach(function(b){
+    b.addEventListener("click", async function(){
+      const row = b.closest(".pay-row");
+      const box = row ? row.querySelector(".dash-proof") : null;
+      if (!box) return;
+      if (box.innerHTML) { box.innerHTML = ""; return; }
+      box.innerHTML = '<p class="muted mt">جارٍ تحميل صورة التحويل…</p>';
+      const res = await sb.storage.from("payment-proofs").createSignedUrl(b.getAttribute("data-proof"), 3600);
+      if (res.error) { box.innerHTML = '<div class="error">تعذّر فتح صورة التحويل: ' + esc(res.error.message) + '</div>'; return; }
+      box.innerHTML = '<img class="proof-img" src="' + esc(res.data.signedUrl) + '" alt="صورة التحويل">';
+    });
+  });
+  document.querySelectorAll("[data-confirm]").forEach(function(b){
+    b.addEventListener("click", async function(){
+      if (!b._armed) {
+        b._armed = true; b.textContent = "اضغط تاني للتأكيد";
+        setTimeout(function(){ if (b.isConnected) { b._armed = false; b.textContent = "تأكيد الدفع وتفعيل الاشتراك"; } }, 5000);
+        return;
+      }
+      b.disabled = true;
+      const res = await sb.rpc("confirm_payment", { p_payment_id: b.getAttribute("data-confirm") });
+      if (res.error) { toast("تعذّر تأكيد الدفع: " + res.error.message); b.disabled = false; return; }
+      const r = res.data || {};
+      if (!r.ok) { toast("تعذّر تأكيد الدفع: " + (r.reason || "خطأ غير معروف")); b.disabled = false; return; }
+      toast("تم تأكيد الدفع وتفعيل اشتراك " + (r.full_name || "") + ".");
+      dashReloadMember();
+    });
+  });
+  document.querySelectorAll("[data-reject]").forEach(function(b){
+    b.addEventListener("click", function(){
+      const row = b.closest(".pay-row");
+      const box = row ? row.querySelector(".dash-reject") : null;
+      if (!box) return;
+      if (box.innerHTML) { box.innerHTML = ""; return; }
+      box.innerHTML = '<div class="mt"><label>سبب الرفض (هيوصل للعضو في البريد الوارد)</label><textarea id="dashRejectReason" rows="2" placeholder="مثال: صورة التحويل مش واضحة"></textarea><button class="btn block mt" id="btnDashDoReject">تأكيد الرفض</button></div>';
+      const dr = $("#btnDashDoReject");
+      if (dr) dr.addEventListener("click", async function(){
+        const reason = ($("#dashRejectReason").value || "").trim();
+        if (reason.length < 3) { toast("اكتب سبب الرفض الأول."); return; }
+        dr.disabled = true;
+        const res = await sb.rpc("reject_payment", { p_payment_id: b.getAttribute("data-reject"), p_reason: reason });
+        if (res.error) { toast("تعذّر رفض الطلب: " + res.error.message); dr.disabled = false; return; }
+        const r = res.data || {};
+        if (!r.ok) { toast("تعذّر رفض الطلب: " + (r.reason || "خطأ غير معروف")); dr.disabled = false; return; }
+        toast("تم رفض الطلب — وصل للعضو سبب الرفض في البريد الوارد.");
+        dashReloadMember();
+      });
+    });
+  });
+}
+
+/* ---- Alerts ---- */
+async function loadDashAlerts(){
+  if (!sb || !currentStaff) return;
+  dashAlertsLoading = true; dashAlertsError = null;
+  const res = await sb.rpc("staff_alerts");
+  dashAlertsLoading = false;
+  if (res.error) { dashAlertsError = res.error.message; dashAlerts = []; }
+  else dashAlerts = res.data || [];
+  dashAlertsLoaded = true;
+  if ((location.hash || "#/").indexOf("#/dashboard/alerts") === 0) render(true);
+}
+function dashAlertsHtml(){
+  if (!dashAlertsLoaded) return '<div class="card"><p class="muted">جارٍ تحميل التنبيهات…</p></div>';
+  if (dashAlertsError) return '<div class="card"><div class="error">تعذّر تحميل التنبيهات: ' + esc(dashAlertsError) + '</div></div>';
+  if (!dashAlerts.length) return '<div class="card center"><h3>التنبيهات</h3><p class="muted mt">مفيش اشتراكات قربت تخلص في الـ 14 يوم الجايين.</p></div>';
+  return '<div class="card"><h3>اشتراكات قربت تخلص (' + dashAlerts.length + ')</h3><div class="mt">' + dashAlerts.map(function(a){
+    const leftTxt = a.plan_sessions != null ? "فاضل " + a.sessions_left + " حصة" : "فاضل " + daysText(a.days_left == null ? 0 : a.days_left);
+    const msg = "أهلاً " + a.full_name + "، اشتراكك في Power Gym قرب يخلص، " + leftTxt + ". تقدر تجدد من الاستقبال في أقرب وقت.";
+    return '<div class="visit-row"><span><b>' + esc(a.full_name) + '</b> — عضو رقم <b dir="ltr">' + esc(a.member_no) + '</b><br>' +
+      '<span class="muted">' + esc(a.plan_name || "—") + ' • ' + esc(leftTxt) + ' • ينتهي ' + fmtDate(a.ends_at) + '</span></span>' +
+      '<span><a class="btn small" href="' + waLink(a.phone, msg) + '" target="_blank" rel="noopener">واتساب</a> ' +
+      '<a class="btn ghost small" href="#/dashboard/member/' + a.member_no + '">فتح العضو</a></span></div>';
+  }).join("") + '</div></div>';
+}
+
+/* ---- Reports ---- */
+async function loadDashReports(){
+  if (!sb || !currentStaff) return;
+  dashReportsLoading = true; dashReportsError = null;
+  const res = await sb.rpc("staff_reports");
+  dashReportsLoading = false;
+  if (res.error) { dashReportsError = res.error.message; dashReports = null; }
+  else dashReports = res.data || null;
+  dashReportsLoaded = true;
+  if ((location.hash || "#/").indexOf("#/dashboard/reports") === 0) render(true);
+}
+function dashReportsHtml(){
+  const monthName = new Date().toLocaleDateString("ar-EG-u-nu-latn", { month: "long", year: "numeric" });
+  if (!dashReportsLoaded) return '<div class="card"><p class="muted">جارٍ تحميل التقارير…</p></div>';
+  if (dashReportsError) return '<div class="card"><div class="error">تعذّر تحميل التقارير: ' + esc(dashReportsError) + '</div></div>';
+  const r = dashReports || {};
+  const card = function(num, lbl){ return '<div class="stat-card"><div class="num">' + num + '</div><div class="lbl">' + lbl + '</div></div>'; };
+  return '<div class="card"><h3>تقارير — ' + esc(monthName) + '</h3>' +
+    '<p class="muted">كل الأرقام محسوبة من السيرفر.</p><div class="stat-grid mt">' +
+    card(fmtPrice(r.revenue_this_month || 0), "إيراد الشهر ده") +
+    card(Number(r.active_members || 0).toLocaleString("en-US"), "أعضاء نشطين") +
+    card(Number(r.joined_today || 0).toLocaleString("en-US"), "انضموا النهاردة") +
+    card(Number(r.subscriptions_ended || 0).toLocaleString("en-US"), "اشتراكات خلصت") +
+    card(Number(r.visits_today || 0).toLocaleString("en-US"), "زيارات النهاردة") +
+    '</div></div>';
+}
+
+/* ---- Messages ---- */
+function dashMessagesHtml(){
+  return '<div class="card"><h3>إرسال رسالة للأعضاء</h3>' +
+    '<p class="muted">الرسالة بتوصل للبريد الوارد بتاع العضو (في حسابه) وبيظهر عليها علامة "غير مقروءة".</p>' +
+    '<form id="dashMsgForm" class="mt">' +
+    '<label>الرسالة لـ</label><div class="radio-row">' +
+    '<label class="radio-pill"><input type="radio" name="msgTarget" value="all" checked> كل الأعضاء</label>' +
+    '<label class="radio-pill"><input type="radio" name="msgTarget" value="one"> عضو واحد</label></div>' +
+    '<div id="msgOneBox" style="display:none">' +
+    '<label for="msgMemberNo">رقم العضو</label><input id="msgMemberNo" type="text" inputmode="numeric" placeholder="مثال: 500">' +
+    '<button type="button" class="btn ghost small mt" id="btnMsgCheck">تحقق من العضو</button> <span id="msgMemberName" class="muted"></span></div>' +
+    '<label for="msgTitle">عنوان الرسالة</label><input id="msgTitle" type="text" placeholder="مثال: تذكير بتجديد الاشتراك" required>' +
+    '<label for="msgBody">نص الرسالة</label><textarea id="msgBody" rows="4" placeholder="اكتب نص الرسالة بالعربي" required></textarea>' +
+    '<button class="btn block mt" type="submit" id="btnSendMsg">إرسال</button>' +
+    '</form></div>';
+}
+function bindDashMessages(){
+  const form = $("#dashMsgForm");
+  if (!form) return;
+  const radios = document.querySelectorAll('input[name="msgTarget"]');
+  const toggleOne = function(){
+    const v = (document.querySelector('input[name="msgTarget"]:checked') || {}).value || "all";
+    $("#msgOneBox").style.display = v === "one" ? "block" : "none";
+    if (v !== "one") dashMsgResolved = null;
+  };
+  radios.forEach(function(r){ r.addEventListener("change", toggleOne); });
+  toggleOne();
+  const chk = $("#btnMsgCheck");
+  if (chk) chk.addEventListener("click", async function(){
+    const raw = ($("#msgMemberNo").value || "").trim();
+    if (!/^[0-9]+$/.test(raw)) { $("#msgMemberName").textContent = "اكتب رقم عضو صحيح."; return; }
+    chk.disabled = true;
+    const res = await sb.rpc("staff_member_status", { p_member_no: parseInt(raw, 10) });
+    chk.disabled = false;
+    if (res.error) { $("#msgMemberName").textContent = "تعذّر التحقق: " + res.error.message; dashMsgResolved = null; return; }
+    const info = res.data;
+    if (!info || !info.found) { $("#msgMemberName").textContent = "مفيش عضو بالرقم ده."; dashMsgResolved = null; return; }
+    dashMsgResolved = { member_id: info.member_id, full_name: info.full_name, member_no: info.member_no };
+    $("#msgMemberName").textContent = "العضو: " + info.full_name + " (رقم " + info.member_no + ")";
+  });
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+    const btn = $("#btnSendMsg"); btn.disabled = true;
+    try {
+      const target = (document.querySelector('input[name="msgTarget"]:checked') || {}).value || "all";
+      const title = $("#msgTitle").value.trim();
+      const body = $("#msgBody").value.trim();
+      if (title.length < 3) { toast("اكتب عنوان للرسالة."); return; }
+      if (body.length < 3) { toast("اكتب نص الرسالة."); return; }
+      let memberId = null;
+      if (target === "one") {
+        if (!dashMsgResolved) { toast("دوس «تحقق من العضو» الأول عشان نتأكد من الرقم."); return; }
+        memberId = dashMsgResolved.member_id;
+      }
+      const res = await sb.rpc("staff_send_message", { p_member_id: memberId, p_title: title, p_body: body });
+      if (res.error) { toast("تعذّر إرسال الرسالة: " + res.error.message); return; }
+      const r = res.data || {};
+      if (!r.ok) { toast("تعذّر إرسال الرسالة: " + (r.reason || "خطأ غير معروف")); return; }
+      toast("تم إرسال الرسالة لـ " + r.count + (r.count === 1 ? " عضو." : " عضو."));
+      $("#msgTitle").value = ""; $("#msgBody").value = "";
+      dashMsgResolved = null; $("#msgMemberName").textContent = "";
+    } finally { btn.disabled = false; }
+  });
+}
+
+/* ---- Plans management (admin only) ---- */
+async function loadDashPlans(){
+  if (!sb || !currentStaff) return;
+  dashPlansLoading = true;
+  const res = await sb.from("plans").select("*").order("sort_order");
+  dashPlans = res.data || [];
+  dashPlansLoaded = true; dashPlansLoading = false;
+  if ((location.hash || "#/").indexOf("#/dashboard/plans") === 0) render(true);
+}
+function dashPlansHtml(){
+  if (!dashPlansLoaded) return '<div class="card"><p class="muted">جارٍ تحميل الباقات…</p></div>';
+  let h = '<div class="card"><h3>الباقات</h3>' +
+    '<p class="muted">التعديلات بتظهر على الموقع العام فورًا — الباقات بتتقرا من نفس الجدول.</p>' +
+    '<button class="btn block mt" id="btnNewPlan">+ باقة جديدة</button></div>';
+  if (dashPlanEdit) {
+    const p = dashPlanEdit === "new" ? null : dashPlanEdit;
+    h += '<div class="card mt"><h3>' + (p ? 'تعديل باقة: ' + esc(p.name) : 'باقة جديدة') + '</h3>' +
+      '<form id="planForm">' +
+      '<label for="plName">اسم الباقة</label><input id="plName" type="text" value="' + esc(p ? p.name : "") + '" required>' +
+      '<label for="plPrice">السعر (ج.م)</label><input id="plPrice" type="number" min="0" step="1" value="' + (p ? p.price : "") + '" required>' +
+      '<label for="plDuration">المدة (يوم)</label><input id="plDuration" type="number" min="1" step="1" value="' + (p ? p.duration_days : 30) + '" required>' +
+      '<label for="plSessions">عدد الحصص (سيبه فاضي للدخول غير المحدود)</label><input id="plSessions" type="number" min="1" step="1" value="' + (p && p.sessions ? p.sessions : "") + '">' +
+      '<label for="plFeatures">المميزات — كل ميزة في سطر</label><textarea id="plFeatures" rows="4">' + esc(p && p.features ? p.features.join("\n") : "") + '</textarea>' +
+      '<label for="plSort">ترتيب العرض</label><input id="plSort" type="number" min="0" step="1" value="' + (p ? p.sort_order : 0) + '">' +
+      '<label class="radio-pill"><input type="checkbox" id="plFreeze"' + (p && p.can_freeze ? " checked" : "") + '> يقبل التجميد</label> ' +
+      '<label class="radio-pill"><input type="checkbox" id="plPopular"' + (p && p.is_popular ? " checked" : "") + '> الأكثر طلبًا</label>' +
+      '<button class="btn block mt" type="submit" id="btnSavePlan">حفظ الباقة</button>' +
+      '<button type="button" class="btn ghost block mt" id="btnCancelPlan">إلغاء</button>' +
+      '</form></div>';
+  }
+  h += '<div class="card mt"><div class="mt">' + (dashPlans.length ? dashPlans.map(function(p){
+    return '<div class="pay-row"><div class="row-head"><span>' + esc(p.name) + (p.is_popular ? ' <span class="status-pill">الأكثر طلبًا</span>' : '') + (p.is_active ? '' : ' <span class="status-pill off">موقوفة</span>') + '</span><span>' + fmtPrice(p.price) + '</span></div>' +
+      '<div class="muted">' + esc(planMeta(p)) + '</div>' +
+      '<div class="pay-actions">' +
+      '<button class="btn ghost small" data-edit-plan="' + p.id + '">تعديل</button>' +
+      (p.is_active
+        ? '<button class="btn ghost small" data-stop-plan="' + p.id + '">إيقاف</button>'
+        : '<button class="btn small" data-stop-plan="' + p.id + '">تشغيل تاني</button>') +
+      '</div></div>';
+  }).join("") : '<p class="muted">مفيش باقات.</p>') + '</div></div>';
+  return h;
+}
+function bindDashPlans(){
+  const np = $("#btnNewPlan");
+  if (np) np.addEventListener("click", function(){ dashPlanEdit = "new"; render(true); });
+  document.querySelectorAll("[data-edit-plan]").forEach(function(b){
+    b.addEventListener("click", function(){
+      const p = dashPlans.find(function(x){ return x.id === b.getAttribute("data-edit-plan"); });
+      if (p) { dashPlanEdit = p; render(true); }
+    });
+  });
+  document.querySelectorAll("[data-stop-plan]").forEach(function(b){
+    b.addEventListener("click", async function(){
+      const p = dashPlans.find(function(x){ return x.id === b.getAttribute("data-stop-plan"); });
+      if (!p) return;
+      b.disabled = true;
+      const res = await sb.rpc("staff_set_plan_active", { p_plan_id: p.id, p_active: !p.is_active });
+      if (res.error) { toast("تعذّر تغيير حالة الباقة: " + res.error.message); b.disabled = false; return; }
+      const r = res.data || {};
+      if (!r.ok) { toast("تعذّر تغيير حالة الباقة: " + (r.reason || "خطأ غير معروف")); b.disabled = false; return; }
+      toast(p.is_active ? "تم إيقاف الباقة — مش هتظهر في الموقع العام." : "تم تشغيل الباقة تاني.");
+      dashPlansLoaded = false; loadDashPlans(); loadCatalog();
+    });
+  });
+  const cf = $("#planForm");
+  if (cf) cf.addEventListener("submit", async function(e){
+    e.preventDefault();
+    const btn = $("#btnSavePlan"); btn.disabled = true;
+    try {
+      const p = dashPlanEdit === "new" ? null : dashPlanEdit;
+      const name = $("#plName").value.trim();
+      const price = Number($("#plPrice").value);
+      const duration = parseInt($("#plDuration").value, 10);
+      const sessionsRaw = $("#plSessions").value.trim();
+      const sessions = sessionsRaw === "" ? null : parseInt(sessionsRaw, 10);
+      const features = $("#plFeatures").value.split("\n").map(function(s){ return s.trim(); }).filter(function(s){ return s.length > 0; });
+      const sortOrder = parseInt($("#plSort").value, 10) || 0;
+      const canFreeze = $("#plFreeze").checked;
+      const isPopular = $("#plPopular").checked;
+      if (name.length < 2) { toast("اكتب اسم الباقة."); return; }
+      if (!(price >= 0)) { toast("اكتب سعر صحيح."); return; }
+      if (!(duration > 0)) { toast("اكتب مدة صحيحة بالأيام."); return; }
+      if (sessions !== null && !(sessions > 0)) { toast("عدد الحصص لازم يكون رقم أكبر من صفر، أو سيبه فاضي."); return; }
+      const res = await sb.rpc("staff_save_plan", {
+        p_plan_id: p ? p.id : null, p_name: name, p_price: price,
+        p_duration_days: duration, p_sessions: sessions,
+        p_features: features, p_can_freeze: canFreeze,
+        p_is_popular: isPopular, p_sort_order: sortOrder
+      });
+      if (res.error) { toast("تعذّر حفظ الباقة: " + res.error.message); return; }
+      const r = res.data || {};
+      if (!r.ok) { toast("تعذّر حفظ الباقة: " + (r.reason || "خطأ غير معروف")); return; }
+      toast(p ? "تم تعديل الباقة." : "تمت إضافة الباقة الجديدة.");
+      dashPlanEdit = null; dashPlansLoaded = false;
+      loadDashPlans(); loadCatalog();
+    } finally { btn.disabled = false; }
+  });
+  const cx = $("#btnCancelPlan");
+  if (cx) cx.addEventListener("click", function(){ dashPlanEdit = null; render(true); });
+}
+
+</script>
+<script>
 /* ---------------- Init ---------------- */
 (async function init(){
   await loadCatalog();
