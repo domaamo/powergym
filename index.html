@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Power Gym — El Mahalla El Kubra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{var _l=localStorage.getItem("pg_lang");if(!_l){var _h=location.hash||"";_l=(_h.indexOf("#/dashboard")===0||_h==="#/reception"||_h==="#/staff/login")?"ar":"en";}document.documentElement.lang=_l;document.documentElement.dir=_l==="ar"?"rtl":"ltr";}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>/* JsBarcode 3.0.1 (CODE128) — embedded inline, no CDN. The old jsdelivr dist/ URL 404s. */
@@ -19,22 +19,27 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
 :root{
-  --bg:#0A0A0C;--surface:#101013;--surface-2:#16161A;--line:#232327;
-  --text:#F4F4F2;--muted:#9A9AA2;--dim:#6C6C74;
-  --red:#C1121F;--red-deep:#8E0D16;--red-soft:rgba(193,18,31,0.12);
-  --ok:#3FB950;--warn:#D29922;
-  /* legacy aliases — same dark values, kept so the rest of the app keeps working */
-  --bg2:#101013;--surface2:#16161A;--bg-alt:#16161A;--header-bg:#0A0A0C;--hero-bg:#0A0A0C;
-  --hero-text:#F4F4F2;--hero-muted:#9A9AA2;--input-bg:#16161A;
-  --input-text:#F4F4F2;--input-line:#232327;--red-soft-text:#F4F4F2;
+  /* Fix pass A tokens — one source of truth (overrides the v1 prompt's
+     tokens wherever they disagreed: bg/surface/line/text/muted/dim,
+     brand #E11D2E, success #22C55E, warning #F59E0B). */
+  --bg:#08080A;--surface:#0E0E10;--surface-2:#131315;--line:#1C1C1F;
+  --text:#F5F5F5;--muted:#8A8A90;--dim:#5A5A60;
+  --red:#E11D2E;--red-deep:#B3121F;--red-soft:rgba(225,29,46,0.12);
+  --brand:#E11D2E;--elevated:#131315;--divider:rgba(255,255,255,0.06);
+  --ok:#22C55E;--warn:#F59E0B;
+  /* legacy aliases — same new dark values, kept so the rest of the app keeps working */
+  --bg2:#0E0E10;--surface2:#131315;--bg-alt:#131315;--header-bg:#08080A;--hero-bg:#08080A;
+  --hero-text:#F5F5F5;--hero-muted:#8A8A90;--input-bg:#131315;
+  --input-text:#F5F5F5;--input-line:#1C1C1F;--red-soft-text:#F5F5F5;
   --shadow:0 10px 30px rgba(0,0,0,.35);
 }
-body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;overflow-x:clip}
+body{font-family:'Inter','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;overflow-x:clip;overflow-wrap:anywhere}
 img{max-width:100%;display:block}
 a{color:var(--red);text-decoration:none}
 button{font-family:inherit;cursor:pointer}
 input,select,textarea{font-family:inherit;font-size:16px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+html,body,input,button,select,textarea,table{font-family:'Inter','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif}
+.wrap{max-width:1440px;margin:0 auto;padding:0 16px}
 main{padding:0 0 64px;min-height:60vh}
 main .wrap{padding-top:0}
 
@@ -46,7 +51,7 @@ main .wrap{padding-top:0}
    Desktop keeps the clean row nav. Every header control is a
    44px tap target; nothing in the header can overflow at 360px. */
 header.site{background:var(--header-bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.header-in{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding:0 16px;height:64px;max-width:1080px;margin:0 auto}
+.header-in{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding:0 16px;height:64px;max-width:1440px;margin:0 auto}
 .header-in .brand{flex:none;line-height:0}
 .header-in .logo{height:44px;width:auto}
 .burger{display:none;align-items:center;justify-content:center;flex:none;width:44px;height:44px;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:8px;font-size:22px;line-height:1}
@@ -65,7 +70,7 @@ nav.main a:hover{color:var(--red)}
   .header-in .logo{height:38px}
   .burger{display:flex}
   #headerAuth{display:none}
-  nav.main{display:none;position:absolute;top:100%;left:0;right:0;inset-inline:0;flex-direction:column;align-items:stretch;gap:2px;overflow:visible;margin-inline-start:0;background:var(--header-bg);border-bottom:1px solid var(--line);padding:10px 12px 14px;box-shadow:var(--shadow)}
+  nav.main{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;align-items:stretch;gap:2px;overflow:visible;margin-inline-start:0;background:var(--header-bg);border-bottom:1px solid var(--line);padding:10px 12px 14px;box-shadow:var(--shadow)}
   nav.main.open{display:flex}
   nav.main a{padding:13px 14px;font-size:17px}
   nav.main .nav-cta{margin-top:8px;padding:13px 16px;font-size:16px}
@@ -87,8 +92,8 @@ nav.main a:hover{color:var(--red)}
    a short CSS keyframe on content that is VISIBLE by default, so
    a failed/slow load or disabled animation can never leave an
    empty black hero. No vw margins (they caused horizontal overflow). */
-.hero{position:relative;overflow:hidden;background:var(--hero-bg);color:var(--hero-text);display:flex;align-items:center;border-bottom:4px solid var(--red);margin-left:-16px;margin-right:-16px;padding:64px 0 56px}
-#about{scroll-margin-top:80px}
+.hero{position:relative;overflow:hidden;background:var(--hero-bg);color:var(--hero-text);display:flex;align-items:center;border-bottom:4px solid var(--red);margin-inline:-16px;padding:64px 0 56px}
+#about{scroll-margin-top:96px}
 .hero-copy{position:relative;z-index:2;padding:0 16px;max-width:780px}
 .hero-wordmark{font-size:clamp(50px,11vw,124px);font-weight:800;line-height:.95;letter-spacing:-1px;white-space:nowrap;text-align:start}
 .hero-wordmark .accent{color:var(--red)}
@@ -110,7 +115,7 @@ nav.main a:hover{color:var(--red)}
 .hero-copy>*:nth-child(5){animation-delay:.24s}
 .hero-copy>*:nth-child(6){animation-delay:.3s}
 .hero-copy>*:nth-child(7){animation-delay:.36s}
-@keyframes heroIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes heroIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (max-width:760px){
   .hero{padding:48px 0 44px}
   .hero-wordmark{font-size:clamp(46px,13.5vw,64px)}
@@ -147,7 +152,7 @@ section.block .sub{color:var(--muted);margin-bottom:24px;max-width:640px}
 /* step 6 — offers, badges, training, settings */
 .old-price{text-decoration:line-through;opacity:.55;font-size:16px;font-weight:700;margin-inline-start:8px}
 .offer-tag{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--red);color:#ffffff;font-size:12px;font-weight:800}
-.badge-custom{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--badge-c,#d81f26);color:#ffffff;border-radius:999px;padding:5px 16px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:2}
+.badge-custom{position:absolute;top:-13px;inset-inline:0;margin-inline:auto;width:max-content;background:var(--badge-c,#d81f26);color:#ffffff;border-radius:999px;padding:5px 16px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:2}
 .plan-opts{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px}
 .plan-opts .opt-chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;background:var(--bg-alt);color:var(--text)}
 .plan-opts .opt-chip.access{opacity:.75}
@@ -222,7 +227,7 @@ label{display:block;font-weight:700;margin:14px 0 6px}
 input[type=text],input[type=email],input[type=tel],input[type=password],input[type=number],select,textarea{width:100%;border:1px solid var(--input-line);border-radius:8px;padding:12px;background:var(--input-bg);color:var(--input-text)}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
 .hint{font-size:14px;color:var(--muted);margin-top:4px}
-.error{background:var(--red-soft);color:var(--red-soft-text);border:1px solid var(--red-soft-text);border-radius:8px;padding:12px;margin:14px 0;font-weight:700}
+.error{min-height:40px;display:flex;align-items:center;background:var(--red-soft);color:#ff5a60;border:1px solid rgba(225,29,46,.4);border-radius:8px;padding:8px 12px;margin:12px 0;font-size:13px;font-weight:600;line-height:1.4}
 .note{background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--red);border-radius:8px;padding:12px;margin:14px 0}
 .radio-row{display:flex;gap:10px;flex-wrap:wrap}
 .radio-pill{flex:1;min-width:140px;border:1px solid var(--input-line);border-radius:8px;padding:12px;text-align:center;font-weight:700;cursor:pointer;background:var(--input-bg)}
@@ -276,7 +281,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-off
 /* Banner + toast */
 .banner{background:#17181b;color:#ffffff;text-align:center;padding:10px 16px;font-weight:700;font-size:14px}
 .banner b{color:#ffffff}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17181b;color:#ffffff;padding:12px 20px;border-radius:8px;font-weight:700;max-width:90vw;text-align:center;z-index:99;display:none;box-shadow:0 4px 24px rgba(0,0,0,.3)}
+#toast{position:fixed;bottom:20px;inset-inline:0;margin-inline:auto;width:max-content;background:#17181b;color:#ffffff;padding:12px 20px;border-radius:8px;font-weight:700;max-width:90vw;text-align:center;z-index:99;display:none;box-shadow:0 4px 24px rgba(0,0,0,.3)}
 
 /* Footer — charcoal in both themes (brand) */
 footer.site{background:#17181b;color:#ffffff;margin-top:56px;padding:32px 0}
@@ -317,12 +322,12 @@ footer.site .staff-link{opacity:.75;font-size:13px}
 @media print{
   body *{visibility:hidden !important}
   #printCard, #printCard *{visibility:visible !important}
-  #printCard{display:block !important;position:absolute;top:0;left:0;right:0;padding:32px 16px;text-align:center;background:#ffffff;color:#141518}
+  #printCard{display:block !important;position:absolute;top:0;inset-inline:0;padding:32px 16px;text-align:center;background:#ffffff;color:#141518}
   #printCard svg{width:100%;max-width:420px;height:auto;margin:0 auto}
 }
 
 /* ---------- Reveal on scroll (staggered, never all at once) ---------- */
-.reveal{opacity:0;transform:translateY(12px);transition:opacity .4s ease-out,transform .4s ease-out}
+.reveal{opacity:0;transform:translateY(8px);transition:opacity .4s cubic-bezier(0.2,0.7,0.3,1),transform .4s cubic-bezier(0.2,0.7,0.3,1)}
 .reveal.in{opacity:1;transform:none}
 @media (max-width:640px){
   .hero h1{font-size:clamp(28px,7vw,40px)}
@@ -338,12 +343,16 @@ footer.site .staff-link{opacity:.75;font-size:13px}
 }
 
 /* ============ v2 DESIGN SYSTEM overrides (prompt §2) ============ */
-html[lang="ar"] body{font-family:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif}
+html[lang="ar"] body,html[lang="ar"] input,html[lang="ar"] button,html[lang="ar"] select,html[lang="ar"] textarea,html[lang="ar"] table{font-family:'IBM Plex Sans Arabic','Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.wrap{max-width:1400px;padding:0 48px}
-@media (max-width:760px){.wrap{padding:0 20px}}
-/* radius: 2px everywhere; 999px only avatars / status dots */
-.btn,.card,.plan-card,.tool-btn,.burger,.dash-tabs a,.stat-card,.ov-card,.set-group,.info-card,#toast,.status-pill,.badge-custom,.offer-tag,.offer-st,input[type=text],input[type=email],input[type=tel],input[type=password],input[type=number],select,textarea,.radio-pill,.pg-plan,.pg-panel,.pg-skel{border-radius:2px}
+.wrap{max-width:1440px;padding:0 48px}
+@media (max-width:760px){.wrap{padding:0 16px}}
+/* Fix pass A — radius scale: 14px cards / 8px buttons+inputs / 999px chips+pills.
+   Replaces the old 2px-everywhere rule. Sharp corners survive only on the
+   statement/display type, which never had a radius. */
+.card,.plan-card,.stat-card,.ov-card,.set-group,.info-card,.pg-plan,.pg-panel,.pg-skel,#toast{border-radius:14px}
+.btn,.tool-btn,.burger,input[type=text],input[type=email],input[type=tel],input[type=password],input[type=number],select,textarea{border-radius:8px}
+.status-pill,.badge-custom,.offer-tag,.offer-st,.dash-tabs a,.radio-pill{border-radius:999px}
 .avatar-circle{border-radius:999px}
 .msg-dot{border-radius:50%}
 /* buttons: 48px desktop / 44px mobile, uppercase 11px labels */
@@ -356,7 +365,7 @@ html[lang="ar"] body{font-family:'IBM Plex Sans Arabic','Inter',system-ui,sans-s
 /* ---------- header: transparent over hero, solid after 80px ---------- */
 header.site{background:transparent;border-bottom:1px solid transparent;transition:background 200ms ease-out,border-color 200ms ease-out}
 header.site.scrolled{background:var(--bg);border-bottom:1px solid var(--line)}
-.header-in{height:72px;max-width:1400px;padding:0 48px}
+.header-in{height:72px;max-width:1440px;padding:0 48px}
 .header-in .logo{height:40px}
 nav.main a{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--text);background:transparent;font-weight:600;padding:8px 12px}
 nav.main a.active{background:transparent;color:var(--text);box-shadow:inset 0 -2px 0 var(--red)}
@@ -385,13 +394,14 @@ html[lang="ar"] .pg-statement,html[lang="ar"] .pg-hero-stmt,html[lang="ar"] .pg-
 .pg-head-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-top:16px}
 @media (max-width:760px){.pg-head-grid{grid-template-columns:1fr;gap:16px}}
 .pg-meta-row{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:32px}
-.pg-page-head{padding-top:96px}
+.pg-page-head{padding-top:96px;scroll-margin-top:96px}
+@media (max-width:760px){.pg-page-head{padding-top:88px;scroll-margin-top:88px}}
 .pg-red-rule{width:24px;height:2px;background:var(--red);margin:24px 0}
 /* ---------- hero ---------- */
 .pg-hero{position:relative;min-height:720px;display:flex;align-items:center;overflow:hidden;margin:0 -48px;padding:96px 48px;background:#000}
 .pg-hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(35%) brightness(.7)}
-.pg-hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,12,.93) 0%,rgba(10,10,12,.75) 45%,rgba(10,10,12,.28) 100%)}
-html[dir="rtl"] .pg-hero-scrim{background:linear-gradient(270deg,rgba(10,10,12,.93) 0%,rgba(10,10,12,.75) 45%,rgba(10,10,12,.28) 100%)}
+.pg-hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,10,.93) 0%,rgba(8,8,10,.75) 45%,rgba(8,8,10,.28) 100%)}
+html[dir="rtl"] .pg-hero-scrim{background:linear-gradient(270deg,rgba(8,8,10,.93) 0%,rgba(8,8,10,.75) 45%,rgba(8,8,10,.28) 100%)}
 .pg-hero-in{position:relative;z-index:2;width:100%}
 .pg-hero-stmt{font-family:'Anton','IBM Plex Sans Arabic',sans-serif;font-size:96px;line-height:.92;letter-spacing:-.01em;text-transform:uppercase;font-weight:400}
 .pg-hero-stmt .pg-red-sq{width:14px;height:14px}
@@ -413,29 +423,35 @@ html[dir="rtl"] .pg-hero-scrim{background:linear-gradient(270deg,rgba(10,10,12,.
 html[lang="ar"] .pg-proof-num{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700}
 .pg-proof-lbl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:8px}
 @media (max-width:760px){.pg-proof{grid-template-columns:1fr 1fr;gap:24px 0;margin:0 -20px;padding:32px 20px}.pg-proof-cell:nth-child(3){border-inline-start:0;padding-inline-start:0}}
-/* ---------- v2 plan cards ---------- */
-.pg-plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-@media (max-width:1000px){.pg-plans-grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.pg-plans-grid{grid-template-columns:1fr}}
-.pg-plan{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;transition:border-color 200ms ease-out}
-.pg-plan:hover{border-color:rgba(193,18,31,.4)}
-.pg-plan.popular{border:1px solid var(--red);background:linear-gradient(rgba(193,18,31,.12),rgba(193,18,31,.12)),var(--surface)}
-.pg-plan-photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--surface-2)}
-.pg-plan-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.pg-plan-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),transparent 55%)}
-.pg-plan-idx{position:absolute;top:12px;inset-inline-end:12px;font-size:11px;color:var(--muted);z-index:2}
-.pg-plan-name{position:absolute;left:16px;right:16px;bottom:12px;z-index:2;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#fff;font-weight:600}
-.pg-badge{background:var(--red);color:#fff;font-size:10px;letter-spacing:.12em;padding:4px 8px;text-transform:uppercase;font-weight:700}
-.pg-plan-body{padding:24px 24px 20px;display:flex;flex-direction:column;flex:1}
-.pg-price-row{display:flex;align-items:flex-start;gap:10px}
-.pg-price-num{font-family:'Anton',sans-serif;font-size:56px;line-height:.92;font-weight:400}
-@media (max-width:760px){.pg-price-num{font-size:44px}}
-.pg-price-unit{font-size:10px;color:var(--muted);line-height:1.6;padding-top:8px;text-transform:uppercase;letter-spacing:.08em}
-.pg-plan-desc{font-size:13px;color:var(--muted);margin-top:10px}
-.pg-wo-line{font-size:12px;color:var(--dim);margin-top:12px}
-.pg-plan-cta{margin-top:20px;border-top:1px solid var(--line);background:var(--surface-2);color:var(--text);width:100%}
-.pg-plan.popular .pg-plan-cta{background:var(--red);color:#fff;border-top-color:var(--red)}
-.pg-plan-skel{min-height:520px}
+/* ---------- v2 plan cards (Worker B: one photo card, no text panel) ---------- */
+.pg-plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,340px));gap:16px;justify-content:center}
+@media (max-width:1000px){.pg-plans-grid{grid-template-columns:repeat(2,minmax(0,340px))}}
+@media (max-width:640px){.pg-plans-grid{grid-template-columns:minmax(0,340px)}}
+.pg-plan{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:12px;background:var(--surface);border:1px solid var(--line);transition:opacity .4s cubic-bezier(0.2,0.7,0.3,1),transform 200ms cubic-bezier(0.2,0.7,0.3,1),border-color 200ms cubic-bezier(0.2,0.7,0.3,1),box-shadow 200ms cubic-bezier(0.2,0.7,0.3,1)}
+.pg-plan:not(.popular):hover{border-color:rgba(225,29,46,.4)}
+.pg-plan:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(0,0,0,0.55)}
+.pg-plan.popular{border:1px solid var(--brand)}
+.pg-plan-img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);transition:transform 400ms cubic-bezier(0.2,0.7,0.3,1)}
+.pg-plan:hover .pg-plan-img{transform:scale(1.04)}
+.pg-plan::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,0.95) 0%,rgba(0,0,0,0.80) 30%,rgba(0,0,0,0.35) 58%,rgba(0,0,0,0) 85%)}
+.pg-plan-pop{position:absolute;top:12px;inset-inline-start:16px;z-index:2;font-size:9px;font-weight:700;color:var(--brand)}
+html[lang="en"] .pg-plan-pop{text-transform:uppercase}
+.pg-plan-idx{position:absolute;top:12px;inset-inline-end:12px;z-index:2;font-size:10px;font-weight:600;color:rgba(255,255,255,0.55)}
+.pg-plan-content{position:absolute;inset-inline:16px;bottom:16px;z-index:2;display:flex;flex-direction:column;gap:6px;text-align:start}
+.pg-plan-name{font-size:11px;font-weight:600;color:rgba(255,255,255,0.85)}
+html[lang="en"] .pg-plan-name{letter-spacing:.12em;text-transform:uppercase}
+.pg-price-row{display:flex;align-items:baseline;gap:6px}
+.pg-price-num{font-family:'Inter','IBM Plex Sans Arabic',sans-serif;font-size:40px;line-height:1;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.pg-price-cur{font-size:11px;font-weight:600;color:rgba(255,255,255,0.6)}
+.pg-plan-unit{font-size:10px;font-weight:500;color:rgba(255,255,255,0.55)}
+html[lang="en"] .pg-plan-unit{text-transform:uppercase}
+.pg-wo-line{font-size:10px;color:rgba(255,255,255,0.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-plan-cta{display:flex;align-items:center;justify-content:center;gap:6px;height:38px;min-height:38px;width:100%;padding:0 12px;border-radius:6px;background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.08);color:#fff;font-size:11px;font-weight:600;transition:background 200ms cubic-bezier(0.2,0.7,0.3,1),border-color 200ms cubic-bezier(0.2,0.7,0.3,1)}
+html[lang="en"] .pg-plan-cta{letter-spacing:.1em;text-transform:uppercase}
+.pg-plan-cta:hover{background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.08)}
+.pg-plan.popular .pg-plan-cta{background:var(--brand);border-color:var(--brand);color:#fff}
+.pg-plan.popular .pg-plan-cta:hover{background:#B3121F;background:color-mix(in srgb,var(--brand) 92%,#000);border-color:#B3121F}
+.pg-plan-skel{aspect-ratio:3/4;border-radius:12px}
 .pg-skel{background:var(--surface-2);border:1px solid var(--line)}
 .pg-empty{padding:48px 24px;text-align:center;border:1px solid var(--line);background:var(--surface)}
 .pg-empty p{color:var(--muted);margin-bottom:16px}
@@ -505,7 +521,7 @@ html[lang="ar"] .pg-banner h3{font-family:'IBM Plex Sans Arabic',sans-serif;font
 @media (max-width:760px){.pg-gal-grid{grid-template-columns:repeat(2,1fr)}}
 .pg-gal-item{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--surface-2);cursor:pointer;border:1px solid var(--line);padding:0}
 .pg-gal-item img{width:100%;height:100%;object-fit:cover;display:block}
-#pgLightbox{position:fixed;inset:0;background:rgba(10,10,12,.92);z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;cursor:pointer}
+#pgLightbox{position:fixed;inset:0;background:rgba(8,8,10,.92);z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;cursor:pointer}
 #pgLightbox img{max-width:100%;max-height:88vh;object-fit:contain}
 #pgLightbox .pg-lb-close{position:absolute;top:16px;inset-inline-end:16px;background:var(--red);color:#fff;border:0;width:44px;height:44px;font-size:20px}
 .pg-legal{max-width:760px}
@@ -573,8 +589,8 @@ input.field-bad,select.field-bad,textarea.field-bad{border-color:var(--red)}
 .phone-wrap .cc{flex:none;display:flex;align-items:center;padding:0 12px;background:var(--surface-2);border:1px solid var(--input-line);border-inline-end:0;font-weight:700;direction:ltr}
 .phone-wrap input{border-inline-start:0}
 .pass-wrap{position:relative}
-.pass-wrap input{padding-inline-end:72px}
-.pass-wrap button{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:8px;background:none;border:0;color:var(--muted);font-weight:700;font-size:13px;cursor:pointer;padding:6px}
+.pass-wrap input{padding-inline-end:44px}
+.pass-wrap button{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:12px;background:none;border:0;color:var(--muted);font-weight:700;font-size:12px;cursor:pointer;padding:4px 6px;letter-spacing:0;text-transform:none}
 .pd-pay{margin-top:8px}
 .pd-pay-row{display:block;border:1px solid var(--line);padding:14px;margin-top:10px;cursor:pointer;background:var(--surface)}
 .pd-pay-row:has(input:checked){border-color:var(--red);background:var(--surface-2)}
@@ -616,11 +632,11 @@ html[lang="ar"] .pg-auth-stmt{font-family:'IBM Plex Sans Arabic',sans-serif;font
 .acct-head h2{font-size:32px;font-weight:800;line-height:1.1}
 .acct-meta{color:var(--muted);font-size:14px;margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .status-pill .dot{display:inline-block;width:8px;height:8px;border-radius:999px;background:currentColor;margin-inline-end:6px;vertical-align:1px}
-.status-pill.st-ok{background:rgba(63,185,80,.14);color:#3FB950}
-.status-pill.st-warn{background:rgba(210,153,34,.14);color:#D29922}
+.status-pill.st-ok{background:rgba(34,197,94,.14);color:#22C55E}
+.status-pill.st-warn{background:rgba(245,158,11,.14);color:#F59E0B}
 .status-pill.st-bad{background:var(--red-soft);color:#ff5a60}
 .status-pill.st-mut{background:var(--surface-2);color:var(--muted)}
-.acct-barcode{background:#ffffff;color:#141518;border-radius:2px;padding:24px 16px;text-align:center;margin-top:24px}
+.acct-barcode{background:#ffffff;color:#141518;border-radius:14px;padding:24px 16px;text-align:center;margin-top:24px}
 .acct-barcode svg{width:100%;max-width:560px;height:120px}
 .acct-barcode .bc-no{font-family:'Inter',sans-serif;font-weight:600;font-size:20px;letter-spacing:2px;margin-top:8px}
 .acct-barcode .bc-name{font-size:13px;color:#555;margin-top:2px}
@@ -628,7 +644,7 @@ html[lang="ar"] .pg-auth-stmt{font-family:'IBM Plex Sans Arabic',sans-serif;font
 .acct-barcode .btn.ghost{background:transparent;color:#141518;border-color:#141518}
 .acct-barcode .btn:disabled{opacity:.55}
 .pg-barcode-fab{display:none}
-@media (max-width:760px){.pg-barcode-fab{display:block;position:fixed;bottom:16px;left:16px;right:16px;z-index:40;height:52px}}
+@media (max-width:760px){.pg-barcode-fab{display:block;position:fixed;bottom:16px;inset-inline:16px;z-index:40;height:52px}}
 #pgBarcodeFull{position:fixed;inset:0;background:#ffffff;color:#141518;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;text-align:center}
 #pgBarcodeFull svg{width:100%;max-width:720px;height:40vh}
 #pgBarcodeFull .bc-no{font-size:28px;font-weight:600;letter-spacing:4px}
@@ -638,13 +654,13 @@ html[lang="ar"] .pg-auth-stmt{font-family:'IBM Plex Sans Arabic',sans-serif;font
 .acct-sec h3{font-size:16px;font-weight:800;margin-bottom:16px}
 .pd-progress{height:6px;background:var(--surface-2);margin-top:8px}
 .pd-progress i{display:block;height:100%;background:var(--red)}
-.ok-line{color:#3FB950;font-weight:700;font-size:14px;margin-top:8px}
+.ok-line{color:#22C55E;font-weight:700;font-size:14px;margin-top:8px}
 .pg-table-wrap{overflow-x:auto}
 #printReceipt{display:none}
 @media print{
   body *{visibility:hidden !important}
   #printReceipt,#printReceipt *{visibility:visible !important}
-  #printReceipt{display:block !important;position:absolute;top:0;left:0;right:0;padding:32px;background:#ffffff;color:#141518}
+  #printReceipt{display:block !important;position:absolute;top:0;inset-inline:0;padding:32px;background:#ffffff;color:#141518}
   #printReceipt h2{font-size:22px}
   #printReceipt table{width:100%;border-collapse:collapse;margin-top:16px}
   #printReceipt td{padding:8px 0;border-bottom:1px solid #ddd;font-size:15px}
@@ -654,103 +670,102 @@ html[lang="ar"] .pg-auth-stmt{font-family:'IBM Plex Sans Arabic',sans-serif;font
 
 /* ---- Worker C1: dashboard shell (§11), overview (§12.1), members/plans tables (§12.2–12.3), staff login (§7). Dark only, 2px radius. ---- */
 .dash-shell{display:flex;align-items:stretch;min-height:calc(100vh - 65px);margin:0 -16px}
-.dash-side{width:232px;flex:none;background:var(--surface);border-inline-end:1px solid var(--line);position:sticky;top:64px;height:calc(100vh - 64px);display:flex;flex-direction:column;z-index:30}
+.dash-side{width:248px;flex:none;background:#0A0A0B;border-inline-end:1px solid var(--line);position:sticky;top:64px;height:calc(100vh - 64px);display:flex;flex-direction:column;z-index:30}
 .dash-brand{display:flex;align-items:center;gap:12px;padding:20px 16px 16px}
-.dash-logo{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--red);color:#fff;font-weight:800;font-size:15px;border-radius:2px}
+.dash-logo{width:36px;height:36px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--red);color:#fff;font-weight:800;font-size:15px;border-radius:10px}
 .dash-brand-txt{display:flex;flex-direction:column;line-height:1.2}
 .dash-brand-txt b{font-size:15px;font-weight:600}
 .dash-brand-txt span{font-size:10px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
 .dash-nav{flex:1;overflow-y:auto;padding:0 8px}
 .dash-nav-group{margin-bottom:16px}
-.dash-nav-group-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--muted);padding:8px 12px 6px}
-.dash-nav-row{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;color:var(--muted);font-size:14px;border-radius:2px;border-inline-start:2px solid transparent}
-.dash-nav-row:hover{background:var(--surface-2);color:var(--text)}
-.dash-nav-row.active{background:var(--surface-2);color:#fff;border-inline-start-color:var(--red)}
+.dash-nav-group-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:var(--dim);padding:8px 12px 6px}
+.dash-nav-row{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;color:var(--muted);font-size:13px;border-radius:10px}
+.dash-nav-row:hover{background:rgba(255,255,255,0.03);color:var(--text)}
+.dash-nav-row.active{background:rgba(255,255,255,0.06);color:#fff}
 .dash-nav-row.active .dash-nav-ic{color:var(--red)}
-.dash-nav-ic{flex:none;display:flex;width:18px;height:18px}
+.dash-nav-ic{flex:none;display:flex;width:16px;height:16px}
 .dash-nav-lbl{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dash-nav-count{font-size:12px;color:var(--muted)}
+.dash-nav-count{font-size:11px;color:#6A6A70}
 .dash-side-foot{padding:16px;border-top:1px solid var(--line)}
 .dash-gym-status{display:flex;align-items:center;gap:8px;font-size:13px}
 .dash-dot{width:8px;height:8px;border-radius:999px;background:var(--muted);flex:none}
 .dash-dot.on{background:var(--ok)}
 .dash-help{display:block;margin-top:12px;font-size:13px;color:var(--muted)}
 .dash-main{flex:1;min-width:0;display:flex;flex-direction:column}
-.dash-topbar{position:sticky;top:64px;z-index:25;height:64px;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 24px}
-.dash-menu-btn{display:none;width:44px;height:44px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:2px;font-size:18px;flex:none}
+.dash-topbar{position:sticky;top:64px;z-index:25;height:64px;background:rgba(8,8,10,0.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 24px}
+.dash-menu-btn{display:none;width:44px;height:44px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:8px;font-size:18px;flex:none}
 .dash-search{position:relative;flex:none}
 .dash-search-ic{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);color:var(--muted)}
-.dash-search input{width:320px;height:40px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:2px;padding:0 12px;padding-inline-start:32px;font-size:14px}
+.dash-search input{width:320px;height:34px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:0 12px;padding-inline-start:32px;font-size:14px}
 .dash-search input:focus{outline:2px solid var(--red);outline-offset:2px}
-.dash-search-results{position:absolute;top:calc(100% + 6px);inset-inline-start:0;width:320px;background:var(--surface);border:1px solid var(--line);border-radius:2px;z-index:60;max-height:320px;overflow-y:auto}
+.dash-search-results{position:absolute;top:calc(100% + 6px);inset-inline-start:0;width:320px;background:var(--surface);border:1px solid var(--line);border-radius:8px;z-index:60;max-height:320px;overflow-y:auto}
 .dash-search-row{display:block;padding:10px 12px;font-size:14px;color:var(--text);border-bottom:1px solid var(--line)}
 .dash-search-row:hover{background:var(--surface-2)}
-.dash-date-chip{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}
+.dash-date-chip{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);white-space:nowrap}
 .dash-lang{font-size:13px;white-space:nowrap}
 .dash-lang button{background:none;border:0;color:var(--muted);font-size:13px;padding:4px 2px}
 .dash-lang button.on{color:var(--text);font-weight:700}
 .dash-bell{position:relative;font-size:20px;color:var(--muted);text-decoration:none;line-height:1}
-.dash-bell-dot{position:absolute;top:-2px;inset-inline-end:-4px;width:9px;height:9px;border-radius:999px;background:var(--red)}
+.dash-bell-dot{position:absolute;top:0;inset-inline-end:-2px;width:6px;height:6px;border-radius:999px;background:var(--red)}
 .dash-identity{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
-.dash-avatar{width:32px;height:32px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.dash-avatar{width:30px;height:30px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
 .dash-id-txt{display:flex;flex-direction:column;line-height:1.25}
-.dash-id-txt b{font-size:13px;font-weight:600}
-.dash-id-txt span{font-size:11px;color:var(--muted)}
-.dash-content{padding:32px;flex:1}
+.dash-id-txt b{font-size:12px;font-weight:600}
+.dash-id-txt span{font-size:10px;color:var(--muted)}
+.dash-content{padding:24px;flex:1}
 .dash-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.dash-title{font-size:32px;font-weight:700;line-height:1.1}
-.dash-subtitle{font-size:13px;color:var(--muted);margin-top:6px}
+.dash-title{font-size:30px;font-weight:700;line-height:1.1}
+.dash-subtitle{font-size:12px;color:var(--muted);margin-top:6px}
 .dash-actions{display:flex;gap:8px;flex-wrap:wrap}
-.dash-period-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .chip-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.chip{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:2px;padding:8px 14px;font-size:13px;font-weight:600}
+.chip{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
 .chip.on{background:var(--surface-2);color:#fff;border-color:var(--surface-2)}
 .dash-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.dash-tile{background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:20px}
+.dash-tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
 .dash-tile.hero{background:var(--red);border-color:var(--red);color:#fff}
 .dash-tile.hero .dash-tile-lbl,.dash-tile.hero .dash-tile-sub{color:rgba(255,255,255,.85)}
-.dash-tile-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
-.dash-tile-num{font-size:40px;font-weight:800;line-height:1.1;margin-top:8px;font-variant-numeric:tabular-nums}
+.dash-tile-lbl{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.dash-tile-num{font-size:34px;font-weight:700;line-height:1.1;margin-top:8px;font-variant-numeric:tabular-nums}
 .dash-tile-sub{font-size:13px;color:var(--muted);margin-top:6px}
 .spark{display:block;margin-top:12px}
 .dash-panels{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:16px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .panel-title{font-size:15px;font-weight:600}
-.panel-foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.panel-foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:11px}
 .dash-rows{display:flex;flex-direction:column}
-.dash-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.dash-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0;min-height:44px;border-bottom:1px solid rgba(255,255,255,0.05)}
 .dash-row:last-child{border-bottom:0}
 .dash-row-main{display:flex;flex-direction:column;gap:2px;min-width:0}
-.dash-row-main .muted{font-size:13px}
-.dash-months{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.dash-row-main .muted{font-size:11px}
+.dash-months{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
 .dash-months b{color:var(--text);font-variant-numeric:tabular-nums}
 .line-chart{display:block;margin-top:8px}
 .empty-state{padding:24px 0;text-align:center}
 .empty-state p{color:var(--muted);font-size:14px}
 .dash-table{width:100%;border-collapse:collapse}
-.dash-table th{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);text-align:start;padding:10px 8px;border-bottom:1px solid var(--line)}
-.dash-table td{font-size:13px;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
-.dash-table tbody tr:hover{background:var(--surface-2)}
+.dash-table th{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#6A6A70;text-align:start;padding:0 8px;height:40px;border-bottom:1px solid var(--line)}
+.dash-table td{font-size:13px;padding:0 8px;height:52px;border-bottom:1px solid var(--line);vertical-align:middle}
+.dash-table tbody tr:hover{background:rgba(255,255,255,0.025)}
 .dash-table .num{text-align:end;font-variant-numeric:tabular-nums}
 .dash-table th.num{text-align:end}
 .mem-name{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-weight:600}
 .mem-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.mem-filters input,.mem-filters select{height:40px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:2px;padding:0 10px;font-size:14px}
+.mem-filters input,.mem-filters select{height:40px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:0 10px;font-size:14px}
 .mem-filters input{flex:1;min-width:180px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
 .form-grid>div{min-width:0}
 .dash-pager{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:12px;flex-wrap:wrap}
-.price-edit{width:110px;background:transparent;border:1px solid transparent;color:var(--text);font-size:13px;font-weight:700;text-align:end;padding:6px 8px;border-radius:2px;font-variant-numeric:tabular-nums}
+.price-edit{width:110px;background:transparent;border:1px solid transparent;color:var(--text);font-size:13px;font-weight:700;text-align:end;padding:6px 8px;border-radius:8px;font-variant-numeric:tabular-nums}
 .price-edit:hover{border-color:var(--line);background:var(--surface-2)}
 .price-edit:focus{outline:2px solid var(--red);outline-offset:0;border-color:var(--red);background:var(--surface-2)}
 .price-tick{color:var(--ok);font-weight:700}
-.badge-chip{border:0;color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:2px;cursor:pointer}
+.badge-chip{border:0;color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;cursor:pointer}
 .row-actions{white-space:nowrap}
 .rev-bar-row{display:grid;grid-template-columns:160px 1fr 90px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .rev-bar-row:last-child{border-bottom:0}
 .rev-bar-name{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rev-bar-track{height:8px;background:var(--surface-2);border-radius:2px;overflow:hidden}
+.rev-bar-track{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden}
 .rev-bar-track i{display:block;height:100%;background:var(--red)}
 .switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px}
 .switch input{position:absolute;opacity:0;width:0;height:0}
@@ -760,21 +775,21 @@ html[lang="ar"] .pg-auth-stmt{font-family:'IBM Plex Sans Arabic',sans-serif;font
 .switch input:checked+.switch-ui::after{inset-inline-start:18px;background:#fff}
 .switch input:focus-visible+.switch-ui{outline:2px solid var(--red);outline-offset:2px}
 .pg-dialog-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
-.pg-dialog{background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:24px;max-width:480px;width:100%}
+.pg-dialog{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;max-width:480px;width:100%}
 .pg-dialog h3{font-size:18px;font-weight:700}
 .pg-dialog label{display:block;margin-top:16px;font-size:13px;font-weight:600}
-.pg-dialog input{width:100%;margin-top:6px;height:44px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:2px;padding:0 12px}
+.pg-dialog input{width:100%;margin-top:6px;height:44px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:0 12px}
 .pg-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
 .pg-danger{background:var(--red);border-color:var(--red)}
 .toast-undo{background:none;border:0;color:#fff;text-decoration:underline;font-weight:700;font-size:14px;margin-inline-start:8px}
-.staff-login{max-width:420px;margin:48px auto;background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:32px}
+.staff-login{max-width:420px;margin:48px auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:32px}
 .staff-login-logo{font-size:28px;font-weight:800;letter-spacing:-.5px;text-align:center}
 .staff-login h2{text-align:center;margin-top:12px;font-size:20px;font-weight:700}
 .staff-lang{text-align:center;margin-top:12px;font-size:13px}
 .staff-lang button{background:none;border:0;color:var(--muted);font-size:13px;padding:4px 2px}
 .staff-lang button.on{color:var(--text);font-weight:700}
 .staff-login label{display:block;margin-top:16px;font-size:13px;font-weight:600}
-.staff-login input{width:100%;margin-top:6px;height:48px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:2px;padding:0 12px}
+.staff-login input{width:100%;margin-top:6px;height:48px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:0 12px}
 .pass-wrap{display:flex;gap:8px;align-items:center}
 .pass-wrap input{flex:1}
 .dash-scrim{display:none}
@@ -808,7 +823,7 @@ html[lang="ar"] .pg-auth-stmt{font-family:'IBM Plex Sans Arabic',sans-serif;font
   .form-grid{grid-template-columns:1fr}
   .dash-table thead{display:none}
   .dash-table,.dash-table tbody,.dash-table tr,.dash-table td{display:block;width:100%}
-  .dash-table tr{border:1px solid var(--line);border-radius:2px;margin-bottom:12px;padding:8px}
+  .dash-table tr{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:8px}
   .dash-table td{border-bottom:0;padding:6px 8px}
   .dash-table td.num{text-align:start}
   .rev-bar-row{grid-template-columns:120px 1fr 80px}
@@ -845,22 +860,194 @@ html[lang="ar"] .pg-auth-stmt{font-family:'IBM Plex Sans Arabic',sans-serif;font
 .c2-print-actions{display:flex;gap:8px;margin-top:12px}
 .c2-perm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 @media(max-width:640px){.c2-perm-grid{grid-template-columns:1fr}}
-.c2-set-layout{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start}
+.c2-set-layout{display:grid;grid-template-columns:280px 1fr;gap:16px;align-items:start}
 @media(max-width:800px){.c2-set-layout{grid-template-columns:1fr}}
-.c2-set-nav{display:flex;flex-direction:column;gap:6px;position:sticky;top:12px}
+.c2-set-nav{display:flex;flex-direction:column;gap:6px;position:sticky;top:88px}
 .c2-set-nav-item{display:flex;gap:10px;align-items:baseline;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text);cursor:pointer;font:inherit}
 .c2-set-nav-item.active{border-color:var(--red);color:var(--red)}
 .c2-set-num{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .c2-set-nav-item.active .c2-set-num{color:var(--red)}
-.c2-set-bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;background:var(--bg);padding:10px 0;margin-bottom:12px;border-bottom:1px solid var(--line)}
 .c2-set-panel{min-width:0}
 .c2-set-group{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 #c2PrintRoot{display:none}
 @media print{
   body *{visibility:hidden !important}
   #c2PrintRoot,#c2PrintRoot *{visibility:visible !important}
-  #c2PrintRoot{display:block !important;position:absolute;top:0;left:0;right:0;background:#ffffff;color:#141518}
+  #c2PrintRoot{display:block !important;position:absolute;top:0;inset-inline:0;background:#ffffff;color:#141518}
 }
+
+/* ============ Fix pass A — RTL / Arabic / one form system ============
+   Worker A scope only. Plan-card markup/CSS (planCard/plansGridHtml,
+   .pg-plan) is Worker B; dashboard markup/CSS is Worker C; motion is
+   Worker D. This block sits last in the stylesheet so it wins ties. */
+/* ---- type scale utilities (display 30/700 · card title 15/600 ·
+   label 12/500 · body 13/400 · micro 11/400 · KPI 34/700 tabular) ---- */
+.t-display{font-size:30px;font-weight:700;line-height:1.2}
+.t-card-title{font-size:15px;font-weight:600;line-height:1.4}
+.t-label{font-size:12px;font-weight:500;line-height:1.4}
+.t-body{font-size:13px;font-weight:400;line-height:1.7}
+.t-micro{font-size:11px;font-weight:400;line-height:1.4}
+.t-kpi{font-size:34px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+/* ---- Latin data stays LTR inside Arabic ---- */
+.ltr{direction:ltr;unicode-bidi:isolate}
+.bc-no,.member-no-big,.pd-pay-num{unicode-bidi:isolate}
+input[dir="ltr"],select[dir="ltr"],textarea[dir="ltr"]{direction:ltr;text-align:start}
+/* ---- directional glyphs flip in RTL; non-directional icons never do ---- */
+.arr{display:inline-block}
+[dir="rtl"] .arr,[dir="rtl"] .flip-rtl{transform:scaleX(-1)}
+/* ---- Arabic typography: no letter-spacing / uppercase on Arabic, ever.
+   Gated globally: in AR mode every element loses letter-spacing and
+   text-transform, except Latin-only runs (dir="ltr" / .ltr) and the
+   digit strings that intentionally track (.bc-no / .member-no-big).
+   .pg-plan-name is additionally gated to EN-only (see its own rule);
+   Worker B keeps the card's Latin treatment. ---- */
+html[lang="ar"] *:not([dir="ltr"]):not(.ltr):not(.member-no-big):not(.bc-no){letter-spacing:0 !important;text-transform:none !important}
+html[lang="ar"] :is(h1,h2,h3,h4,h5,h6):not(.pg-statement):not(.pg-hero-stmt):not(.pd-name):not(.pg-auth-stmt){line-height:1.4}
+html[lang="ar"] .pg-banner h3{line-height:.95}
+html[lang="ar"] nav.main a,html[lang="ar"] .tool-btn,html[lang="ar"] .pg-ghost-link,html[lang="ar"] .badge-custom{white-space:normal}
+/* ---- ONE form system (auth / member / dashboard forms) ----
+   Labels sit above their field, inside the same column, 11px muted,
+   6px above the input; text-align:start puts them on the right in RTL.
+   Radio/checkbox pills (.radio-pill), the terms row and .switch are
+   NOT plain labels and are excluded. Field columns keep the card
+   padding (32px auth / 24px account / 20px form.auth) — always >=16px. */
+.staff-login label:not(.radio-pill):not(.switch),.pg-auth-form label:not(.terms-row):not(.radio-pill):not(.switch),form.auth label:not(.radio-pill):not(.switch),.pg-form label:not(.radio-pill):not(.switch),.pd-panel>label,.pd-pay-detail label,.acct-sec form label:not(.radio-pill):not(.switch),.pg-dialog label:not(.radio-pill):not(.switch),.fld>label:not(.radio-pill):not(.switch),.set-group .fld>label:not(.radio-pill):not(.switch){display:block;font-size:11px;font-weight:500;color:var(--muted);text-align:start;margin:16px 0 6px;line-height:1.4}
+:is(.staff-login,.pg-auth-form,form.auth,.pg-form,.pd-panel,.acct-sec form,.pg-dialog,.fld) :is(input:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=hidden]),select){height:40px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;font-size:13px;padding:0 12px}
+:is(.staff-login,.pg-auth-form,form.auth,.pg-form,.pd-panel,.acct-sec form,.pg-dialog,.fld) textarea{min-height:80px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;font-size:13px;padding:10px 12px}
+:is(.staff-login,.pg-auth-form,form.auth,.pg-form,.pd-panel,.acct-sec form,.pg-dialog,.fld) :is(input,select,textarea):focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(225,29,46,.2)}
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,input:-webkit-autofill:active{-webkit-text-fill-color:#F5F5F5;caret-color:#F5F5F5;-webkit-box-shadow:0 0 0 1000px #131315 inset;box-shadow:0 0 0 1000px #131315 inset}
+/* password field: 44px reserved for the show/hide control, control at
+   inset-inline-end 12px, vertically centred; text never runs under it.
+   Settles the C1 `.pass-wrap{display:flex}` override: the wrapper is a
+   plain relative box again, and the staff-login toggle (a .btn) is
+   restyled to the same compact in-field control. */
+.pass-wrap{position:relative;display:block}
+.pass-wrap input[type=password]{padding-inline-end:44px}
+.pass-wrap button{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:12px;background:none;border:0;color:var(--muted);font-weight:700;font-size:12px;cursor:pointer;padding:4px 6px;letter-spacing:0;text-transform:none}
+.pass-wrap button.btn{min-height:0;height:32px;padding:0 8px;border:0;background:transparent;box-shadow:none;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:0;text-transform:none}
+/* submit: solid brand, no gradient, radius 10, 44px tall, full width,
+   white 15/600; hover darkens 8% over 150ms (color-mix, --red-deep fallback) */
+:is(.staff-login,.pg-auth-form,form.auth,.pg-form,.acct-sec form) .btn[type=submit],.pd-confirm{height:44px;min-height:44px;width:100%;border-radius:10px;background:var(--brand);border-color:var(--brand);color:#fff;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;transition:background 150ms ease,border-color 150ms ease}
+:is(.staff-login,.pg-auth-form,form.auth,.pg-form,.acct-sec form) .btn[type=submit]:hover,.pd-confirm:hover{background:#B3121F;background:color-mix(in srgb,var(--brand) 92%,#000);border-color:#B3121F}
+.pg-auth-form{border-radius:14px}
+.acct-sec{border-radius:14px}
+@media (max-width:760px){.staff-login{margin:24px auto;padding:24px}}
+
+/* ============ Fix pass C — dashboard restyle (Worker C) ============
+   Matches the dashboard reference mockup. Sidebar / top bar / page
+   header / KPI tiles / content cards / revenue chart / tables /
+   settings only. Public plans cards (B) and motion (D) untouched.
+   This block sits last in the stylesheet so it wins ties. Logical
+   properties only — no physical left/right anywhere in here. */
+/* ---- sidebar: 12px icons, active red bar, pinned user row ---- */
+.dash-nav-ic svg{width:12px;height:12px}
+.dash-nav-row{position:relative}
+/* Fix pass D: the active bar is now one sliding .dash-nav-indicator
+   element (see below) — the per-row ::before snapped instead of sliding. */
+.dash-user{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.dash-user .dash-avatar{width:32px;height:32px}
+.dash-user .dash-id-txt{min-width:0;flex:1}
+.dash-user .dash-id-txt b,.dash-user .dash-id-txt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash-signout{flex:none;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid transparent;border-radius:8px;color:var(--muted);cursor:pointer}
+.dash-signout:hover{background:rgba(255,255,255,0.06);color:#fff}
+/* ---- top bar: centred search, breadcrumb ---- */
+.dash-search{margin-inline:auto}
+.dash-identity{margin-inline-start:0}
+.dash-crumbs{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);white-space:nowrap}
+.dash-crumbs a{color:var(--muted);text-decoration:none}
+.dash-crumbs a:hover{color:var(--text)}
+.dash-crumbs .on{color:var(--text)}
+/* ---- page header: red bar on the title, 36px dashboard buttons ---- */
+.dash-title{display:flex;align-items:center;gap:10px}
+.dash-title::before{content:"";width:3px;height:18px;background:var(--brand);border-radius:2px;flex:none}
+.dash-actions{align-items:center}
+.dash-shell .btn{min-height:36px;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;padding:0 14px;border-radius:8px}
+.dash-shell .btn.small{min-height:32px;font-size:12px;padding:0 10px}
+/* ---- segmented period control ---- */
+.dash-period-seg{display:inline-flex;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.dash-period-seg .chip{border:0;background:transparent;height:26px;padding:0 12px;font-size:12px;white-space:nowrap}
+.dash-period-seg .chip.on{background:rgba(255,255,255,0.10);color:#fff;border-color:transparent}
+/* ---- KPI tiles: 132px min, delta chips, sparklines pinned bottom ---- */
+.dash-tile{display:flex;flex-direction:column;min-height:132px}
+.dash-delta{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:rgba(34,197,94,0.12);color:var(--ok);width:fit-content;margin-top:8px}
+.dash-delta.down{background:rgba(225,29,46,0.12);color:#FF6B76}
+.dash-delta.flat{background:rgba(255,255,255,0.06);color:var(--muted)}
+.dash-tile-subline{font-size:11px;color:var(--muted);margin-top:8px}
+.spark{margin-top:auto;padding-top:12px}
+.dash-tile.hero{background:var(--brand);border-color:transparent;color:#fff;box-shadow:0 18px 48px rgba(225,29,46,0.28);position:relative;overflow:hidden}
+.dash-tile.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0.06) 0%,rgba(255,255,255,0) 55%);pointer-events:none}
+.dash-tile.hero .dash-tile-lbl{color:rgba(255,255,255,0.75)}
+.dash-tile.hero .dash-tile-subline{color:rgba(255,255,255,0.75)}
+.dash-tile.hero .dash-delta{background:rgba(255,255,255,0.16);color:#fff}
+.dash-tile.hero .spark polyline{stroke:rgba(255,255,255,0.4)}
+.dash-tile.hero .spark circle{fill:#fff}
+/* ---- content cards: 12-col grid, 44px rows, footer links ---- */
+.dash-panels{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.dash-panels>.panel:first-child{grid-column:span 7}
+.dash-panels>.panel:last-child{grid-column:span 5}
+.panel-head{align-items:flex-start}
+.panel-foot a{color:var(--muted);text-decoration:none}
+.panel-foot a:hover{color:#fff}
+.dash-row-main b{font-size:13px;color:var(--text);font-weight:600}
+/* ---- revenue chart card ---- */
+.dash-legend{display:inline-flex;align-items:center;gap:12px;font-size:11px;color:var(--muted)}
+.dash-legend i{width:8px;height:8px;border-radius:999px;display:inline-block;margin-inline-end:5px}
+.dash-legend .dot-red{background:var(--brand)}
+.dash-legend .dot-grey{background:#6A6A70}
+.dash-rev-big{display:flex;align-items:baseline;gap:6px;margin-top:4px}
+.dash-rev-big .t-kpi{font-size:22px}
+.dash-rev-unit{font-size:11px;color:var(--muted)}
+.dash-rev-note{font-size:11px;color:var(--muted);margin-top:4px}
+/* ---- tables: 40px sticky header, hover-reveal row actions ---- */
+.dash-table thead th{position:sticky;top:128px;background:var(--bg);z-index:5}
+.dash-table .row-actions{opacity:0;transition:opacity .15s ease}
+.dash-table tr:hover .row-actions,.dash-table tr:focus-within .row-actions{opacity:1}
+@media (hover:none){.dash-table .row-actions{opacity:1}}
+.dash-shell .status-pill{font-size:11px;font-weight:600;padding:3px 8px}
+.dash-shell .status-pill.ok{background:rgba(34,197,94,0.12);color:var(--ok)}
+.dash-shell .status-pill.off{background:rgba(245,158,11,0.12);color:var(--warn)}
+.dash-shell .status-pill:not(.ok):not(.off):not(.st-ok){background:rgba(245,158,11,0.12);color:var(--warn)}
+.dash-shell input,.dash-shell select,.dash-shell textarea{border-radius:8px}
+/* ---- settings: nav card, corner number, switch rows ---- */
+.c2-set-nav{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.c2-set-nav-item{background:transparent;border:0;border-radius:8px;padding:10px 12px;color:var(--muted);position:relative}
+.c2-set-nav-item:hover{color:var(--text);background:rgba(255,255,255,0.03)}
+.c2-set-nav-item.active{color:#fff;background:transparent;border-color:transparent}
+.c2-set-nav-item.active::before{content:"";position:absolute;inset-inline-start:0;top:8px;bottom:8px;width:2px;background:var(--brand);border-radius:2px}
+.c2-set-nav-item.active .c2-set-num{color:var(--muted)}
+.c2-set-nav-foot{margin-top:12px;padding:12px 12px 4px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.c2-set-panel{position:relative}
+.c2-set-corner{position:absolute;top:18px;inset-inline-end:18px;font-size:10px;color:#4A4A50}
+#c2SetGroupPanel{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#c2SetGroupPanel>h3,#c2SetGroupPanel>.c2-form-row,#c2SetGroupPanel>.set-group,#c2SetGroupPanel>p,#c2SetGroupPanel>.mt{grid-column:1/-1}
+#c2SetGroupPanel>.fld:has(textarea){grid-column:1/-1}
+.c2-set-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);cursor:pointer;font-size:13px}
+@media (max-width:1200px){
+  .dash-panels>.panel:first-child,.dash-panels>.panel:last-child{grid-column:span 12}
+}
+@media (max-width:900px){
+  .dash-crumbs{display:none}
+  .dash-search{margin-inline:0}
+}
+
+/* ============ Fix pass D — motion (Worker D) ============
+   Base easing cubic-bezier(0.2,0.7,0.3,1) everywhere below:
+   200ms hover/focus, 400ms image scale, 220ms route change,
+   200ms sidebar bar, 700ms chart draw, 600ms KPI count-up (JS).
+   No scrolling ticker, no parallax, no light theme, no count-up on the
+   public proof strip (dashboard KPIs only). prefers-reduced-motion
+   is covered by the existing media query above (all animations and
+   transitions off); the JS motion checks matchMedia too. */
+/* ---- route change: main content fades in + rises 8px, 220ms ---- */
+@keyframes routeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#app.route-in{animation:routeIn 220ms cubic-bezier(0.2,0.7,0.3,1) both}
+/* ---- skeletons: shimmer in the shape of the real card ---- */
+@keyframes skShimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.pg-skel{background:linear-gradient(100deg,var(--surface-2) 40%,#1C1C1F 50%,var(--surface-2) 60%);background-size:200% 100%;animation:skShimmer 1.6s linear infinite}
+/* ---- dashboard sidebar: one bar that slides between items ---- */
+.dash-nav{position:relative}
+.dash-nav-indicator{position:absolute;inset-inline-start:8px;top:0;width:3px;height:40px;background:var(--brand);border-radius:2px;pointer-events:none;opacity:0;transition:top 200ms cubic-bezier(0.2,0.7,0.3,1),height 200ms cubic-bezier(0.2,0.7,0.3,1),opacity 200ms cubic-bezier(0.2,0.7,0.3,1)}
+.dash-nav-indicator.on{opacity:1}
 </style>
 </head>
 <body>
@@ -1063,7 +1250,7 @@ const $ = (s, el) => (el || document).querySelector(s);
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", 4200); }
 function planById(id){ return PLANS.find(p => p.id === id || p.slug === id); }
-function fmtPrice(n){ return Number(n).toLocaleString("en-US") + " " + (LANG === "en" ? "EGP" : "ج.م"); }
+function fmtPrice(n){ const v = Number(n); return (isFinite(v) ? v.toLocaleString("en-US") : "—") + " " + (LANG === "en" ? "EGP" : "ج.م"); }
 function planMeta(p){
   const parts = [];
   if (p.sessions) parts.push(t("sessionsN", { n: p.sessions }));
@@ -1729,6 +1916,14 @@ ar: {
   c1MethodManual:"يدوي",
   c1NavMain:"الرئيسية",
   c1NavManage:"الإدارة",
+  c1NavFinance:"المالية",
+  c1NavTeam:"الفريق",
+  c1RevThisMonth:"هذا الشهر",
+  c1RevLastMonth:"الشهر الماضي",
+  c2SetLastSaved:"آخر حفظ",
+  c1PlanFilterAll:"الكل",
+  c1PlanFilterVisible:"ظاهرة",
+  c1PlanFilterHidden:"مخفية",
   c1Nav_alerts:"التنبيهات",
   c1Nav_attendance:"الحضور",
   c1Nav_coaches:"الكباتن",
@@ -1740,6 +1935,7 @@ ar: {
   c1Nav_reports:"التقارير",
   c1Nav_sessions:"الحصص",
   c1Nav_site_settings:"الإعدادات",
+  c1Nav_offers:"الخصومات",
   c1Nav_staff:"الموظفين",
   c1Next:"التالي",
   c1NoMembersHint:"ضيف أول عضو من الفورم اللي فوق.",
@@ -2461,6 +2657,14 @@ en: {
   c1MethodManual:"Manual",
   c1NavMain:"Main",
   c1NavManage:"Management",
+  c1NavFinance:"Finance",
+  c1NavTeam:"Team",
+  c1RevThisMonth:"This month",
+  c1RevLastMonth:"Last month",
+  c2SetLastSaved:"Last saved",
+  c1PlanFilterAll:"All",
+  c1PlanFilterVisible:"Visible",
+  c1PlanFilterHidden:"Hidden",
   c1Nav_alerts:"Alerts",
   c1Nav_attendance:"Attendance",
   c1Nav_coaches:"Coaches",
@@ -2472,6 +2676,7 @@ en: {
   c1Nav_reports:"Reports",
   c1Nav_sessions:"Sessions",
   c1Nav_site_settings:"Settings",
+  c1Nav_offers:"Offers",
   c1Nav_staff:"Staff",
   c1Next:"Next",
   c1NoMembersHint:"Add your first member with the form above.",
@@ -2661,7 +2866,7 @@ function bindToggles(){
 }
 
 /* ---------------- Redesign: motion ---------------- */
-/* Reveal on scroll (IntersectionObserver, staggered, never all at once).
+/* Reveal on scroll (IntersectionObserver, 40ms stagger, 8px rise, once).
    No hero parallax: the hero is typography now, the logo is gone.
    Disabled by prefers-reduced-motion via CSS. */
 let revealObserver = null;
@@ -2675,12 +2880,17 @@ function observeReveals(){
   if (!revealObserver) {
     revealObserver = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
-        if (en.isIntersecting) { en.target.classList.add("in"); revealObserver.unobserve(en.target); }
+        if (en.isIntersecting) {
+          en.target.classList.add("in"); revealObserver.unobserve(en.target);
+          /* Clear the stagger delay once the entrance is done, so it
+             never slows a later hover/focus transition on the card. */
+          setTimeout(function(){ en.target.style.transitionDelay = ""; }, 500);
+        }
       });
     }, { threshold: 0.12 });
   }
   els.forEach(function(el, i){
-    el.style.transitionDelay = ((i % 3) * 90) + "ms";
+    el.style.transitionDelay = ((i % 3) * 40) + "ms";
     revealObserver.observe(el);
   });
 }
@@ -2947,22 +3157,21 @@ function renderNav(){
 
 function planCard(p, idx){
   const i = (idx == null ? 0 : idx) + 1;
-  const badge = planBadgeV2(p);
   const ae = p.price_all_equipment != null ? Number(p.price_all_equipment) : Number(p.price || 0);
   const wo = p.price_weights_only != null ? Number(p.price_weights_only) : null;
   const slug = p.slug || p.id;
-  return '<article class="pg-plan' + (p.is_popular ? " popular" : "") + '">' +
-    '<div class="pg-plan-photo"><img src="' + esc(planPhotoUrl(p, idx || 0)) + '" alt="' + esc(planName(p)) + '" loading="lazy">' +
+  return '<article class="pg-plan reveal' + (p.is_popular ? " popular" : "") + '">' +
+    '<img class="pg-plan-img" src="' + esc(planPhotoUrl(p, idx || 0)) + '" alt="' + esc(planName(p)) + '" loading="lazy">' +
+    (p.is_popular ? '<span class="pg-plan-pop">' + esc(t("popular")) + '</span>' : "") +
     '<span class="pg-plan-idx">' + String(i).padStart(2, "0") + '</span>' +
-    '<div class="pg-plan-name"><span>' + esc(planName(p)) + '</span>' +
-    (badge ? '<span class="pg-badge">' + esc(badge) + '</span>' : "") + '</div></div>' +
-    '<div class="pg-plan-body">' +
-    '<div class="pg-price-row"><span class="pg-price-num">' + fmtNum(ae) + '</span>' +
-    '<span class="pg-price-unit">EGP<br>' + esc(planUnit(p)) + '</span></div>' +
-    '<p class="pg-plan-desc">' + esc(planDesc(p)) + '</p>' +
+    '<div class="pg-plan-content">' +
+    '<div class="pg-plan-name">' + esc(planName(p)) + '</div>' +
+    '<div class="pg-price-row"><span class="pg-price-num ltr">' + fmtNum(ae) + '</span>' +
+    '<span class="pg-price-cur">EGP</span></div>' +
+    '<div class="pg-plan-unit">' + esc(planUnit(p)) + '</div>' +
     (psShowWO() && wo != null ? '<p class="pg-wo-line">' + esc(t("weightsOnlyLine", { price: fmtNum(wo) })) + '</p>' : "") +
+    '<a class="btn pg-plan-cta" href="#/plan/' + encodeURIComponent(slug) + '">' + t("subscribe") + ' <span class="arr" aria-hidden="true">&rarr;</span></a>' +
     '</div>' +
-    '<a class="btn pg-plan-cta" href="#/plan/' + encodeURIComponent(slug) + '">' + t("subscribe") + ' &rarr;</a>' +
     '</article>';
 }
 
@@ -2988,7 +3197,7 @@ function viewHome(){
   } else if (PUB_COACHES.length) {
     coachesHtml = '<section class="pg-section"><div class="pg-sec-head"><div><div class="pg-label">' + t("coachesLabel") + '</div>' +
       '<h2 class="pg-statement">' + esc(t("coachesStmt")) + '<span class="pg-red-sq" aria-hidden="true"></span></h2></div>' +
-      '<a class="pg-ghost-link" href="#/coaches">' + t("coachesAll") + ' &rarr;</a></div>' +
+      '<a class="pg-ghost-link" href="#/coaches">' + t("coachesAll") + ' <span class="arr" aria-hidden="true">&rarr;</span></a></div>' +
       '<div class="pg-coach-grid">' + PUB_COACHES.slice(0, 4).map(function(c, i){ return coachCard(c, i); }).join("") + '</div></section>';
   }
   let testiHtml = "";
@@ -3014,7 +3223,7 @@ function viewHome(){
     '<div class="pg-label" style="color:var(--text)">' + esc(t("heroLabel", { city: t("city"), gov: t("gov"), year: psEstYear() })) + '</div>' +
     '<h1 class="pg-hero-stmt" style="margin-top:16px">' + esc(t("heroS1")) + '<br>' + esc(t("heroS2")) + '<br>' + esc(t("heroS3")) + '<span class="pg-red-sq" aria-hidden="true"></span></h1>' +
     '<p class="pg-hero-sub">' + esc(heroSub) + '</p>' +
-    '<div class="pg-hero-cta"><a class="btn" href="#/trial">' + t("trialCta") + ' &rarr;</a>' +
+    '<div class="pg-hero-cta"><a class="btn" href="#/trial">' + t("trialCta") + ' <span class="arr" aria-hidden="true">&rarr;</span></a>' +
     '<a class="btn ghost" href="#/plans">' + t("heroCtaPlans") + '</a></div>' +
     '<p class="pg-hero-meta">' + esc(metaHours) + '<span class="dot">&bull;</span>' + esc(psAddr()) + '</p>' +
     '</div></section>' +
@@ -3045,12 +3254,12 @@ function viewPlans(){
     '<div class="pg-panel red-frame"><h3>' + t("plansDecidingH") + '</h3>' +
     '<div class="pg-statement">' + esc(t("plansDecidingH")) + '<span class="pg-red-sq" aria-hidden="true"></span></div>' +
     '<p>' + esc(t("plansDecidingText")) + '</p>' +
-    '<a class="btn" href="#/trial">' + t("trialCta") + ' &rarr;</a></div>' +
+    '<a class="btn" href="#/trial">' + t("trialCta") + ' <span class="arr" aria-hidden="true">&rarr;</span></a></div>' +
     '</div></section>' +
     '<div class="pg-banner"><img src="' + esc(PLAN_PHOTOS[3]) + '" alt="" loading="lazy">' +
     '<div class="pg-banner-in"><div><h3>' + esc(t("plansBannerH")) + '<span class="pg-red-sq" aria-hidden="true"></span></h3>' +
     '<p>' + esc(t("plansBannerSub")) + '</p></div>' +
-    '<a class="btn" href="#/trial">' + t("trialCta") + ' &rarr;</a></div></div>';
+    '<a class="btn" href="#/trial">' + t("trialCta") + ' <span class="arr" aria-hidden="true">&rarr;</span></a></div></div>';
 }
 
 /* ---------------- Worker B: plan detail + checkout ---------------- */
@@ -3152,7 +3361,7 @@ function pdPayMethodsHtml(plan, st){
         (m.target ? '<div>' + t("coTransferTo") + ' <span class="pd-pay-num" dir="ltr">' + esc(m.target) + '</span></div>' : "") +
         '<div style="margin-top:4px">' + t("coAmountDue") + ' <span class="pd-pay-num pd-pay-amt" dir="ltr">' + fmtPrice(pdPriceFor(plan, st.track)) + '</span></div>' +
         '<label for="pdTxn_' + m.id + '">' + t("coTxnLabel") + '</label>' +
-        '<input id="pdTxn_' + m.id + '" type="text" inputmode="numeric" autocomplete="off" value="' + esc(st.txn || "") + '">' +
+        '<input id="pdTxn_' + m.id + '" type="text" dir="ltr" inputmode="numeric" autocomplete="off" value="' + esc(st.txn || "") + '">' +
         '<p class="hint">' + t("coTxnHint") + '</p>' +
         '<div class="field-err" id="pdErrTxn_' + m.id + '" role="alert" style="display:none"></div>' +
         '</div>';
@@ -3198,21 +3407,21 @@ function viewPlanDetail(id){
       '<input id="pdName" type="text" autocomplete="name" value="' + esc(st.name || "") + '">' +
       '<div class="field-err" id="pdErrName" role="alert" style="display:none"></div>' +
       '<label for="pdPhone">' + t("fPhone") + '</label>' +
-      '<div class="phone-wrap"><span class="cc" dir="ltr">+20</span><input id="pdPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="tel" value="' + esc(st.phone || "") + '"></div>' +
+      '<div class="phone-wrap"><span class="cc" dir="ltr">+20</span><input id="pdPhone" type="tel" dir="ltr" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="tel" value="' + esc(st.phone || "") + '"></div>' +
       '<div class="field-err" id="pdErrPhone" role="alert" style="display:none"></div>';
     if (!needsMemberRow) {
       detailsHtml +=
         '<label for="pdEmail">' + t("fEmail") + '</label>' +
-        '<input id="pdEmail" type="email" autocomplete="email" value="' + esc(st.email || "") + '">' +
+        '<input id="pdEmail" type="email" dir="ltr" autocomplete="email" value="' + esc(st.email || "") + '">' +
         '<div class="field-err" id="pdErrEmail" role="alert" style="display:none"></div>' +
         '<label for="pdPass">' + t("fPass") + '</label>' +
-        '<div class="pass-wrap"><input id="pdPass" type="password" minlength="8" autocomplete="new-password" placeholder="' + esc(t("fPassPh8")) + '" value="' + esc(st.pass || "") + '">' +
+        '<div class="pass-wrap"><input id="pdPass" type="password" dir="ltr" minlength="8" autocomplete="new-password" placeholder="' + esc(t("fPassPh8")) + '" value="' + esc(st.pass || "") + '">' +
         '<button type="button" id="pdPassToggle">' + t("showPass") + '</button></div>' +
         '<p class="hint">' + t("errPassMin") + '</p>' +
         '<div class="field-err" id="pdErrPass" role="alert" style="display:none"></div>';
     }
   }
-  return '<section class="pg-page-head" style="padding-top:48px"><div class="pd-grid">' +
+  return '<section class="pg-page-head"><div class="pd-grid">' +
     '<div class="pd-intro">' +
     '<div class="pd-photo"><img src="' + esc(planPhotoUrl(p, (idx || 1) - 1)) + '" alt="' + esc(planName(p)) + '" fetchpriority="high"></div>' +
     '<div class="pg-label" style="margin-top:24px">' + esc(kicker) + '</div>' +
@@ -3226,7 +3435,7 @@ function viewPlanDetail(id){
     '<label><input type="radio" name="pdTrack" value="weights_only"' + (st.track === "weights_only" ? " checked" : "") + '> ' + t("pdTrackWo") + '</label>' +
     '</div>' +
     '<p class="pd-track-note" id="pdTrackNote">' + esc(st.track === "weights_only" ? t("pdTrackWoDesc") : t("pdTrackAeDesc")) + '</p>' +
-    '<div class="pd-price-row"><span class="pd-price-num" id="pdPriceNum">' + fmtNum(price) + '</span>' +
+    '<div class="pd-price-row"><span class="pd-price-num ltr" id="pdPriceNum">' + fmtNum(price) + '</span>' +
     '<span class="pd-price-unit">EGP<br>' + esc(planUnit(p)) + '</span></div>' +
     '<p class="pd-small">' + esc(vatLine) + '</p>' +
     '<p class="pd-dates">' + esc(datesLine) + '</p>' +
@@ -3793,7 +4002,7 @@ function viewAbout(){
     '<div class="kv"><dt>' + t("aboutHoursH") + '</dt><dd>' + esc(psHoursText()) + '</dd></div>' +
     '<div class="kv"><dt>' + t("aboutAddrH") + '</dt><dd>' + esc(psAddr()) + '</dd></div>' +
     '<div class="kv"><dt>' + t("aboutPhoneH") + '</dt><dd><a href="tel:' + esc(psPhone().replace(/[^+0-9]/g, "")) + '" dir="ltr">' + esc(psPhone()) + '</a></dd></div>' +
-    '</dl></div><div><a class="btn" href="#/trial">' + t("trialCta") + ' &rarr;</a> ' +
+    '</dl></div><div><a class="btn" href="#/trial">' + t("trialCta") + ' <span class="arr" aria-hidden="true">&rarr;</span></a> ' +
     '<a class="btn ghost" href="#/plans" style="margin-inline-start:8px">' + t("heroCtaPlans") + '</a></div></div>' +
     '</section>';
 }
@@ -3842,13 +4051,13 @@ function viewJoin(planSlug){
     '<input id="jName" type="text" placeholder="' + esc(t("fNamePh")) + '" autocomplete="name">' +
     '<div class="field-err" id="jErrName" role="alert" style="display:none"></div>' +
     '<label for="jPhone">' + t("fPhone") + '</label>' +
-    '<div class="phone-wrap"><span class="cc" dir="ltr">+20</span><input id="jPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="tel"></div>' +
+    '<div class="phone-wrap"><span class="cc" dir="ltr">+20</span><input id="jPhone" type="tel" dir="ltr" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="tel"></div>' +
     '<div class="field-err" id="jErrPhone" role="alert" style="display:none"></div>' +
     '<label for="jEmail">' + t("fEmail") + '</label>' +
-    '<input id="jEmail" type="email" placeholder="name@email.com" autocomplete="email">' +
+    '<input id="jEmail" type="email" dir="ltr" placeholder="name@email.com" autocomplete="email">' +
     '<div class="field-err" id="jErrEmail" role="alert" style="display:none"></div>' +
     '<label for="jPass">' + t("fPass") + '</label>' +
-    '<div class="pass-wrap"><input id="jPass" type="password" minlength="8" autocomplete="new-password" placeholder="' + esc(t("fPassPh8")) + '">' +
+    '<div class="pass-wrap"><input id="jPass" type="password" dir="ltr" minlength="8" autocomplete="new-password" placeholder="' + esc(t("fPassPh8")) + '">' +
     '<button type="button" id="jPassToggle">' + t("showPass") + '</button></div>' +
     '<p class="hint">' + t("errPassMin") + '</p>' +
     '<div class="field-err" id="jErrPass" role="alert" style="display:none"></div>' +
@@ -3868,15 +4077,15 @@ function viewLogin(){
     '<form id="loginForm" novalidate>' +
     '<div id="formError"></div>' +
     '<label for="lEmail">' + t("fEmail") + '</label>' +
-    '<input id="lEmail" type="email" autocomplete="email">' +
+    '<input id="lEmail" type="email" dir="ltr" autocomplete="email">' +
     '<label for="lPass">' + t("fPass") + '</label>' +
-    '<div class="pass-wrap"><input id="lPass" type="password" autocomplete="current-password">' +
+    '<div class="pass-wrap"><input id="lPass" type="password" dir="ltr" autocomplete="current-password">' +
     '<button type="button" id="lPassToggle">' + t("showPass") + '</button></div>' +
     '<button class="btn" type="submit" id="btnLogin">' + t("btnLogin") + '</button>' +
     '<p class="center mt"><a href="#" id="lnkForgot">' + t("loginForgot") + '</a></p>' +
     '<div id="resetBox" style="display:none;margin-top:16px">' +
     '<h3 style="font-size:16px">' + t("loginResetTitle") + '</h3>' +
-    '<label for="rEmail">' + t("fEmail") + '</label><input id="rEmail" type="email" autocomplete="email">' +
+    '<label for="rEmail">' + t("fEmail") + '</label><input id="rEmail" type="email" dir="ltr" autocomplete="email">' +
     '<button class="btn ghost" type="button" id="btnReset">' + t("loginResetBtn") + '</button>' +
     '<p class="hint" id="resetMsg" style="display:none;margin-top:12px">' + t("loginResetSent") + '</p>' +
     '<p class="center mt"><a href="#" id="lnkBackLogin">' + t("loginBack") + '</a></p>' +
@@ -4095,13 +4304,13 @@ function viewAccount(){
     '<form id="acctNameForm">' +
     '<label for="acName">' + t("fName") + '</label><input id="acName" type="text" autocomplete="name" value="' + esc(m.full_name) + '">' +
     '<label for="acPhone">' + t("fPhone") + '</label>' +
-    '<div class="phone-wrap"><span class="cc" dir="ltr">+20</span><input id="acPhone" type="tel" inputmode="numeric" autocomplete="tel" value="' + esc(m.phone || "") + '"></div>' +
+    '<div class="phone-wrap"><span class="cc" dir="ltr">+20</span><input id="acPhone" type="tel" dir="ltr" inputmode="numeric" autocomplete="tel" value="' + esc(m.phone || "") + '"></div>' +
     '<div class="field-err" id="acErrNamePhone" role="alert" style="display:none"></div>' +
     '<button class="btn" type="submit">' + t("saveChanges") + '</button>' +
     '<p class="ok-line" id="acOkName" style="display:none">' + t("accSaved") + '</p>' +
     '</form>' +
     '<form id="acctEmailForm">' +
-    '<label for="acEmail">' + t("fEmail") + '</label><input id="acEmail" type="email" autocomplete="email" value="' + esc(m.email || "") + '">' +
+    '<label for="acEmail">' + t("fEmail") + '</label><input id="acEmail" type="email" dir="ltr" autocomplete="email" value="' + esc(m.email || "") + '">' +
     '<p class="hint">' + t("accEmailNote") + '</p>' +
     '<div class="field-err" id="acErrEmail" role="alert" style="display:none"></div>' +
     '<button class="btn" type="submit">' + t("saveChanges") + '</button>' +
@@ -4125,7 +4334,7 @@ function viewAccount(){
     '</form>' +
     '<form id="acctPassForm">' +
     '<label for="acNewPass">' + t("accNewPass") + '</label>' +
-    '<div class="pass-wrap"><input id="acNewPass" type="password" minlength="8" autocomplete="new-password">' +
+    '<div class="pass-wrap"><input id="acNewPass" type="password" dir="ltr" minlength="8" autocomplete="new-password">' +
     '<button type="button" id="acPassToggle">' + t("showPass") + '</button></div>' +
     '<p class="hint">' + t("errPassMin") + '</p>' +
     '<div class="field-err" id="acErrPass" role="alert" style="display:none"></div>' +
@@ -4288,8 +4497,8 @@ function bindAccount(){
     e.preventDefault();
     const name = ($("#acName").value || "").trim();
     const phone = ($("#acPhone").value || "").replace(/[^0-9]/g, "");
-    if (name.length < 2) { acctErr("#acErrNamePhone", t("errName")); return; }
-    if (!/^01[0-9]{9}$/.test(phone)) { acctErr("#acErrNamePhone", t("errPhone")); return; }
+    if (name.length < 2) { acctErr("#acErrNamePhone", t("errName")); const f = $("#acName"); if (f) f.focus(); return; }
+    if (!/^01[0-9]{9}$/.test(phone)) { acctErr("#acErrNamePhone", t("errPhone")); const f = $("#acPhone"); if (f) f.focus(); return; }
     acctErr("#acErrNamePhone", "");
     const res = await sb.rpc("update_my_profile", { p_full_name: name, p_phone: phone });
     const r = (res && res.data) || {};
@@ -4306,7 +4515,7 @@ function bindAccount(){
   if (ef) ef.addEventListener("submit", async function(e){
     e.preventDefault();
     const em = ($("#acEmail").value || "").trim();
-    if (!pdValidEmail(em)) { acctErr("#acErrEmail", t("errEmail")); return; }
+    if (!pdValidEmail(em)) { acctErr("#acErrEmail", t("errEmail")); const f = $("#acEmail"); if (f) f.focus(); return; }
     acctErr("#acErrEmail", "");
     const res = await sb.auth.updateUser({ email: em });
     if (res.error) { acctErr("#acErrEmail", t("accSaveErr", { msg: res.error.message })); return; }
@@ -4331,7 +4540,7 @@ function bindAccount(){
     e.preventDefault();
     const input = $("#acPhoto");
     const file = input && input.files[0];
-    if (!file) { acctErr("#acErrPhoto", t("errRequired")); return; }
+    if (!file) { acctErr("#acErrPhoto", t("errRequired")); const f = $("#acPhoto"); if (f) f.focus(); return; }
     if (file.size > 5 * 1024 * 1024) { acctErr("#acErrPhoto", t("accPhotoSize")); return; }
     acctErr("#acErrPhoto", "");
     const btn = pf.querySelector('button[type="submit"]');
@@ -4368,7 +4577,7 @@ function bindAccount(){
   if (pwf) pwf.addEventListener("submit", async function(e){
     e.preventDefault();
     const pw = ($("#acNewPass").value || "");
-    if (pw.length < 8) { acctErr("#acErrPass", t("errPassShort8")); return; }
+    if (pw.length < 8) { acctErr("#acErrPass", t("errPassShort8")); const f = $("#acNewPass"); if (f) f.focus(); return; }
     acctErr("#acErrPass", "");
     const res = await sb.auth.updateUser({ password: pw });
     if (res.error) { acctErr("#acErrPass", t("accPassErr", { msg: res.error.message })); return; }
@@ -4538,6 +4747,7 @@ function bindSettings(){
 
 /* ---------------- Router ---------------- */
 function render(keepScroll){
+  keepScroll = keepScroll === true; /* hashchange passes the event object — only a literal true keeps the scroll position */
   renderNav();
   const raw = (location.hash || "#/").slice(2);
   const qIndex = raw.indexOf("?");
@@ -4545,6 +4755,9 @@ function render(keepScroll){
   const params = new URLSearchParams(qIndex === -1 ? "" : raw.slice(qIndex + 1));
   const app = $("#app");
   const seg = path.split("/");
+  /* Fix pass D: leaving the overview re-arms the one-time KPI
+     count-up and revenue-chart draw for the next mount. */
+  if (!(seg[0] === "dashboard" && (!seg[1] || seg[1] === "overview"))) { ovCounted = false; revDrawn = false; }
   ensurePublicData();
   if (path === "" || path === "/") app.innerHTML = viewHome();
   else if (path === "about") app.innerHTML = viewAbout();
@@ -4619,7 +4832,7 @@ function render(keepScroll){
   else app.innerHTML = viewHome();
   const g = $("#btnGoogle");
   if (g) g.onclick = googleLogin;
-  if (!keepScroll) window.scrollTo(0, 0);
+  if (!keepScroll) { app.classList.remove("route-in"); void app.offsetWidth; app.classList.add("route-in"); window.scrollTo(0, 0); }
   updateExpiryBar();
   observeReveals();
 }
@@ -4787,7 +5000,7 @@ function bindJoin(){
   if (tc) tc.addEventListener("change", validate);
   form.addEventListener("submit", async function(e){
     e.preventDefault();
-    if (!validate()) return;
+    if (!validate()) { const firstBad = form.querySelector(".field-bad"); if (firstBad) firstBad.focus(); return; }
     const btn = $("#btnJoin");
     btn.disabled = true;
     try {
@@ -4849,7 +5062,7 @@ function bindLogin(){
     try {
       if (!CONFIGURED) { showFormError(t("errDbLogin")); return; }
       const res = await sb.auth.signInWithPassword({ email: $("#lEmail").value.trim(), password: $("#lPass").value });
-      if (res.error) { showFormError(t("errLoginPrefix") + res.error.message); return; }
+      if (res.error) { showFormError(t("errLoginPrefix") + res.error.message); const pw = $("#lPass"); if (pw) pw.focus(); return; }
       currentUser = res.data.user;
       location.hash = ret;
       await loadAccount();
@@ -4872,7 +5085,7 @@ function bindLogin(){
   const rb = $("#btnReset");
   if (rb) rb.addEventListener("click", async function(){
     const em = ($("#rEmail").value || "").trim();
-    if (!pdValidEmail(em)) { showFormError(t("loginResetErr")); return; }
+    if (!pdValidEmail(em)) { showFormError(t("loginResetErr")); const re = $("#rEmail"); if (re) re.focus(); return; }
     rb.disabled = true;
     try {
       if (sb) await sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname + "#/login" });
@@ -5116,8 +5329,8 @@ async function decoratePlanSelectWithTracks(sel){
     try {
       const ae = await sb.rpc("plan_track_price", { p_plan_id: plan.id, p_track: "all_equipment" });
       const wo = await sb.rpc("plan_track_price", { p_plan_id: plan.id, p_track: "weights_only" });
-      const pa = ae.data != null ? ae.data : plan.price_all_equipment;
-      const pw = wo.data != null ? wo.data : plan.price_weights_only;
+      const pa = ae.data != null ? ae.data : (plan.price_all_equipment != null ? plan.price_all_equipment : plan.price);
+      const pw = wo.data != null ? wo.data : (plan.price_weights_only != null ? plan.price_weights_only : plan.price);
       opt.textContent = planName(plan) + " — " + t("pdTrackAe") + " " + fmtPrice(pa) + " / " + t("pdTrackWo") + " " + fmtPrice(pw);
     } catch (e) {}
   }
@@ -6707,6 +6920,7 @@ function bindStaffLogin(){
       if (!/^[a-z0-9._]{3,20}$/.test(username) || !password) {
         await sleep(900);
         showFormError(t("c1StaffLoginBad"));
+        const u = $("#sUser"); if (u) u.focus();
         return;
       }
       /* Lockout check first (best effort if v2-09 is not run yet). */
@@ -6727,7 +6941,7 @@ function bindStaffLogin(){
         } catch (err) {}
         await sleep(900);
         if (lockedNow) showFormError(t("c1StaffLocked", { time: fmtDateTime(lockedNow) }));
-        else showFormError(t("c1StaffLoginBad"));
+        else { showFormError(t("c1StaffLoginBad")); const p = $("#sPass"); if (p) p.focus(); }
         return;
       }
       try { await sb.rpc("staff_login_record", { p_username: username, p_success: true }); } catch (err) {}
@@ -6804,27 +7018,31 @@ function dashNavIcon(tab){
   return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[tab] || paths.overview) + '</svg>';
 }
 function dashSidebarHtml(tab){
+  /* Fix pass C: three groups (Main / Finance / Team); counts are the
+     live values the overview/members loaders already fetch — never
+     hard-coded. Offers (discounts) joins Finance; alerts + messages
+     stay under Main, permission-gated like everything else. */
   const groups = [
     { label: t("c1NavMain"), items: [
       { tab: "overview", count: null },
       { tab: "members", count: c1Counts.members },
       { tab: "attendance", count: c1Counts.visits },
-      { tab: "plans", count: c1Counts.plans }
+      { tab: "plans", count: c1Counts.plans },
+      { tab: "alerts", count: (dashAlertsLoaded ? dashAlerts.length : null) },
+      { tab: "messages", count: null }
     ]},
-    { label: t("c1NavManage"), items: [
+    { label: t("c1NavFinance"), items: [
       { tab: "payments", count: null },
+      { tab: "offers", count: null },
+      { tab: "reports", count: null }
+    ]},
+    { label: t("c1NavTeam"), items: [
       { tab: "sessions", count: null },
       { tab: "coaches", count: null },
-      { tab: "reports", count: null },
       { tab: "staff", count: null },
       { tab: "site-settings", count: null }
     ]}
   ];
-  /* Messages + alerts live under Main too, but only when the staff
-     member can open them (they are not in the prompt's sidebar
-     list, so they sit at the end of Main, still permission-gated). */
-  groups[0].items.push({ tab: "alerts", count: (dashAlertsLoaded ? dashAlerts.length : null) });
-  groups[0].items.push({ tab: "messages", count: null });
   const nav = groups.map(function(g){
     const rows = g.items.filter(function(it){ return canView(it.tab); }).map(function(it){
       const label = t("c1Nav_" + it.tab.replace("-", "_"));
@@ -6838,12 +7056,16 @@ function dashSidebarHtml(tab){
     return '<div class="dash-nav-group"><div class="dash-nav-group-lbl">' + esc(g.label) + '</div>' + rows + '</div>';
   }).join("");
   const gym = gymOpenNow();
+  const initial = esc((currentStaff && currentStaff.full_name ? currentStaff.full_name.trim().charAt(0) : "?"));
   return '<aside class="dash-side" id="dashSide">' +
     '<div class="dash-brand"><span class="dash-logo">PG</span><span class="dash-brand-txt"><b>Power Gym</b><span>' + t("c1ControlPanel") + '</span></span></div>' +
-    '<nav class="dash-nav">' + nav + '</nav>' +
+    '<nav class="dash-nav"><span class="dash-nav-indicator" aria-hidden="true"></span>' + nav + '</nav>' +
     '<div class="dash-side-foot">' +
     '<div class="dash-gym-status"><span class="dash-dot' + (gym.open ? " on" : "") + '"></span><span>' + (gym.open ? t("c1GymOpen") : t("c1GymClosed")) + ' · ' + (gym.open ? t("c1Until", { time: gym.close }) : t("c1Opens", { time: gym.openLabel })) + '</span></div>' +
     '<a class="dash-help" href="#/contact">' + t("c1Help") + '</a>' +
+    '<div class="dash-user"><span class="dash-avatar">' + initial + '</span>' +
+    '<span class="dash-id-txt"><b>' + esc(staffName()) + '</b><span>' + esc(presetLabel()) + '</span></span>' +
+    '<button class="dash-signout" id="btnStaffSignOut" type="button" aria-label="' + esc(t("signOut")) + '" title="' + esc(t("signOut")) + '"><svg class="arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></button></div>' +
     '</div></aside>';
 }
 function dashShellHtml(tab, opts){
@@ -6857,6 +7079,7 @@ function dashShellHtml(tab, opts){
     '<div class="dash-main">' +
     '<div class="dash-topbar">' +
     '<button class="dash-menu-btn" id="c1MenuBtn" aria-label="' + t("c1Menu") + '">☰</button>' +
+    '<nav class="dash-crumbs" aria-label="breadcrumb"><a href="#/dashboard">' + esc(t("c1NavMain")) + '</a><span aria-hidden="true">/</span><span class="on">' + esc(opts.title) + '</span></nav>' +
     '<div class="dash-search"><span class="dash-search-ic">⌕</span>' +
     '<input id="c1TopSearch" type="text" placeholder="' + t("c1SearchPh") + '" autocomplete="off">' +
     '<div class="dash-search-results" id="c1TopSearchResults" style="display:none"></div></div>' +
@@ -6865,7 +7088,6 @@ function dashShellHtml(tab, opts){
     '<a class="dash-bell" href="#/dashboard/alerts" aria-label="' + t("c1Notifications") + '">♪' + (unread > 0 ? '<span class="dash-bell-dot"></span>' : "") + '</a>' +
     '<span class="dash-identity"><span class="dash-avatar">' + esc((currentStaff && currentStaff.full_name ? currentStaff.full_name.trim().charAt(0) : "?")) + '</span>' +
     '<span class="dash-id-txt"><b>' + esc(staffName()) + '</b><span>' + esc(presetLabel()) + '</span></span></span>' +
-    '<button class="btn ghost small" id="btnStaffSignOut">' + t("signOut") + '</button>' +
     '</div>' +
     '<div class="dash-content">' +
     '<div class="dash-head"><div><h1 class="dash-title">' + esc(opts.title) + '</h1>' +
@@ -6908,6 +7130,12 @@ function bindDashShell(){
       const i = document.getElementById("c1TopSearch");
       if (i) { e.preventDefault(); i.focus(); }
     });
+  }
+  /* Fix pass D: slide the sidebar active bar to the current item. */
+  positionDashNavBar();
+  if (!window.__dashNavBarBound) {
+    window.__dashNavBarBound = true;
+    window.addEventListener("resize", positionDashNavBar);
   }
 }
 async function c1TopSearch(q){
@@ -6954,7 +7182,14 @@ function viewDashboard(tab){
   if (tab === "overview") {
     title = t("c1TitleOverview");
     subtitle = ov2.lastRefresh ? t("c1OvSub", { date: fmtDateTime(ov2.lastRefresh) }) : "";
-    actions = '<a class="btn" href="#/reception">+ ' + t("c1CheckIn") + '</a>';
+    /* Fix pass C: the period control lives in the header actions row
+       (segmented, next to the check-in button) instead of below the
+       header; switching it reloads the overview data. */
+    actions = '<div class="chip-row dash-period-seg" role="group" aria-label="' + esc(t("c1Period")) + '">' +
+      [["today", "c1Today"], ["7", "c1Days7"], ["30", "c1Days30"]].map(function(c){
+        return '<button class="chip' + (ov2.period === c[0] ? " on" : "") + '" data-ov-period="' + c[0] + '">' + t(c[1]) + '</button>';
+      }).join("") + '</div>' +
+      '<a class="btn" href="#/reception">+ ' + t("c1CheckIn") + '</a>';
     body = dashOverviewHtml();
   } else if (tab === "members") {
     title = t("c1TitleMembers");
@@ -6979,6 +7214,14 @@ function viewDashboard(tab){
     title = t("c1TitleTraining"); body = dashOptionsHtml();
   } else if (tab === "site-settings") {
     title = t("c1TitleSettings"); body = dashSettingsHtml();
+    /* Fix pass C: save/discard live in the page-header actions row,
+       never at the bottom of the form. Only shown once the settings
+       have loaded (the buttons need a draft to act on). */
+    if (c2GymLoaded && !c2GymError) {
+      actions = '<span class="muted t-micro" id="c2SetDirtyInd" style="display:' + (c2SetDirty ? "inline" : "none") + '">' + t("c2SetUnsaved") + '</span>' +
+        '<button class="btn ghost" id="c2SetDiscardTop">' + t("c2SetDiscard") + '</button>' +
+        '<button class="btn" id="c2SetSaveTop">' + t("c2SetSave") + '</button>';
+    }
   } else if (tab === "alerts") {
     title = t("c1TitleAlerts"); body = dashAlertsHtml();
   } else if (tab === "reports") {
@@ -7053,6 +7296,7 @@ function bindC1Soon(tab){ /* nothing to bind yet — C2 owns these screens */ }
 /* ---- Render wrapper: staff/login route + language default split ---- */
 const _c1OrigRender = render;
 render = function(keepScroll){
+  keepScroll = keepScroll === true;
   const raw = (location.hash || "#/").slice(2);
   const qIndex = raw.indexOf("?");
   const path = qIndex === -1 ? raw : raw.slice(0, qIndex);
@@ -7065,7 +7309,8 @@ render = function(keepScroll){
     }
     app.innerHTML = viewStaffLogin();
     bindStaffLogin();
-    if (!keepScroll) window.scrollTo(0, 0);
+    ovCounted = false; revDrawn = false;
+    if (!keepScroll) { app.classList.remove("route-in"); void app.offsetWidth; app.classList.add("route-in"); window.scrollTo(0, 0); }
     updateExpiryBar(); observeReveals();
     return;
   }
@@ -7105,21 +7350,24 @@ function sparkSvg(values, w, h){
   const last = pts.split(" ").pop().split(",");
   return '<svg class="spark" viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" preserveAspectRatio="none" aria-hidden="true">' +
     '<polyline points="' + pts + '" fill="none" stroke="#9A9AA2" stroke-width="1.5"/>' +
-    '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="3" fill="#C1121F"/></svg>';
+    '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="3" fill="#E11D2E"/></svg>';
 }
 function lineChartSvg(series, w, h){
   const arr = (series || []).map(function(p){ return Number(p.total) || 0; });
   if (arr.length < 2) return "";
   const max = Math.max.apply(null, arr.concat([1]));
-  const pts = arr.map(function(v, i){
-    const x = (i / (arr.length - 1)) * (w - 8) + 4;
-    const y = h - 6 - (v / max) * (h - 16);
-    return x.toFixed(1) + "," + y.toFixed(1);
-  }).join(" ");
+  const xy = arr.map(function(v, i){
+    return [((i / (arr.length - 1)) * (w - 8) + 4).toFixed(1), (h - 6 - (v / max) * (h - 16)).toFixed(1)];
+  });
+  const pts = xy.map(function(p){ return p[0] + "," + p[1]; }).join(" ");
   const area = "4," + (h - 6) + " " + pts + " " + (w - 4) + "," + (h - 6);
+  const dots = xy.map(function(p){ return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2" fill="#E11D2E"/>'; }).join("");
   return '<svg class="line-chart" viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" preserveAspectRatio="none" aria-hidden="true">' +
-    '<polygon points="' + area + '" fill="rgba(193,18,31,0.08)"/>' +
-    '<polyline points="' + pts + '" fill="none" stroke="#C1121F" stroke-width="2"/></svg>';
+    '<defs><linearGradient id="dashRevGrad" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0%" stop-color="#E11D2E" stop-opacity="0.22"/>' +
+    '<stop offset="100%" stop-color="#E11D2E" stop-opacity="0"/></linearGradient></defs>' +
+    '<polygon points="' + area + '" fill="url(#dashRevGrad)"/>' +
+    '<polyline class="rev-line" points="' + pts + '" fill="none" stroke="#E11D2E" stroke-width="2"/>' + dots + '</svg>';
 }
 function pctChange(cur, prev){
   if (prev == null || prev === 0) return null;
@@ -7173,13 +7421,20 @@ async function loadDashOverview(){
   if ((location.hash || "#/").indexOf("#/dashboard") === 0) render(true);
 }
 
-function ovTile(label, numHtml, subHtml, cls){
-  return '<div class="dash-tile' + (cls ? " " + cls : "") + '"><div class="dash-tile-lbl">' + label + '</div>' +
+function ovTile(label, numHtml, deltaHtml, sparkHtml, cls){
+  return '<div class="dash-tile reveal' + (cls ? " " + cls : "") + '"><div class="dash-tile-lbl">' + label + '</div>' +
     '<div class="dash-tile-num">' + numHtml + '</div>' +
-    '<div class="dash-tile-sub">' + subHtml + '</div></div>';
+    (deltaHtml || "") + (sparkHtml || "") + '</div>';
+}
+/* Delta chip: green when the number rose, red when it fell, muted when
+   flat. The arrow sits in .arr so it flips in RTL. */
+function ovDelta(text, dir){
+  const cls = dir > 0 ? "" : dir < 0 ? " down" : " flat";
+  const arrow = dir > 0 ? "↗" : dir < 0 ? "↘" : "→";
+  return '<span class="dash-delta' + cls + '"><span class="arr">' + arrow + '</span> ' + text + '</span>';
 }
 function dashOverviewHtml(){
-  if (!ov2.loaded) return '<div class="panel"><p class="muted">' + t("ovLoading") + '</p></div>';
+  if (!ov2.loaded) return '<div class="dash-tiles" aria-hidden="true"><div class="dash-tile pg-skel"></div><div class="dash-tile pg-skel"></div><div class="dash-tile pg-skel"></div><div class="dash-tile pg-skel"></div></div><div class="panel pg-skel" style="min-height:280px;margin-top:16px" aria-hidden="true"></div>';
   if (ov2.error && !ov2.data) return '<div class="panel"><div class="error">' + t("c1OvErr") + ' ' + esc(ov2.error) + '</div><button class="btn ghost mt" id="btnOvRetry">' + t("c1Retry") + '</button></div>';
   const d = ov2.data;
   const periodDays = ov2.period === "30" ? 30 : ov2.period === "7" ? 7 : 1;
@@ -7195,30 +7450,24 @@ function dashOverviewHtml(){
   const checkins = d.checkins_today_list || [];
   const planEndValue = endRows.reduce(function(a, r){ return a + (Number(r.price) || 0); }, 0);
 
-  let h = '<div class="dash-period-row">' +
-    '<div class="chip-row" role="group" aria-label="' + t("c1Period") + '">' +
-    [["today", "c1Today"], ["7", "c1Days7"], ["30", "c1Days30"]].map(function(c){
-      return '<button class="chip' + (ov2.period === c[0] ? " on" : "") + '" data-ov-period="' + c[0] + '">' + t(c[1]) + '</button>';
-    }).join("") + '</div>' +
-    '<span class="muted">' + t("c1OvUpdated", { time: ov2.lastRefresh ? fmtDateTime(ov2.lastRefresh) : "—" }) + '</span></div>';
+  /* Fix pass C: the period control moved into the header actions
+     row (viewDashboard); the updated time already lives in the page
+     subtitle, so nothing is rendered here any more. */
+  let h = "";
 
   h += '<div class="dash-tiles">' +
-    ovTile(t("c1TileCheckins"),
-      String(d.checkins_today),
-      checkinDiff == null ? "—" : ((checkinDiff >= 0 ? "+" : "") + checkinDiff + " " + t("c1VsYesterday")),
-      "hero") +
-    '<div class="dash-tile"><div class="dash-tile-lbl">' + t("c1TileRevenue") + '</div>' +
-    '<div class="dash-tile-num">' + fmtPrice(d.revenue_month || 0) + '</div>' +
-    '<div class="dash-tile-sub">' + (revPct == null ? t("c1VsLastMonthDash") : ((revPct >= 0 ? "+" : "") + revPct + "% " + t("c1VsLastMonth"))) + '</div>' +
-    sparkSvg(d.spark_revenue, 260, 60) + '</div>' +
-    '<div class="dash-tile"><div class="dash-tile-lbl">' + t("c1TileActive") + '</div>' +
-    '<div class="dash-tile-num">' + Number(d.active_members || 0).toLocaleString("en-US") + '</div>' +
-    '<div class="dash-tile-sub">' + ((netMonth >= 0 ? "+" : "") + netMonth + " " + t("c1ThisMonth")) + '</div>' +
-    sparkSvg(d.spark_joined, 260, 60) + '</div>' +
-    '<div class="dash-tile"><div class="dash-tile-lbl">' + t("c1TileEnding") + '</div>' +
-    '<div class="dash-tile-num">' + Number((d.ending_7d && d.ending_7d.count) || 0).toLocaleString("en-US") + '</div>' +
-    '<div class="dash-tile-sub">' + fmtPrice((d.ending_7d && d.ending_7d.value) || 0) + ' ' + t("c1RenewalValue") + '</div>' +
-    sparkSvg(d.spark_ending, 260, 60) + '</div>' +
+    ovTile(t("c1TileCheckins"), String(d.checkins_today),
+      checkinDiff == null ? '<span class="dash-tile-subline">—</span>' : ovDelta(((checkinDiff >= 0 ? "+" : "") + checkinDiff + " " + t("c1VsYesterday")), checkinDiff),
+      sparkSvg(d.spark_checkins, 260, 36), "hero") +
+    ovTile(t("c1TileRevenue"), fmtPrice(d.revenue_month || 0),
+      revPct == null ? '<span class="dash-tile-subline">' + t("c1VsLastMonthDash") + '</span>' : ovDelta(((revPct >= 0 ? "+" : "") + revPct + "% " + t("c1VsLastMonth")), revPct),
+      sparkSvg(d.spark_revenue, 260, 36), "") +
+    ovTile(t("c1TileActive"), Number(d.active_members || 0).toLocaleString("en-US"),
+      ovDelta(((netMonth >= 0 ? "+" : "") + netMonth + " " + t("c1ThisMonth")), netMonth),
+      sparkSvg(d.spark_joined, 260, 36), "") +
+    ovTile(t("c1TileEnding"), Number((d.ending_7d && d.ending_7d.count) || 0).toLocaleString("en-US"),
+      '<span class="dash-tile-subline">' + fmtPrice((d.ending_7d && d.ending_7d.value) || 0) + ' ' + t("c1RenewalValue") + '</span>',
+      sparkSvg(d.spark_ending, 260, 36), "") +
     '</div>';
 
   /* Members at risk + monthly revenue */
@@ -7228,23 +7477,26 @@ function dashOverviewHtml(){
   } else {
     h += '<div class="dash-rows">' + riskRows.slice(0, 8).map(function(r, i){
       const leftTxt = t("leftDays", { days: daysText(r.days_left == null ? 0 : r.days_left) });
-      return '<div class="dash-row"><div class="dash-row-main"><b>' + esc(r.full_name) + '</b>' +
+      return '<div class="dash-row reveal"><div class="dash-row-main"><b>' + esc(r.full_name) + '</b>' +
         '<span class="muted">' + esc(planNameByAr(r.plan_name) || r.plan_name || "—") + ' · ' + (r.track === "weights_only" ? t("pdTrackWo") : t("pdTrackAe")) + ' · ' + esc(leftTxt) + '</span></div>' +
         '<button class="btn ghost small" data-remind="' + i + '">' + t("c1Remind") + '</button></div>';
     }).join("") + '</div>';
   }
-  h += '<div class="panel-foot"><a href="#/dashboard/members?ending=10">' + t("c1RiskSeeAll", { n: riskRows.length }) + '</a></div></div>';
+  h += '<div class="panel-foot"><a href="#/dashboard/members?ending=10">' + t("c1RiskSeeAll", { n: riskRows.length }) + ' <span class="arr">→</span></a></div></div>';
 
-  h += '<div class="panel"><div class="panel-head"><h3 class="panel-title">' + t("c1RevTitle") + '</h3><span><b>' + fmtPrice(revTotal) + '</b></span></div>';
+  h += '<div class="panel"><div class="panel-head"><h3 class="panel-title">' + t("c1RevTitle") + '</h3>' +
+    '<span class="dash-legend"><span><i class="dot-red"></i>' + t("c1RevThisMonth") + '</span><span><i class="dot-grey"></i>' + t("c1RevLastMonth") + '</span></span></div>';
   if (!rev6.length) {
     h += '<div class="empty-state"><p>' + t("c1RevEmpty") + '</p></div>';
   } else {
-    h += lineChartSvg(rev6, 520, 120);
-    h += '<div class="dash-months">' + rev6.map(function(p){
-      return '<span>' + esc(p.label) + (p.is_current ? ' (' + t("c1Partial") + ')' : "") + '<br><b>' + fmtPrice(p.total) + '</b></span>';
-    }).join("") + '</div>';
+    h += '<div class="dash-rev-big"><span class="t-kpi">' + fmtNum(d.revenue_month || 0) + '</span><span class="dash-rev-unit">' + (LANG === "en" ? "EGP" : "ج.م") + '</span></div>' +
+      '<p class="dash-rev-note">' + t("c1RevAvg", { avg: fmtPrice(revAvg) }) + '</p>' +
+      lineChartSvg(rev6, 520, 220) +
+      '<div class="dash-months">' + rev6.map(function(p){
+        return '<span>' + esc(p.label) + (p.is_current ? ' (' + t("c1Partial") + ')' : "") + '<br><b>' + fmtPrice(p.total) + '</b></span>';
+      }).join("") + '</div>';
   }
-  h += '<div class="panel-foot"><span class="muted">' + t("c1RevAvg", { avg: fmtPrice(revAvg) }) + ' · ' + (best ? t("c1RevBest", { month: best.label, amount: fmtPrice(best.total) }) : "") + '</span></div></div></div>';
+  h += '<div class="panel-foot"><span class="muted">' + (best ? t("c1RevBest", { month: best.label, amount: fmtPrice(best.total) }) : "") + '</span></div></div></div>';
 
   /* Today's check-ins + plans ending this week */
   h += '<div class="dash-panels"><div class="panel"><div class="panel-head"><h3 class="panel-title">' + t("c1CheckinsTitle") + '</h3><span class="muted">' + checkins.length + ' · ' + t("c1OvUpdated", { time: ov2.lastRefresh ? fmtDateTime(ov2.lastRefresh) : "—" }) + '</span></div>';
@@ -7252,7 +7504,7 @@ function dashOverviewHtml(){
     h += '<div class="empty-state"><p>' + t("c1CheckinsEmpty") + '</p><a class="btn ghost small mt" href="#/reception">' + t("c1GoReception") + '</a></div>';
   } else {
     h += '<div class="dash-rows">' + checkins.map(function(c){
-      return '<div class="dash-row"><div class="dash-row-main"><b>' + esc(c.full_name) + '</b>' +
+      return '<div class="dash-row reveal"><div class="dash-row-main"><b>' + esc(c.full_name) + '</b>' +
         '<span class="muted">' + esc(planNameByAr(c.plan_name) || c.plan_name || "—") + ' · ' + (c.method === "manual" ? t("c1MethodManual") : t("c1MethodBarcode")) + '</span></div>' +
         '<span class="muted">' + fmtDateTime(c.checked_in_at) + '</span></div>';
     }).join("") + '</div>';
@@ -7264,7 +7516,7 @@ function dashOverviewHtml(){
     h += '<div class="empty-state"><p>' + t("c1EndingEmpty") + '</p><a class="btn ghost small mt" href="#/dashboard/members">' + t("c1ViewMembers") + '</a></div>';
   } else {
     h += '<div class="dash-rows">' + endRows.slice(0, 8).map(function(r){
-      return '<div class="dash-row"><div class="dash-row-main"><b>' + esc(r.full_name) + '</b>' +
+      return '<div class="dash-row reveal"><div class="dash-row-main"><b>' + esc(r.full_name) + '</b>' +
         '<span class="muted">' + esc(planNameByAr(r.plan_name) || r.plan_name || "—") + ' · ' + fmtDate(r.ends_at) + '</span>' +
         (r.is_new ? ' <span class="status-pill st-ok">' + t("c1TagNew") + '</span>' : "") + '</div>' +
         '<span class="muted">' + fmtPrice(r.price || 0) + '</span></div>';
@@ -7279,7 +7531,11 @@ function bindDashOverview(){
   const rt = $("#btnOvRetry");
   if (rt) rt.addEventListener("click", function(){ ov2.loaded = false; ov2.error = null; loadDashOverview(); });
   document.querySelectorAll("[data-ov-period]").forEach(function(b){
-    b.addEventListener("click", function(){ ov2.period = b.getAttribute("data-ov-period"); render(true); });
+    b.addEventListener("click", function(){
+      ov2.period = b.getAttribute("data-ov-period");
+      render(true); /* apply the range filter at once */
+      loadDashOverview(); /* then reload the overview data for it */
+    });
   });
   document.querySelectorAll("[data-remind]").forEach(function(b){
     b.addEventListener("click", async function(){
@@ -7312,6 +7568,9 @@ function bindDashOverview(){
     if (h.indexOf("#/dashboard/overview") === 0 || h === "#/dashboard") loadDashOverview();
     else { clearInterval(window.__ovPoll); window.__ovPoll = null; }
   }, 30000);
+  /* Fix pass D: one-time motion on mount — KPI count-up + chart draw. */
+  animateDashKpis();
+  animateRevChart();
 }
 /* One renewal reminder: opens the WhatsApp chat for that member
    (the channel the current app uses) and records it as an inbox
@@ -7362,7 +7621,7 @@ function dashAttendanceHtml(){
     h += '<div class="pg-table-wrap"><table class="dash-table"><thead><tr><th>' + t("c1ThTime") + '</th><th>' + t("c1ThMember") + '</th><th>' + t("c1ThMethod") + '</th></tr></thead><tbody>' +
       rows.map(function(v){
         const m = v.members || {};
-        return '<tr><td class="num">' + fmtDateTime(v.checked_in_at) + '</td><td><a href="#/dashboard/member/' + m.member_no + '">' + esc(m.full_name || "—") + '</a> · ' + esc(m.member_no) + '</td><td>' + (v.method === "manual" ? t("c1MethodManual") : t("c1MethodBarcode")) + '</td></tr>';
+        return '<tr class="reveal"><td class="num">' + fmtDateTime(v.checked_in_at) + '</td><td><a href="#/dashboard/member/' + m.member_no + '">' + esc(m.full_name || "—") + '</a> · ' + esc(m.member_no) + '</td><td>' + (v.method === "manual" ? t("c1MethodManual") : t("c1MethodBarcode")) + '</td></tr>';
       }).join("") + '</tbody></table></div>';
   }
   return h + '</div>';
@@ -7517,20 +7776,22 @@ function dashMembersHtml(){
   else if (!memRows.length) h += '<div class="empty-state"><p>' + t("noMembers") + '</p>' + (hasPerm("members.add") ? '<p class="hint">' + t("c1NoMembersHint") + '</p>' : "") + '</div>';
   else {
     const from = memFilter.page * MEM_PAGE + 1, to = memFilter.page * MEM_PAGE + memRows.length;
-    h += '<div class="pg-table-wrap"><table class="dash-table"><thead><tr>' +
+    /* Fix pass C: no overflow wrapper here, so the 40px header can
+       stick under the top bar. */
+    h += '<table class="dash-table"><thead><tr>' +
       '<th>' + t("c1ThNo") + '</th><th>' + t("c1ThName") + '</th><th>' + t("c1ThPhone") + '</th><th>' + t("c1ThPlan") + '</th><th>' + t("c1ThEnds") + '</th><th>' + t("c1ThStatus") + '</th><th></th></tr></thead><tbody>' +
       memRows.map(function(m){
         const planTxt = m.plan_name ? esc(planNameByAr(m.plan_name)) : t("noSub");
         const trackTxt = m.track ? (m.track === "weights_only" ? t("pdTrackWo") : t("pdTrackAe")) : "";
         const endTxt = m.ends_at ? fmtDate(m.ends_at) + (m.days_left != null ? ' <span class="muted">(' + t("daysLeft", { days: daysText(m.days_left) }) + ')</span>' : "") : "—";
-        return '<tr><td class="num" dir="ltr">' + esc(m.member_no) + '</td>' +
+        return '<tr class="reveal"><td class="num" dir="ltr">' + esc(m.member_no) + '</td>' +
           '<td><a href="#/dashboard/member/' + m.member_no + '" class="mem-name">' + avatarHtml({ full_name: m.full_name, avatar_url: m.avatar_url }, 28) + ' ' + esc(m.full_name) + '</a></td>' +
           '<td dir="ltr">' + esc(m.phone || "") + '</td>' +
           '<td>' + planTxt + (trackTxt ? '<br><span class="muted">' + trackTxt + '</span>' : "") + '</td>' +
           '<td>' + endTxt + '</td>' +
           '<td>' + statusPill(m.status) + '</td>' +
-          '<td><a class="btn ghost small" href="#/dashboard/member/' + m.member_no + '">' + t("openMember") + '</a></td></tr>';
-      }).join("") + '</tbody></table></div>' +
+          '<td class="row-actions"><a class="btn ghost small" href="#/dashboard/member/' + m.member_no + '">' + t("openMember") + '</a></td></tr>';
+      }).join("") + '</tbody></table>' +
       '<div class="dash-pager"><span class="muted">' + t("c1PageCount", { from: from, to: to, total: memTotal }) + '</span>' +
       '<span><button class="btn ghost small" id="btnMemPrev"' + (memFilter.page === 0 ? " disabled" : "") + '>' + t("c1Prev") + '</button> ' +
       '<button class="btn ghost small" id="btnMemNext"' + (to >= memTotal ? " disabled" : "") + '>' + t("c1Next") + '</button></span></div>';
@@ -7546,14 +7807,14 @@ async function c1RefreshAmPrices(){
   try {
     const a = await sb.rpc("plan_track_price", { p_plan_id: plan.id, p_track: "all_equipment" });
     const w = await sb.rpc("plan_track_price", { p_plan_id: plan.id, p_track: "weights_only" });
-    const pa = a.data != null ? a.data : plan.price_all_equipment;
-    const pw = w.data != null ? w.data : plan.price_weights_only;
+    const pa = a.data != null ? a.data : (plan.price_all_equipment != null ? plan.price_all_equipment : plan.price);
+    const pw = w.data != null ? w.data : (plan.price_weights_only != null ? plan.price_weights_only : plan.price);
     if (ae) ae.textContent = fmtPrice(pa);
     if (wo) wo.textContent = fmtPrice(pw);
     if (line) line.textContent = t("c1AmPriceLine", { plan: planName(plan) });
   } catch (e) {
-    if (ae) ae.textContent = fmtPrice(plan.price_all_equipment);
-    if (wo) wo.textContent = fmtPrice(plan.price_weights_only);
+    if (ae) ae.textContent = fmtPrice(plan.price_all_equipment != null ? plan.price_all_equipment : plan.price);
+    if (wo) wo.textContent = fmtPrice(plan.price_weights_only != null ? plan.price_weights_only : plan.price);
   }
 }
 function bindDashMembers(){
@@ -7915,6 +8176,7 @@ async function c1FreezeFlow(st){
 
 /* ---- Plans (§12.3) ---- */
 let c1PlanSort = "manual";
+let c1PlanVis = ""; /* Fix pass C: plans visibility filter (all / visible / hidden) */
 let c1PriceLog = [], c1PriceLogLoaded = false, c1PriceLogLoading = false;
 let c1OvPlans = null;
 
@@ -7976,12 +8238,22 @@ function dashPlansHtml(){
     '<span class="muted">' + t("c1PlansSummary", { total: dashPlans.length, visible: visible, hidden: hidden }) + '</span></div>' +
     '<div class="chip-row"><span class="muted">' + t("c1Sort") + '</span>' +
     '<button class="chip' + (c1PlanSort === "shortest" ? " on" : "") + '" data-plan-sort="shortest">' + t("c1SortShortest") + '</button>' +
-    '<button class="chip' + (c1PlanSort === "manual" ? " on" : "") + '" data-plan-sort="manual">' + t("c1SortManual") + '</button></div>';
+    '<button class="chip' + (c1PlanSort === "manual" ? " on" : "") + '" data-plan-sort="manual">' + t("c1SortManual") + '</button></div>' +
+    '<div class="chip-row" style="margin-top:8px">' +
+    [["", "c1PlanFilterAll"], ["visible", "c1PlanFilterVisible"], ["hidden", "c1PlanFilterHidden"]].map(function(o){
+      return '<button class="chip' + (c1PlanVis === o[0] ? " on" : "") + '" data-plan-vis="' + o[0] + '">' + t(o[1]) + '</button>';
+    }).join("") + '</div>';
   if (dashPlanEdit) {
     h += c1PlanFormHtml();
   }
-  const rows = c1SortedPlans();
-  h += '<div class="pg-table-wrap mt"><table class="dash-table"><thead><tr>' +
+  const rows = c1SortedPlans().filter(function(p){
+    if (c1PlanVis === "visible") return p.is_visible !== false;
+    if (c1PlanVis === "hidden") return p.is_visible === false;
+    return true;
+  });
+  /* Fix pass C: no overflow wrapper here, so the 40px header can
+     stick under the top bar. */
+  h += '<table class="dash-table"><thead><tr>' +
     '<th>' + t("c1ThPlan") + '</th><th>' + t("c1ThDuration") + '</th>' +
     '<th class="num">' + t("c1ThAe") + '</th><th class="num">' + t("c1ThWo") + '</th>' +
     '<th class="num">' + t("c1ThSubs") + '</th><th>' + t("c1ThBadge") + '</th><th>' + t("c1ThVisible") + '</th><th></th></tr></thead><tbody>' +
@@ -7991,7 +8263,7 @@ function dashPlansHtml(){
       const subs = c1PlanSubs(p.id);
       const ae = p.price_all_equipment != null ? p.price_all_equipment : p.price;
       const wo = p.price_weights_only != null ? p.price_weights_only : p.price;
-      return '<tr data-plan-row="' + p.id + '">' +
+      return '<tr class="reveal" data-plan-row="' + p.id + '">' +
         '<td><b>' + esc(planName(p)) + '</b><br><span class="muted">' + esc(p.slug || "") + ' · ' + esc(planMeta(p)) + '</span></td>' +
         '<td>' + t("duration", { n: p.duration_days }) + (p.visits_per_week ? ' · ' + t("c1VisitsWeekShort", { n: p.visits_per_week }) : "") + '</td>' +
         '<td class="num"><input class="price-edit" data-plan="' + p.id + '" data-track="all_equipment" value="' + esc(ae) + '" inputmode="decimal" aria-label="' + t("c1ThAe") + ' ' + esc(planName(p)) + '"></td>' +
@@ -8005,7 +8277,7 @@ function dashPlansHtml(){
         '<button class="btn ghost small" data-hide-plan="' + p.id + '">' + (p.is_visible !== false ? t("c1Hide") : t("c1Show")) + '</button>' +
         ((currentStaff && (currentStaff.preset === "owner" || currentStaff.role === "admin")) ? '<button class="btn ghost small" data-archive-plan="' + p.id + '">' + t("c1Archive") + '</button>' : "") +
         '</td></tr>';
-    }).join("") + '</tbody></table></div></div>';
+    }).join("") + '</tbody></table></div>';
 
   /* Price change log + revenue by plan */
   const revByPlan = (c1OvPlans && c1OvPlans.revenue_by_plan) || [];
@@ -8020,7 +8292,7 @@ function dashPlansHtml(){
     const det = a.details || {};
     const before = a.before || {};
     const after = a.after || {};
-    return '<div class="dash-row"><div class="dash-row-main"><b>' + esc(det.plan_name || "") + '</b> · ' + esc(det.track === "weights_only" ? t("pdTrackWo") : t("pdTrackAe")) +
+    return '<div class="dash-row reveal"><div class="dash-row-main"><b>' + esc(det.plan_name || "") + '</b> · ' + esc(det.track === "weights_only" ? t("pdTrackWo") : t("pdTrackAe")) +
       '<span class="muted">' + fmtPrice(before.price != null ? before.price : det.old_price) + ' → ' + fmtPrice(after.price != null ? after.price : det.new_price) + '</span></div>' +
       '<span class="muted">' + esc(a.actor_name || "") + ' · ' + fmtDateTime(a.created_at) + '</span></div>';
   }).join("") + '</div>';
@@ -8065,7 +8337,7 @@ function c1PlanFormHtml(){
     '<div><label>' + t("planBadge") + '</label><p class="hint">' + t("planBadgeHint") + '</p>' +
     '<label for="plBadgeText">' + t("planBadgeAr") + '</label><input id="plBadgeText" type="text" value="' + esc(p && p.badge_text ? p.badge_text : "") + '" placeholder="' + esc(t("planBadgeNone")) + '">' +
     '<label for="plBadgeTextEn">' + t("planBadgeEn") + '</label><input id="plBadgeTextEn" type="text" value="' + esc(p && p.badge_text_en ? p.badge_text_en : "") + '" placeholder="' + esc(t("planBadgeNone")) + '">' +
-    '<label>' + t("planBadgeColor") + '</label><div style="display:flex;gap:8px;align-items:center"><input id="plBadgeColor" type="color" value="' + esc(p && p.badge_color && /^#[0-9a-fA-F]{6}$/.test(p.badge_color) ? p.badge_color : "#C1121F") + '" style="width:56px;height:40px;padding:2px"><input id="plBadgeColorHex" type="text" value="' + esc(p && p.badge_color ? p.badge_color : "#C1121F") + '" placeholder="#C1121F" style="flex:1" aria-label="' + esc(t("planBadgeHex")) + '"></div></div>' +
+    '<label>' + t("planBadgeColor") + '</label><div style="display:flex;gap:8px;align-items:center"><input id="plBadgeColor" type="color" value="' + esc(p && p.badge_color && /^#[0-9a-fA-F]{6}$/.test(p.badge_color) ? p.badge_color : "#E11D2E") + '" style="width:56px;height:40px;padding:2px"><input id="plBadgeColorHex" type="text" value="' + esc(p && p.badge_color ? p.badge_color : "#E11D2E") + '" placeholder="#E11D2E" style="flex:1" aria-label="' + esc(t("planBadgeHex")) + '"></div></div>' +
     '</div>' +
     planFormOptionsHtml(p) +
     '<div class="form-grid"><div><label class="radio-pill"><input type="checkbox" id="plFreeze"' + (p && (p.can_freeze || p.allows_freeze) ? " checked" : "") + '>' + t("plFreeze") + '</label> ' +
@@ -8078,6 +8350,9 @@ function c1PlanFormHtml(){
 function bindDashPlans(){
   document.querySelectorAll("[data-plan-sort]").forEach(function(b){
     b.addEventListener("click", function(){ c1PlanSort = b.getAttribute("data-plan-sort"); render(true); });
+  });
+  document.querySelectorAll("[data-plan-vis]").forEach(function(b){
+    b.addEventListener("click", function(){ c1PlanVis = b.getAttribute("data-plan-vis"); render(true); });
   });
   /* In-place price edit: Enter or blur saves via staff_set_plan_price. */
   document.querySelectorAll(".price-edit").forEach(function(inp){
@@ -8281,7 +8556,7 @@ function c1BadgeDialog(p){
     '<input id="c1BadgeAr" type="text" value="' + esc(p.badge_text || "") + '" placeholder="' + esc(t("planBadgeNone")) + '">' +
     '<label for="c1BadgeEn">' + t("planBadgeEn") + '</label>' +
     '<input id="c1BadgeEn" type="text" value="' + esc(p.badge_text_en || "") + '" placeholder="' + esc(t("planBadgeNone")) + '">' +
-    '<label>' + t("planBadgeColor") + '</label><div style="display:flex;gap:8px;align-items:center"><input id="c1BadgeColor" type="color" value="' + esc(p.badge_color && /^#[0-9a-fA-F]{6}$/.test(p.badge_color) ? p.badge_color : "#C1121F") + '" style="width:56px;height:40px;padding:2px"><input id="c1BadgeColorHex" type="text" value="' + esc(p.badge_color || "#C1121F") + '" style="flex:1"></div>' +
+    '<label>' + t("planBadgeColor") + '</label><div style="display:flex;gap:8px;align-items:center"><input id="c1BadgeColor" type="color" value="' + esc(p.badge_color && /^#[0-9a-fA-F]{6}$/.test(p.badge_color) ? p.badge_color : "#E11D2E") + '" style="width:56px;height:40px;padding:2px"><input id="c1BadgeColorHex" type="text" value="' + esc(p.badge_color || "#E11D2E") + '" style="flex:1"></div>' +
     '<div class="pg-dialog-actions">' +
     '<button class="btn ghost" id="pgDialogCancel">' + t("cancel") + '</button>' +
     '<button class="btn" id="pgDialogOk">' + esc(t("savePlan")) + '</button></div></div></div>';
@@ -8293,7 +8568,7 @@ function c1BadgeDialog(p){
   document.getElementById("pgDialogOk").addEventListener("click", async function(){
     const bt = document.getElementById("c1BadgeAr").value.trim() || null;
     const bte = document.getElementById("c1BadgeEn").value.trim() || null;
-    const bcv = (document.getElementById("c1BadgeColorHex").value || "").trim() || "#C1121F";
+    const bcv = (document.getElementById("c1BadgeColorHex").value || "").trim() || "#E11D2E";
     close();
     await c1SavePlanPartial(p, { p_badge_text: bt, p_badge_text_en: bte, p_badge_color: bcv });
   });
@@ -8331,7 +8606,7 @@ function recResultHtml(){
     : t("daysLeft", { days: daysText(st.days_left == null ? 0 : st.days_left) });
   const weekLine = (st.visits_limit != null)
     ? '<div class="kv"><dt>' + t("c1VisitsWeekUsed") + '</dt><dd>' + esc(String(st.visits_used_week != null ? st.visits_used_week : 0)) + ' / ' + esc(String(st.visits_limit)) + '</dd></div>' : "";
-  let h = '<div class="card mt" style="border:2px solid #C1121F"><h3>' + esc(st.full_name) + '</h3>' +
+  let h = '<div class="card mt" style="border:2px solid #E11D2E"><h3>' + esc(st.full_name) + '</h3>' +
     '<p class="muted">' + t("memberNoColon") + '<b dir="ltr">' + esc(st.member_no) + '</b></p><dl class="mt">' +
     '<div class="kv"><dt>' + t("subPlan") + '</dt><dd>' + esc(planNameOf(st) || "—") + '</dd></div>' +
     '<div class="kv"><dt>' + t("subStatus") + '</dt><dd>' + statusPill(st.status) + '</dd></div>' +
@@ -8659,7 +8934,7 @@ Object.assign(I18N.en, {
   c2SetTestSend: "Test send",
   c2SetTestSendNote: "Opens WhatsApp with the filled message to the owner's own number. Nothing is sent automatically.",
   c2SetAccent: "Accent colour",
-  c2SetAccentVal: "Brand red #C1121F — fixed, read-only",
+  c2SetAccentVal: "Brand red #E11D2E — fixed, read-only",
   c2SetFonts: "Fonts",
   c2SetFontsVal: "Anton for statements, Inter for body, Arabic sans for Arabic — fixed, read-only",
   c2SetDashLang: "Dashboard default language",
@@ -8992,7 +9267,7 @@ Object.assign(I18N.ar, {
   c2SetTestSend: "إرسال تجريبي",
   c2SetTestSendNote: "يفتح واتساب بالرسالة مملوءة إلى رقم صاحب الجيم. لا يتم إرسال أي شيء تلقائيًا.",
   c2SetAccent: "لون التمييز",
-  c2SetAccentVal: "الأحمر #C1121F — ثابت، للقراءة فقط",
+  c2SetAccentVal: "الأحمر #E11D2E — ثابت، للقراءة فقط",
   c2SetFonts: "الخطوط",
   c2SetFontsVal: "Anton للعناوين، Inter للنص، خط عربي للعربية — ثابتة، للقراءة فقط",
   c2SetDashLang: "اللغة الافتراضية للوحة التحكم",
@@ -9120,7 +9395,7 @@ function c2BarSvg(pairs, w, h){
     const v = Number(p.value) || 0;
     const bh = Math.max(2, (v / max) * (h - 28));
     const x = 8 + i * bw + bw * 0.15;
-    bars += '<rect x="' + x.toFixed(1) + '" y="' + (h - 22 - bh).toFixed(1) + '" width="' + (bw * 0.7).toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="#C1121F"/>';
+    bars += '<rect x="' + x.toFixed(1) + '" y="' + (h - 22 - bh).toFixed(1) + '" width="' + (bw * 0.7).toFixed(1) + '" height="' + bh.toFixed(1) + '" fill="#E11D2E"/>';
   });
   return '<svg class="c2-bars" viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" preserveAspectRatio="none" aria-hidden="true">' + bars +
     '<line x1="0" y1="' + (h - 22) + '" x2="' + w + '" y2="' + (h - 22) + '" stroke="#232327" stroke-width="1"/></svg>' +
@@ -9291,7 +9566,7 @@ function c2PayRowHtml(p){
   const isRefund = !!p.parent_payment_id;
   const staffName = c2PayStaffNames[p.recorded_by] || c2PayStaffNames[p.confirmed_by] || "—";
   const dateTxt = fmtDateTime(p.paid_at || p.confirmed_at || p.created_at);
-  let h = '<tr><td>' + esc(dateTxt) + '</td>' +
+  let h = '<tr class="reveal"><td>' + esc(dateTxt) + '</td>' +
     '<td><b>' + esc(m.full_name || "—") + '</b>' + (m.member_no != null ? ' <span class="muted">#' + esc(m.member_no) + '</span>' : "") + '</td>' +
     '<td>' + esc(planName(pl) || "—") + ' · ' + (track === "weights_only" ? t("c2TrackWo") : t("c2TrackAe")) + (isRefund ? '<br><span class="muted">' + t("c2PayRefundOf", { receipt: (c2PayRows.find(function(x){ return x.id === p.parent_payment_id; }) || {}).receipt_no || "…" }) + '</span>' : "") + '</td>' +
     '<td class="num">' + c2Money(p.amount) + (Number(p.discount_amount) > 0 ? '<br><span class="muted">−' + c2Money(p.discount_amount) + '</span>' : "") + '</td>' +
@@ -9360,7 +9635,7 @@ function c2PaymentsHtml(){
   else h += '<div class="dash-rows">' + c2PayHolds.map(function(s){
     const m = s.members || {};
     const ageH = Math.floor((Date.now() - new Date(s.created_at).getTime()) / 3600000);
-    return '<div class="dash-row"><div class="dash-row-main"><b>' + esc(m.full_name || "—") + '</b>' +
+    return '<div class="dash-row reveal"><div class="dash-row-main"><b>' + esc(m.full_name || "—") + '</b>' +
       '<span class="muted">' + esc(planName(s.plans || {}) || "—") + ' · ' + t("c2PayAge") + ' ' + ageH + 'h · ' + fmtDateTime(s.created_at) + '</span></div>' +
       '<a class="btn ghost small" href="#/dashboard/member/' + esc(m.member_no) + '">' + t("c2InboxViewMember") + '</a></div>';
   }).join("") + '</div>';
@@ -9853,7 +10128,7 @@ function c2SessionsHtml(){
   } else {
     h += '<div class="panel mt"><div class="c2-table-wrap"><table class="dash-table"><thead><tr><th>' + t("c2SesDay") + '</th><th>' + t("c2SesTitleF") + '</th><th>' + t("c2SesCoach") + '</th><th>' + t("c2SesStart") + '</th><th>' + t("c2SesCapacity") + '</th><th></th></tr></thead><tbody>' +
       c2SesRows.map(function(s){
-        return '<tr><td>' + t("day" + Number(s.weekday)) + '</td><td><b>' + esc(dbText(s.title_ar, s.title_en)) + '</b></td><td>' + esc(c2SesCoachName(s.coach_id)) + '</td>' +
+        return '<tr class="reveal"><td>' + t("day" + Number(s.weekday)) + '</td><td><b>' + esc(dbText(s.title_ar, s.title_en)) + '</b></td><td>' + esc(c2SesCoachName(s.coach_id)) + '</td>' +
           '<td dir="ltr">' + esc(String(s.starts_at || "").slice(0, 5) + " – " + String(s.ends_at || "").slice(0, 5)) + '</td>' +
           '<td>' + t("c2SesBooked", { booked: c2SesBookedCount(s.id), cap: s.capacity }) + '</td>' +
           '<td><button class="btn ghost small" data-c2-ses-open="' + s.id + '">' + t("c2SesBookers") + '</button></td></tr>';
@@ -9867,7 +10142,7 @@ function c2SessionsHtml(){
     if (!bookers.length) h += '<p class="muted">' + t("c2SesNoBookers") + '</p>';
     else h += '<div class="dash-rows">' + bookers.map(function(b){
       const m = b.members || {};
-      return '<div class="dash-row"><div class="dash-row-main"><b>' + esc(m.full_name || "—") + '</b><span class="muted">#' + esc(m.member_no != null ? String(m.member_no) : "—") + ' · ' + fmtDateTime(b.booked_at) + '</span></div>' +
+      return '<div class="dash-row reveal"><div class="dash-row-main"><b>' + esc(m.full_name || "—") + '</b><span class="muted">#' + esc(m.member_no != null ? String(m.member_no) : "—") + ' · ' + fmtDateTime(b.booked_at) + '</span></div>' +
         '<button class="btn ghost small" data-c2-cancel-booking="' + b.id + '">' + t("c2SesCancelBooking") + '</button></div>';
     }).join("") + '</div>';
     if (s) h += '<div class="mt"><button class="btn ghost small" data-c2-ses-edit="' + s.id + '">' + t("c2SesEdit") + '</button> ' +
@@ -10424,7 +10699,9 @@ function c2SetFld(label, path, opts){
 }
 function c2SetSwitch(label, path){
   const on = !!c2SetVal(path);
-  return '<label class="radio-pill"><input type="checkbox" data-c2-set="' + esc(path) + '" data-c2-bool="1"' + (on ? " checked" : "") + '> ' + label + '</label>';
+  /* Fix pass C: a real 36×20 switch row (label one side, switch the
+     other) instead of a checkbox pill. */
+  return '<label class="switch c2-set-switch"><span>' + label + '</span><input type="checkbox" data-c2-set="' + esc(path) + '" data-c2-bool="1"' + (on ? " checked" : "") + '><span class="switch-ui"></span></label>';
 }
 function c2SetSiteFld(key, label, textarea){
   const v = (c2SetDraft && c2SetDraft.site[key]) || { ar: "", en: "" };
@@ -10527,7 +10804,7 @@ function c2SetGroupHtml(g){
       '<div class="fld"><label>' + t("c2SetPubLang") + '</label><select data-c2-set="gym.default_public_language">' +
       '<option value="en"' + (gym.default_public_language === "en" ? " selected" : "") + '>English</option>' +
       '<option value="ar"' + (gym.default_public_language === "ar" ? " selected" : "") + '>العربية</option></select></div>' +
-      '<div class="fld"><label>' + t("c2SetAccent") + '</label><input type="text" value="#C1121F — ' + esc(t("c2SetAccentVal")) + '" readonly dir="ltr"></div>' +
+      '<div class="fld"><label>' + t("c2SetAccent") + '</label><input type="text" value="#E11D2E — ' + esc(t("c2SetAccentVal")) + '" readonly dir="ltr"></div>' +
       '<div class="fld"><label>' + t("c2SetFonts") + '</label><input type="text" value="' + esc(t("c2SetFontsVal")) + '" readonly></div>';
   } else if (g === "08") {
     let last = null;
@@ -10547,12 +10824,14 @@ function dashSettingsHtml(){
     return '<button class="c2-set-nav-item' + (c2SetGroup === g[0] ? " active" : "") + '" data-c2-set-group="' + g[0] + '">' +
       '<span class="c2-set-num">' + g[0] + ' / 08</span><span>' + t(g[1]) + '</span></button>';
   }).join("");
+  /* Fix pass C: save/discard moved to the page-header actions row
+     (viewDashboard); the nav card now carries a last-saved footer,
+     and the group card a corner number (08/01 … 08/08). */
+  const lastSaved = (c2GymSettings && c2GymSettings.updated_at) ? fmtDateTime(c2GymSettings.updated_at) : "—";
   return '<div id="c2SetWrap">' +
-    '<div class="c2-set-bar"><button class="btn" id="c2SetSaveTop">' + t("c2SetSave") + '</button> ' +
-    '<button class="btn ghost" id="c2SetDiscardTop">' + t("c2SetDiscard") + '</button> ' +
-    '<span class="muted" id="c2SetDirtyInd" style="display:' + (c2SetDirty ? "inline" : "none") + '">' + t("c2SetUnsaved") + '</span></div>' +
-    '<div class="c2-set-layout"><nav class="c2-set-nav">' + nav + '</nav>' +
-    '<div class="panel c2-set-panel" id="c2SetGroupPanel">' + c2SetGroupHtml(c2SetGroup) + '</div></div></div>';
+    '<div class="c2-set-layout"><nav class="c2-set-nav">' + nav +
+    '<div class="c2-set-nav-foot">' + t("c2SetLastSaved") + ' · ' + esc(lastSaved) + '</div></nav>' +
+    '<div class="panel c2-set-panel" id="c2SetGroupPanel"><span class="c2-set-corner ltr">08/' + c2SetGroup + '</span>' + c2SetGroupHtml(c2SetGroup) + '</div></div></div>';
 }
 function c2SetParseLines(txt){
   return String(txt || "").split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
@@ -11009,6 +11288,7 @@ function bindStaffLogin(){
       if (!/^[a-z0-9._]{3,20}$/.test(username) || !password) {
         await sleep(900);
         showFormError(t("c1StaffLoginBad"));
+        const u = $("#sUser"); if (u) u.focus();
         return;
       }
       try {
@@ -11027,7 +11307,7 @@ function bindStaffLogin(){
         } catch (err) {}
         await sleep(900);
         if (lockedNow) showFormError(t("c1StaffLocked", { time: fmtDateTime(lockedNow) }));
-        else showFormError(t("c1StaffLoginBad"));
+        else { showFormError(t("c1StaffLoginBad")); const p = $("#sPass"); if (p) p.focus(); }
         return;
       }
       try { await sb.rpc("staff_login_record", { p_username: username, p_success: true }); } catch (err) {}
@@ -11220,6 +11500,74 @@ render = function(keepScroll){
 window.removeEventListener("hashchange", _c2OrigRender);
 window.addEventListener("hashchange", render);
 
+</script>
+<script>
+/* ---------------- Fix pass D — motion ----------------
+   KPI count-up (600ms, dashboard only, once per mount),
+   revenue-chart line draw (700ms, from the inline-start side),
+   sliding sidebar active bar (200ms). All three respect
+   prefers-reduced-motion (final state at once) and never replay
+   on data refreshes (render(true) / the 30s poll): ovCounted /
+   revDrawn are re-armed only when the route leaves the dashboard
+   overview (see render()). */
+let ovCounted = false, revDrawn = false;
+function dashReducedMotion(){
+  try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  catch (e) { return false; }
+}
+function animateDashKpis(){
+  var nums = document.querySelectorAll(".dash-tile-num, .dash-rev-big .t-kpi");
+  if (!nums.length) return;
+  if (ovCounted || dashReducedMotion()) return;
+  if (typeof requestAnimationFrame !== "function") return;
+  ovCounted = true;
+  nums.forEach(function(el){
+    var txt = el.textContent || "";
+    var target = parseInt(txt.replace(/[^0-9]/g, ""), 10);
+    if (isNaN(target)) return;
+    var suffix = txt.replace(/[0-9,\s]/g, "");
+    var start = null;
+    var dur = 600;
+    function frame(ts){
+      if (start == null) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmtNum(Math.round(target * e)) + (suffix ? " " + suffix : "");
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  });
+}
+function animateRevChart(){
+  if (revDrawn || dashReducedMotion()) return;
+  var svg = document.querySelector(".line-chart");
+  if (!svg) return;
+  var line = svg.querySelector("polyline.rev-line");
+  if (!line || typeof line.getTotalLength !== "function") return;
+  var len;
+  try { len = line.getTotalLength(); } catch (e) { return; }
+  if (!len) return;
+  revDrawn = true;
+  /* Draw from the inline-start side: LTR starts at the left
+     (dashoffset +len -> 0); RTL starts at the right (dashoffset
+     -len -> 0 draws the line back from its end). */
+  var rtl = document.documentElement.dir === "rtl";
+  line.style.strokeDasharray = String(len);
+  line.style.strokeDashoffset = String(rtl ? -len : len);
+  void line.getBoundingClientRect();
+  line.style.transition = "stroke-dashoffset 700ms cubic-bezier(0.2,0.7,0.3,1)";
+  line.style.strokeDashoffset = "0";
+}
+function positionDashNavBar(){
+  var nav = document.querySelector("#dashSide .dash-nav");
+  if (!nav) return;
+  var ind = nav.querySelector(".dash-nav-indicator");
+  var row = nav.querySelector(".dash-nav-row.active");
+  if (!ind || !row) return;
+  ind.style.top = row.offsetTop + "px";
+  ind.style.height = row.offsetHeight + "px";
+  ind.classList.add("on");
+}
 </script>
 <script>
 /* ---------------- Init ---------------- */
