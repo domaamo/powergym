@@ -6,12 +6,21 @@
 <title>Power Gym — El Mahalla El Kubra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<!-- Fix pass #3: the font stylesheet above loads async (media=print until
+     onload flips it to all) so a slow Google Fonts fetch can never delay
+     first paint; display=swap in the URL still swaps the webfonts in when
+     they arrive. Same families/weights as Fix pass #2, unchanged. -->
 <script>try{var _l=localStorage.getItem("pg_lang");if(!_l){var _h=location.hash||"";_l=(_h.indexOf("#/dashboard")===0||_h==="#/reception"||_h==="#/staff/login")?"ar":"en";}document.documentElement.lang=_l;document.documentElement.dir=_l==="ar"?"rtl":"ltr";}catch(e){}</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>/* JsBarcode 3.0.1 (CODE128) — embedded inline, no CDN. The old jsdelivr dist/ URL 404s. */
-!function(t){function e(r){if(n[r])return n[r].exports;var i=n[r]={i:r,l:!1,exports:{}};return t[r].call(i.exports,i,i.exports,e),i.l=!0,i.exports}var n={};return e.m=t,e.c=n,e.p="",e(e.s=11)}([function(t,e){"use strict";function n(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function r(t,e){for(var n=0;e>n;n++)t="0"+t;return t}Object.defineProperty(e,"__esModule",{value:!0});var i=function(){function t(e){n(this,t),this.string=e}return t.prototype.encode=function(){for(var t="110",e=0;e<this.string.length;e++){var n=parseInt(this.string[e]),i=n.toString(2);i=r(i,4-i.length);for(var o=0;o<i.length;o++)t+="0"==i[o]?"100":"110"}return t+="1001",{data:t,text:this.string}},t.prototype.valid=function(){return-1!==this.string.search(/^[0-9]+$/)},t}();e["default"]=i},function(t,e){"use strict";function n(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var r=function(){function t(e){n(this,t),this.bytes=[];for(var r=0;r<e.length;++r)this.bytes.push(e.charCodeAt(r));this.string=e.substring(1),this.encodings=[740,644,638,176,164,100,224,220,124,608,604,572,436,244,230,484,260,254,650,628,614,764,652,902,868,836,830,892,844,842,752,734,590,304,112,94,416,128,122,672,576,570,464,422,134,496,478,142,910,678,582,768,762,774,880,862,814,896,890,818,914,602,930,328,292,200,158,68,62,424,412,232,218,76,74,554,616,978,556,146,340,212,182,508,268,266,956,940,938,758,782,974,400,310,118,512,506,960,954,502,518,886,966,668,680,692,5379]}return t.prototype.encode=function(){var t,e=this.bytes,n=e.shift()-105;return 103===n?t=this.nextA(e,1):104===n?t=this.nextB(e,1):105===n&&(t=this.nextC(e,1)),{text:this.string.replace(/[^\x20-\x7E]/g,""),data:this.getEncoding(n)+t.result+this.getEncoding((t.checksum+n)%103)+this.getEncoding(106)}},t.prototype.getEncoding=function(t){return this.encodings[t]?(this.encodings[t]+1e3).toString(2):""},t.prototype.valid=function(){return-1!==this.string.search(/^[\x00-\x7F\xC8-\xD3]+$/)},t.prototype.nextA=function(t,e){if(t.length<=0)return{result:"",checksum:0};var n,r;if(t[0]>=200)r=t[0]-105,t.shift(),99===r?n=this.nextC(t,e+1):100===r?n=this.nextB(t,e+1):98===r?(t[0]=t[0]>95?t[0]-96:t[0],n=this.nextA(t,e+1)):n=this.nextA(t,e+1);else{var i=t[0];r=32>i?i+64:i-32,t.shift(),n=this.nextA(t,e+1)}var o=this.getEncoding(r),s=r*e;return{result:o+n.result,checksum:s+n.checksum}},t.prototype.nextB=function(t,e){if(t.length<=0)return{result:"",checksum:0};var n,r;t[0]>=200?(r=t[0]-105,t.shift(),99===r?n=this.nextC(t,e+1):101===r?n=this.nextA(t,e+1):98===r?(t[0]=t[0]<32?t[0]+96:t[0],n=this.nextB(t,e+1)):n=this.nextB(t,e+1)):(r=t[0]-32,t.shift(),n=this.nextB(t,e+1));var i=this.getEncoding(r),o=r*e;return{result:i+n.result,checksum:o+n.checksum}},t.prototype.nextC=function(t,e){if(t.length<=0)return{result:"",checksum:0};var n,r;t[0]>=200?(r=t[0]-105,t.shift(),n=100===r?this.nextB(t,e+1):101===r?this.nextA(t,e+1):this.nextC(t,e+1)):(r=10*(t[0]-48)+t[1]-48,t.shift(),t.shift(),n=this.nextC(t,e+1));var i=this.getEncoding(r),o=r*e;return{result:i+n.result,checksum:o+n.checksum}},t}();e["default"]=r},function(t,e){"use strict";function n(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var r=function(){function t(){n(this,t),this.startBin="101",this.endBin="101",this.middleBin="01010",this.Lbinary=["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"],this.Gbinary=["0100111","0110011","0011011","0100001","0011101","0111001","0000101","0010001","0001001","0010111"],this.Rbinary=["1110010","1100110","1101100","1000010","1011100","1001110","1010000","1000100","1001000","1110100"]}return t.prototype.encode=function(t,e,n){var r="";n=n||"";for(var i=0;i<t.length;i++)"L"==e[i]?r+=this.Lbinary[t[i]]:"G"==e[i]?r+=this.Gbinary[t[i]]:"R"==e[i]&&(r+=this.Rbinary[t[i]]),i<t.length-1&&(r+=n);return r},t}();e["default"]=r},function(t,e){"use strict";function n(t){for(var e=0,n=0;n<t.length;n++){var r=parseInt(t[n]);e+=(n+t.length)%2===0?r:2*r%10+Math.floor(2*r/10)}return(10-e%10)%10}function r(t){for(var e=0,n=[2,3,4,5,6,7],r=0;r<t.length;r++){var i=parseInt(t[t.length-1-r]);e+=n[r%n.length]*i}return(11-e%11)%11}Object.defineProperty(e,"__esModule",{value:!0}),e.mod10=n,e.mod11=r},function(t,e){"use strict";function n(t,e){var n,r={};for(n in t)t.hasOwnProperty(n)&&(r[n]=t[n]);for(n in e)e.hasOwnProperty(n)&&"undefined"!=typeof e[n]&&(r[n]=e[n]);return r}Object.defineProperty(e,"__esModule",{value:!0}),e["default"]=n},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var o=n(2),s=r(o),a=function(){function t(e,n){i(this,t),-1!==e.search(/^[0-9]{12}$/)?this.string=e+this.checksum(e):this.string=e,this.structure=["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"],n.fontSize>10*n.width?this.fontSize=10*n.width:this.fontSize=n.fontSize,this.guardHeight=n.height+this.fontSize/2+n.textMargin}return t.prototype.valid=function(){return-1!==this.string.search(/^[0-9]{13}$/)&&this.string[12]==this.checksum(this.string)},t.prototype.encode=function(){var t=new s["default"],e=[],n=this.structure[this.string[0]],r=this.string.substr(1,6),i=this.string.substr(7,6);return e.push({data:"000000000000",text:this.string[0],options:{textAlign:"left",fontSize:this.fontSize}}),e.push({data:"101",options:{height:this.guardHeight}}),e.push({data:t.encode(r,n),text:r,options:{fontSize:this.fontSize}}),e.push({data:"01010",options:{height:this.guardHeight}}),e.push({data:t.encode(i,"RRRRRR"),text:i,options:{fontSize:this.fontSize}}),e.push({data:"101",options:{height:this.guardHeight}}),e},t.prototype.checksum=function(t){var e,n=0;for(e=0;12>e;e+=2)n+=parseInt(t[e]);for(e=1;12>e;e+=2)n+=3*parseInt(t[e]);return(10-n%10)%10},t}();e["default"]=a},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}Object.defineProperty(e,"__esModule",{value:!0});var i=n(17),o=r(i),s=n(16),a=n(22),u=n(25),f=r(u),c=n(24),l=r(c),h=n(30),d=n(31),p=r(d),g=n(23),y=r(g);e["default"]={CODE39:o["default"],CODE128:s.CODE128,CODE128A:s.CODE128A,CODE128B:s.CODE128B,CODE128C:s.CODE128C,EAN13:a.EAN13,EAN8:a.EAN8,EAN5:a.EAN5,EAN2:a.EAN2,UPC:a.UPC,ITF14:f["default"],ITF:l["default"],MSI:h.MSI,MSI10:h.MSI10,MSI11:h.MSI11,MSI1010:h.MSI1010,MSI1110:h.MSI1110,pharmacode:p["default"],GenericBarcode:y["default"]}},function(t,e){"use strict";function n(t){return t.marginTop=t.marginTop||t.margin,t.marginBottom=t.marginBottom||t.margin,t.marginRight=t.marginRight||t.margin,t.marginLeft=t.marginLeft||t.margin,t}Object.defineProperty(e,"__esModule",{value:!0}),e["default"]=n},function(t,e){"use strict";function n(t){function e(t){if(Array.isArray(t))for(var r=0;r<t.length;r++)e(t[r]);else t.text=t.text||"",t.data=t.data||"",n.push(t)}var n=[];return e(t),n}Object.defineProperty(e,"__esModule",{value:!0}),e["default"]=n},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e,n){if(!t.getContext)throw new Error("The browser does not support canvas.");o(t,n,e);for(var r=0;r<e.length;r++){var i=(0,l["default"])(n,e[r].options);s(t,i,e[r]),a(t,i,e[r]),u(t,e[r])}f(t)}function o(t,e,n){var r=t.getContext("2d");r.save();for(var i=0,o=0,s=0;s<n.length;s++){var a=(0,l["default"])(a,n[s].options);r.font=a.fontOptions+" "+a.fontSize+"px "+a.font;var u=r.measureText(n[s].text).width,f=n[s].data.length*a.width;n[s].width=Math.ceil(Math.max(u,f));var c=a.height+(a.displayValue&&n[s].text.length>0?a.fontSize:0)+a.textMargin+a.marginTop+a.marginBottom,h=0;a.displayValue&&u>f&&("center"==a.textAlign?h=Math.floor((u-f)/2):"left"==a.textAlign?h=0:"right"==a.textAlign&&(h=Math.floor(u-f))),n[s].barcodePadding=h,c>o&&(o=c),i+=n[s].width}t.width=i+e.marginLeft+e.marginRight,t.height=o,r.clearRect(0,0,t.width,t.height),e.background&&(r.fillStyle=e.background,r.fillRect(0,0,t.width,t.height)),r.translate(e.marginLeft,0)}function s(t,e,n){var r,i,o=t.getContext("2d"),s=n.data;r="top"==e.textPosition?e.marginTop+e.fontSize+e.textMargin:e.marginTop,i=e.height,o.fillStyle=e.lineColor;for(var a=0;a<s.length;a++){var u=a*e.width+n.barcodePadding;"1"===s[a]?o.fillRect(u,r,e.width,e.height):s[a]&&o.fillRect(u,r,e.width,e.height*s[a])}}function a(t,e,n){var r=t.getContext("2d"),i=e.fontOptions+" "+e.fontSize+"px "+e.font;if(e.displayValue){var o,s;s="top"==e.textPosition?e.marginTop+e.fontSize-e.textMargin:e.height+e.textMargin+e.marginTop+e.fontSize,r.font=i,"left"==e.textAlign||n.barcodePadding>0?(o=0,r.textAlign="left"):"right"==e.textAlign?(o=n.width-1,r.textAlign="right"):(o=n.width/2,r.textAlign="center"),r.fillText(n.text,o,s)}}function u(t,e){var n=t.getContext("2d");n.translate(e.width,0)}function f(t){var e=t.getContext("2d");e.restore()}Object.defineProperty(e,"__esModule",{value:!0});var c=n(4),l=r(c);e["default"]=i},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e,n){var r=n.marginLeft;o(t,n,e);for(var i=0;i<e.length;i++){var u=(0,d["default"])(n,e[i].options),l=f(r,u.marginTop,t);c(l,u,e[i]),s(l,u,e[i]),a(l,u,e[i]),r+=e[i].width}}function o(t,e,n){for(;t.firstChild;)t.removeChild(t.firstChild);for(var r=0,i=0,o=0;o<n.length;o++){var s=(0,d["default"])(s,n[o].options),a=u(n[o].text,t,s),f=n[o].data.length*s.width;n[o].width=Math.ceil(Math.max(a,f));var c=s.height+(s.displayValue&&n[o].text.length>0?s.fontSize:0)+s.textMargin+s.marginTop+s.marginBottom,l=0;s.displayValue&&a>f&&("center"==s.textAlign?l=Math.floor((a-f)/2):"left"==s.textAlign?l=0:"right"==s.textAlign&&(l=Math.floor(a-f))),n[o].barcodePadding=l,c>i&&(i=c),r+=n[o].width}var h=r+e.marginLeft+e.marginRight,p=i;t.setAttribute("width",h+"px"),t.setAttribute("height",p+"px"),t.setAttribute("x","0px"),t.setAttribute("y","0px"),t.setAttribute("viewBox","0 0 "+h+" "+p),t.style.transform="translate(0,0)",e.background&&(t.style.background=e.background)}function s(t,e,n){var r,i,o=n.data;r="top"==e.textPosition?e.fontSize+e.textMargin:0,i=e.height;for(var s=0,a=0;a<o.length;a++){var u=a*e.width+n.barcodePadding;"1"===o[a]?s++:s>0&&(l(u-e.width*s,r,e.width*s,e.height,t),s=0)}s>0&&l(u-e.width*(s-1),r,e.width*s,e.height,t)}function a(t,e,n){var r=document.createElementNS(p,"text");if(e.displayValue){var i,o;r.setAttribute("style","font:"+e.fontOptions+" "+e.fontSize+"px "+e.font),o="top"==e.textPosition?e.fontSize-e.textMargin:e.height+e.textMargin+e.fontSize,"left"==e.textAlign||n.barcodePadding>0?(i=0,r.setAttribute("text-anchor","start")):"right"==e.textAlign?(i=n.width-1,r.setAttribute("text-anchor","end")):(i=n.width/2,r.setAttribute("text-anchor","middle")),r.setAttribute("x",i),r.setAttribute("y",o),r.appendChild(document.createTextNode(n.text)),t.appendChild(r)}}function u(t,e,n){var r=document.createElement("canvas").getContext("2d");r.font=n.fontOptions+" "+n.fontSize+"px "+n.font;var i=r.measureText(t).width;return i}function f(t,e,n){var r=document.createElementNS(p,"g");return r.setAttribute("transform","translate("+t+", "+e+")"),n.appendChild(r),r}function c(t,e,n){t.setAttribute("style","fill:"+e.lineColor+";")}function l(t,e,n,r,i){var o=document.createElementNS(p,"rect");o.setAttribute("x",t),o.setAttribute("y",e),o.setAttribute("width",n),o.setAttribute("height",r),i.appendChild(o)}Object.defineProperty(e,"__esModule",{value:!0});var h=n(4),d=r(h);e["default"]=i;var p="http://www.w3.org/2000/svg"},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){_.prototype[e]=_.prototype[e.toUpperCase()]=_.prototype[e.toLowerCase()]=function(n,r){var i=(0,p["default"])(this._options,r),o=t[e],s=new o(n,i);if(!s.valid()){if(this._options.valid===C.valid)throw new Error('"'+n+'" is not a valid input for '+e);this._options.valid(!1)}var a=s.encode();a=(0,y["default"])(a);for(var u=0;u<a.length;u++)a[u].options=(0,p["default"])(i,a[u].options);return this._encodings.push(a),this}}function o(){return u["default"].CODE128?"CODE128":Object.keys(u["default"])[0]}function s(t){if("string"==typeof t)return t=document.querySelector(t),s(t);if("undefined"!=typeof HTMLCanvasElement&&t instanceof HTMLImageElement){var e=document.createElement("canvas");return{element:e,renderer:"canvas",afterRender:function(){t.setAttribute("src",e.toDataURL())}}}if("undefined"!=typeof SVGElement&&t instanceof SVGElement)return{element:t,renderer:"svg"};if(t.getContext)return{element:t,renderer:"canvas"};throw new Error("Not supported type to render on.")}var a=n(6),u=r(a),f=n(9),c=r(f),l=n(10),h=r(l),d=n(4),p=r(d),g=n(8),y=r(g),v=n(7),b=r(v),x={canvas:c["default"],svg:h["default"]},_=function(){},m=function(t,e,n){var r=new _;if("undefined"==typeof t)throw Error("No element to render on was provided.");return r._renderProperties=s(t),r._encodings=[],r._options=C,"undefined"!=typeof e&&(n=n||{},n.format||(n.format=o()),r.options(n),r[n.format](e,n),r.render()),r};m.getModule=function(t){return u["default"][t]};for(var w in u["default"])u["default"].hasOwnProperty(w)&&i(u["default"],w);_.prototype.options=function(t){return this._options=(0,p["default"])(this._options,t),this},_.prototype.blank=function(t){var e="0".repeat(t);return this._encodings.push({data:e}),this},_.prototype.render=function(){for(var t=x[this._renderProperties.renderer],e=(0,y["default"])(this._encodings),n=0;n<e.length;n++)e[n].options=(0,p["default"])(this._options,e[n].options),(0,b["default"])(e[n].options);return(0,b["default"])(this._options),t(this._renderProperties.element,e,this._options),this._renderProperties.afterRender&&this._renderProperties.afterRender(),this._options.valid(!0),this},"undefined"!=typeof window&&(window.JsBarcode=m),"undefined"!=typeof jQuery&&(jQuery.fn.JsBarcode=function(t,e){return m(this.get(0),t,e)}),t.exports=m;var C={width:2,height:100,format:"auto",displayValue:!0,fontOptions:"",font:"monospace",textAlign:"center",textPosition:"bottom",textMargin:2,fontSize:20,background:"#ffffff",lineColor:"#000000",margin:10,marginTop:void 0,marginBottom:void 0,marginLeft:void 0,marginRight:void 0,valid:function(t){}}},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function s(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}Object.defineProperty(e,"__esModule",{value:!0});var a=n(1),u=r(a),f=function(t){function e(n){return i(this,e),o(this,t.call(this,String.fromCharCode(208)+n))}return s(e,t),e.prototype.valid=function(){return-1!==this.string.search(/^[\x00-\x5F\xC8-\xCF]+$/)},e}(u["default"]);e["default"]=f},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function s(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}Object.defineProperty(e,"__esModule",{value:!0});var a=n(1),u=r(a),f=function(t){function e(n){return i(this,e),o(this,t.call(this,String.fromCharCode(209)+n))}return s(e,t),e.prototype.valid=function(){return-1!==this.string.search(/^[\x20-\x7F\xC8-\xCF]+$/)},e}(u["default"]);e["default"]=f},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function s(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}Object.defineProperty(e,"__esModule",{value:!0});var a=n(1),u=r(a),f=function(t){function e(n){return i(this,e),o(this,t.call(this,String.fromCharCode(210)+n))}return s(e,t),e.prototype.valid=function(){return-1!==this.string.search(/^(\xCF*[0-9]{2}\xCF*)+$/)},e}(u["default"]);e["default"]=f},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function s(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}function a(t){var e,n=t.match(/^[\x00-\x5F\xC8-\xCF]*/)[0].length,r=t.match(/^[\x20-\x7F\xC8-\xCF]*/)[0].length,i=t.match(/^(\xCF*[0-9]{2}\xCF*)*/)[0].length;return e=i>=2?String.fromCharCode(210)+c(t):n>r?String.fromCharCode(208)+u(t):String.fromCharCode(209)+f(t),e=e.replace(/[\xCD\xCE]([^])[\xCD\xCE]/,function(t,e){return String.fromCharCode(203)+e})}function u(t){var e=t.match(/^([\x00-\x5F\xC8-\xCF]+?)(([0-9]{2}){2,})([^0-9]|$)/);if(e)return e[1]+String.fromCharCode(204)+c(t.substring(e[1].length));var n=t.match(/^[\x00-\x5F\xC8-\xCF]+/);return n[0].length===t.length?t:n[0]+String.fromCharCode(205)+f(t.substring(n[0].length))}function f(t){var e=t.match(/^([\x20-\x7F\xC8-\xCF]+?)(([0-9]{2}){2,})([^0-9]|$)/);if(e)return e[1]+String.fromCharCode(204)+c(t.substring(e[1].length));var n=t.match(/^[\x20-\x7F\xC8-\xCF]+/);return n[0].length===t.length?t:n[0]+String.fromCharCode(206)+u(t.substring(n[0].length))}function c(t){var e=t.match(/^(\xCF*[0-9]{2}\xCF*)+/)[0],n=e.length;if(n===t.length)return t;t=t.substring(n);var r=t.match(/^[\x00-\x5F\xC8-\xCF]*/)[0].length,i=t.match(/^[\x20-\x7F\xC8-\xCF]*/)[0].length;return r>=i?e+String.fromCharCode(206)+u(t):e+String.fromCharCode(205)+f(t)}Object.defineProperty(e,"__esModule",{value:!0});var l=n(1),h=r(l),d=function(t){function e(n){i(this,e);var r=o(this,t.call(this,n));if(-1!==n.search(/^[\x00-\x7F\xC8-\xD3]+$/))var r=o(this,t.call(this,a(n)));else var r=o(this,t.call(this,n));return o(r)}return s(e,t),e}(h["default"]);e["default"]=d},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}Object.defineProperty(e,"__esModule",{value:!0}),e.CODE128C=e.CODE128B=e.CODE128A=e.CODE128=void 0;var i=n(15),o=r(i),s=n(12),a=r(s),u=n(13),f=r(u),c=n(14),l=r(c);e.CODE128=o["default"],e.CODE128A=a["default"],e.CODE128B=f["default"],e.CODE128C=l["default"]},function(t,e){"use strict";function n(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var r=function(){function t(e){n(this,t),this.string=e.toUpperCase(),this.encodings={0:20957,1:29783,2:23639,3:30485,4:20951,5:29813,6:23669,7:20855,8:29789,9:23645,A:29975,B:23831,C:30533,D:22295,E:30149,F:24005,G:21623,H:29981,I:23837,J:22301,K:30023,L:23879,M:30545,N:22343,O:30161,P:24017,Q:21959,R:30065,S:23921,T:22385,U:29015,V:18263,W:29141,X:17879,Y:29045,Z:18293,"-":17783,".":29021," ":18269,$:17477,"/":17489,"+":17681,"%":20753,"*":35770}}return t.prototype.getEncoding=function(t){return this.encodings[t].toString(2)},t.prototype.encode=function(){for(var t=this.getEncoding("*"),e=0;e<this.string.length;e++)t+=this.getEncoding(this.string[e])+"0";return t+=this.getEncoding("*"),{data:t,text:this.string}},t.prototype.valid=function(){return-1!==this.string.search(/^[0-9A-Z\-\.\ \$\/\+\%]+$/)},t}();e["default"]=r},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var o=n(2),s=r(o),a=function(){function t(e){i(this,t),this.string=e,this.structure=["LL","LG","GL","GG"]}return t.prototype.valid=function(){return-1!==this.string.search(/^[0-9]{2}$/)},t.prototype.encode=function(){var t=new s["default"],e=this.structure[parseInt(this.string)%4],n="1011";return n+=t.encode(this.string,e,"01"),{data:n,text:this.string}},t}();e["default"]=a},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var o=n(2),s=r(o),a=function(){function t(e){i(this,t),this.string=e,this.structure=["GGLLL","GLGLL","GLLGL","GLLLG","LGGLL","LLGGL","LLLGG","LGLGL","LGLLG","LLGLG"]}return t.prototype.valid=function(){return-1!==this.string.search(/^[0-9]{5}$/)},t.prototype.encode=function(){var t=new s["default"],e=this.checksum(),n="1011";return n+=t.encode(this.string,this.structure[e],"01"),{data:n,text:this.string}},t.prototype.checksum=function(){var t=0;return t+=3*parseInt(this.string[0]),t+=9*parseInt(this.string[1]),t+=3*parseInt(this.string[2]),t+=9*parseInt(this.string[3]),t+=3*parseInt(this.string[4]),t%10},t}();e["default"]=a},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var o=n(2),s=r(o),a=function(){function t(e){i(this,t),-1!==e.search(/^[0-9]{7}$/)?this.string=e+this.checksum(e):this.string=e}return t.prototype.valid=function(){return-1!==this.string.search(/^[0-9]{8}$/)&&this.string[7]==this.checksum(this.string)},t.prototype.encode=function(){var t=new s["default"],e="",n=this.string.substr(0,4),r=this.string.substr(4,4);return e+=t.startBin,e+=t.encode(n,"LLLL"),e+=t.middleBin,e+=t.encode(r,"RRRR"),e+=t.endBin,{data:e,text:this.string}},t.prototype.checksum=function(t){var e,n=0;for(e=0;7>e;e+=2)n+=3*parseInt(t[e]);for(e=1;7>e;e+=2)n+=parseInt(t[e]);return(10-n%10)%10},t}();e["default"]=a},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function s(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}Object.defineProperty(e,"__esModule",{value:!0});var a=n(5),u=r(a),f=function(t){function e(n,r){return i(this,e),o(this,t.call(this,"0"+n,r))}return s(e,t),e}(u["default"]);e["default"]=f},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}Object.defineProperty(e,"__esModule",{value:!0}),e.UPC=e.EAN2=e.EAN5=e.EAN8=e.EAN13=void 0;var i=n(5),o=r(i),s=n(20),a=r(s),u=n(19),f=r(u),c=n(18),l=r(c),h=n(21),d=r(h);e.EAN13=o["default"],e.EAN8=a["default"],e.EAN5=f["default"],e.EAN2=l["default"],e.UPC=d["default"]},function(t,e){"use strict";function n(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var r=function(){function t(e){n(this,t),this.string=e}return t.prototype.encode=function(){return{data:"10101010101010101010101010101010101010101",text:this.string}},t.prototype.valid=function(){return!0},t}();e["default"]=r},function(t,e){"use strict";function n(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var r=function(){function t(e){n(this,t),this.string=e,this.binaryRepresentation={0:"00110",1:"10001",2:"01001",3:"11000",4:"00101",5:"10100",6:"01100",7:"00011",8:"10010",9:"01010"}}return t.prototype.valid=function(){return-1!==this.string.search(/^([0-9]{2})+$/)},t.prototype.encode=function(){for(var t="1010",e=0;e<this.string.length;e+=2)t+=this.calculatePair(this.string.substr(e,2));return t+="11101",{data:t,text:this.string}},t.prototype.calculatePair=function(t){for(var e="",n=this.binaryRepresentation[t[0]],r=this.binaryRepresentation[t[1]],i=0;5>i;i++)e+="1"==n[i]?"111":"1",e+="1"==r[i]?"000":"0";return e},t}();e["default"]=r},function(t,e){"use strict";function n(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var r=function(){function t(e){n(this,t),this.string=e,-1!==e.search(/^[0-9]{13}$/)&&(this.string+=this.checksum(e)),this.binaryRepresentation={0:"00110",1:"10001",2:"01001",3:"11000",4:"00101",5:"10100",6:"01100",7:"00011",8:"10010",9:"01010"}}return t.prototype.valid=function(){return-1!==this.string.search(/^[0-9]{14}$/)&&this.string[13]==this.checksum()},t.prototype.encode=function(){for(var t="1010",e=0;14>e;e+=2)t+=this.calculatePair(this.string.substr(e,2));return t+="11101",{data:t,text:this.string}},t.prototype.calculatePair=function(t){for(var e="",n=this.binaryRepresentation[t[0]],r=this.binaryRepresentation[t[1]],i=0;5>i;i++)e+="1"==n[i]?"111":"1",e+="1"==r[i]?"000":"0";return e},t.prototype.checksum=function(){for(var t=0,e=0;13>e;e++)t+=parseInt(this.string[e])*(3-e%2*2);return 10-t%10},t}();e["default"]=r},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function s(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}Object.defineProperty(e,"__esModule",{value:!0});var a=n(0),u=r(a),f=n(3),c=function(t){function e(n){i(this,e);var r=o(this,t.call(this,n));return r.string+=(0,f.mod10)(r.string),r}return s(e,t),e}(u["default"]);e["default"]=c},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function s(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}Object.defineProperty(e,"__esModule",{value:!0});var a=n(0),u=r(a),f=n(3),c=function(t){function e(n){i(this,e);var r=o(this,t.call(this,n));return r.string+=(0,f.mod10)(r.string),r.string+=(0,f.mod10)(r.string),r}return s(e,t),e}(u["default"]);e["default"]=c},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function s(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}Object.defineProperty(e,"__esModule",{value:!0});var a=n(0),u=r(a),f=n(3),c=function(t){function e(n){i(this,e);var r=o(this,t.call(this,n));return r.string+=(0,f.mod11)(r.string),r}return s(e,t),e}(u["default"]);e["default"]=c},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function s(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}Object.defineProperty(e,"__esModule",{value:!0});var a=n(0),u=r(a),f=n(3),c=function(t){function e(n){i(this,e);var r=o(this,t.call(this,n));return r.string+=(0,f.mod11)(r.string),r.string+=(0,f.mod10)(r.string),r}return s(e,t),e}(u["default"]);e["default"]=c},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}Object.defineProperty(e,"__esModule",{value:!0}),e.MSI1110=e.MSI1010=e.MSI11=e.MSI10=e.MSI=void 0;var i=n(0),o=r(i),s=n(26),a=r(s),u=n(28),f=r(u),c=n(27),l=r(c),h=n(29),d=r(h);e.MSI=o["default"],e.MSI10=a["default"],e.MSI11=f["default"],e.MSI1010=l["default"],e.MSI1110=d["default"]},function(t,e){"use strict";function n(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var r=function(){function t(e){n(this,t),this.number=parseInt(e,10)}return t.prototype.encode=function(){for(var t=this.number,e="";!isNaN(t)&&0!=t;)t%2===0?(e="11100"+e,t=(t-2)/2):(e="100"+e,t=(t-1)/2);return e=e.slice(0,-2),{data:e,text:this.number+""}},t.prototype.valid=function(){return this.number>=3&&this.number<=131070},t}();e["default"]=r}]);
-</script>
+<script>/* Fix pass #3: Supabase JS loads ASYNC — a slow or unreachable jsdelivr
+   CDN must never block parsing / first paint (it did: the old synchronous
+   <script src> in <head> held the whole page blank for 3+ s on a slow
+   connection). window.__sbReady resolves true when the CDN arrives,
+   false on error or after an 8 s cap, so data loading waits for it in
+   the background instead of the first paint waiting on it. */
+window.__sbReady=new Promise(function(res){var done=false;function fin(v){if(!done){done=true;res(v)}}var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";s.async=true;s.onload=function(){fin(true)};s.onerror=function(){fin(false)};setTimeout(function(){fin(false)},8000);document.head.appendChild(s);});</script>
+<!-- Fix pass #3: JsBarcode (~31KB, only barcode screens use it) moved to just before the init script at the end of <body>, so it no longer blocks parsing of the page. -->
 <style>
 /* Power Gym — v2 DESIGN SYSTEM (prompt §2, DARK ONLY). No light theme,
    no theme toggle, no OS-preference follow. Legacy variable names are
@@ -288,7 +297,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-off
 /* Banner + toast */
 .banner{background:#17181b;color:#ffffff;text-align:center;padding:10px 16px;font-weight:700;font-size:14px}
 .banner b{color:#ffffff}
-#toast{position:fixed;bottom:20px;inset-inline:0;margin-inline:auto;width:max-content;background:#17181b;color:#ffffff;padding:12px 20px;border-radius:8px;font-weight:700;max-width:90vw;text-align:center;z-index:99;display:none;box-shadow:0 4px 24px rgba(0,0,0,.3)}
+#toast{position:fixed;bottom:20px;inset-inline:0;margin-inline:auto;width:max-content;background:#17181b;color:#ffffff;padding:12px 20px;border-radius:8px;font-weight:700;max-width:90vw;text-align:center;z-index:300;display:none;box-shadow:0 4px 24px rgba(0,0,0,.3)}
 
 /* Footer — charcoal in both themes (brand) */
 footer.site{background:#17181b;color:#ffffff;margin-top:56px;padding:32px 0}
@@ -803,67 +812,106 @@ body.admin-shell .dash-shell{min-height:100vh}
 .dash-table th{white-space:nowrap}
 .dash-table td{vertical-align:middle}
 .dash-table .status-pill{white-space:nowrap}
-.badge-chip.popular{background:rgba(225,29,46,0.14);color:var(--brand)}
-.plan-badge-cell{white-space:nowrap}
-.plan-badge-off{display:block;font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap}
 @media (min-width:901px){
   .dash-table{width:100%;table-layout:auto}
   .dash-table th{min-width:80px}
   .dash-table-scroll .dash-table thead th{top:0}
-  /* Plans table (§4.10): column min-widths on th, nowrap short cells. */
-  .plans-table th:nth-child(1){min-width:260px}
-  .plans-table th:nth-child(2){min-width:110px}
-  .plans-table th:nth-child(3){min-width:130px}
-  .plans-table th:nth-child(4){min-width:130px}
-  .plans-table th:nth-child(5){min-width:110px}
-  .plans-table th:nth-child(6){min-width:120px}
-  .plans-table th:nth-child(7){min-width:100px}
-  .plans-table th:nth-child(8){min-width:160px}
-  .plans-table td:nth-child(2),.plans-table td:nth-child(3),.plans-table td:nth-child(4),.plans-table td:nth-child(5),.plans-table td:nth-child(6),.plans-table td:nth-child(7),.plans-table td:nth-child(8){white-space:nowrap}
-  .plans-table td:nth-child(3),.plans-table td:nth-child(4),.plans-table td:nth-child(5){direction:ltr;unicode-bidi:isolate}
-  .plans-table td:nth-child(3) input,.plans-table td:nth-child(4) input{direction:ltr;unicode-bidi:isolate}
-  /* Plan name cell: name 13/600 + ONE truncated meta line (11 muted). */
-  .plan-cell-name{display:block;font-size:13px;font-weight:600;color:var(--text);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .plan-cell-meta{display:block;font-size:11px;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  /* Members table (§4.10, same treatment). */
-  .members-table th:nth-child(1){min-width:64px}
-  .members-table th:nth-child(2){min-width:220px}
-  .members-table th:nth-child(3){min-width:140px}
-  .members-table th:nth-child(4){min-width:200px}
-  .members-table th:nth-child(5){min-width:150px}
-  .members-table th:nth-child(6){min-width:110px}
-  .members-table th:nth-child(7){min-width:120px}
+  /* Plans table — Fix pass #3 §4.13: exactly five columns, fixed
+     layout; widths live in the <colgroup> dashPlansHtml() emits
+     (340/140/130/100/110) so auto-hidden columns drop out cleanly.
+     Replaces the Pass #2 §4.10 eight-column min-widths. Price boxes
+     and the subscribers count are centred in their fixed columns;
+     the plan column stays start-aligned. */
+  .plans-table{table-layout:fixed;width:auto}
+  .plans-table th{min-width:0}
+  .plans-table td{white-space:nowrap}
+  .plans-table td.price-cell,.plans-table td.subs-cell{direction:ltr;unicode-bidi:isolate}
+  .plans-table th.price-cell,.plans-table th.subs-cell,.plans-table th.details-cell{text-align:center}
+  /* EN "SUBSCRIBERS" + the base .1em tracking measures 108px — wider
+     than the 100px column, so fixed layout grows the column. The subs
+     header alone drops the tracking; the label still fits with room. */
+  .plans-table th.subs-cell{letter-spacing:0}
+  .plans-table td.price-cell,.plans-table td.subs-cell,.plans-table td.details-cell{text-align:center}
+  .plans-table tbody tr{cursor:pointer}
+  /* Members table — Fix pass #3 (Worker B2) §4.14: fixed layout +
+     colgroup, same treatment as the plans table (§4.13). Replaces the
+     Pass #2 §4.10 min-widths (EN 64/220/140/200/150/110/120 + AR +20%):
+     the AR floors alone summed 1205px against a 1042px wrapper at 1440,
+     so the table needed 293px of horizontal scroll at 1440 in AR
+     (215px in EN, where long names/plans pushed it to 1257px).
+     Fixed widths, identical in both languages (no +20% — the AR floors
+     were the problem): 56/166/120/176/120/110/124 = 872px, fitting the
+     882px wrapper at 1280 with room. The width is EXPLICIT, not auto:
+     Blink sizes an auto-width fixed table to its min-content (1073px
+     here — long names/plans), ignoring the colgroup sum; with width
+     872px the columns snap exactly to the colgroup. At ≤1024 the
+     scroll wrapper stays the last resort (62px). Name + plan truncate
+     with ellipsis (avatar, track, status pill, action button stay
+     whole); Ends stacks as date + days-left meta line, like the
+     plan-cell meta line. Column order mirrors automatically in RTL.
+     Actions is 124px because the "Open member" button measures 103px
+     (needs 119px incl. padding); Name gives up the 24px (166 still
+     shows ~114px of name). */
+  .dash-table.members-table{table-layout:fixed;width:872px}
+  .members-table th{min-width:0}
   .members-table td{white-space:nowrap}
   .members-table td:nth-child(1),.members-table td:nth-child(3){direction:ltr;unicode-bidi:isolate}
+  /* Coaches table — Fix pass #3 (Worker B2): the EN headers ("Years of
+     experience", "Visible on the site") are long; with the generic .1em
+     tracking the table ran 25px over the wrapper at 1024 in EN.
+     Dropping the tracking on this table's headers (precedent: the plans
+     table's subs header) brings it to ~795px. */
+  .coaches-table th{letter-spacing:0}
 }
-/* Arabic (§4.11): same min-widths +20% on the header columns. Column
-   order mirrors automatically in RTL; text-align stays start, numbers
-   stay LTR-isolated (rules above). */
-@media (min-width:901px){
-  html[lang="ar"] .plans-table th:nth-child(1){min-width:312px}
-  html[lang="ar"] .plans-table th:nth-child(2){min-width:132px}
-  html[lang="ar"] .plans-table th:nth-child(3){min-width:156px}
-  html[lang="ar"] .plans-table th:nth-child(4){min-width:156px}
-  html[lang="ar"] .plans-table th:nth-child(5){min-width:132px}
-  html[lang="ar"] .plans-table th:nth-child(6){min-width:144px}
-  html[lang="ar"] .plans-table th:nth-child(7){min-width:120px}
-  html[lang="ar"] .plans-table th:nth-child(8){min-width:192px}
-  html[lang="ar"] .members-table th:nth-child(1){min-width:77px}
-  html[lang="ar"] .members-table th:nth-child(2){min-width:264px}
-  html[lang="ar"] .members-table th:nth-child(3){min-width:168px}
-  html[lang="ar"] .members-table th:nth-child(4){min-width:240px}
-  html[lang="ar"] .members-table th:nth-child(5){min-width:180px}
-  html[lang="ar"] .members-table th:nth-child(6){min-width:132px}
-  html[lang="ar"] .members-table th:nth-child(7){min-width:144px}
-}
+/* Arabic (§4.11): the members table (Fix pass #3 §4.14) and the plans
+   table (§4.13) use fixed px widths identical in both languages — no
+   +20% there. Column order mirrors automatically in RTL; numbers stay
+   LTR-isolated (rules above). */
+/* ---- Plans table components — Fix pass #3 §4.13 (global: used by
+   the desktop table AND the stacked cards below 1024px). ---- */
+/* Plan name cell: name 13/600 with the chip inline after it, + ONE
+   truncated meta line (11 muted). The name text alone truncates so
+   a long name never pushes the chip out of the cell. */
+.plan-cell-name{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;font-weight:600;color:var(--text);line-height:1.35;white-space:nowrap}
+.plan-cell-name-txt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.plan-cell-meta{display:block;font-size:11px;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Member name cell (Fix pass #3 §4.14): avatar + name, the name text
+   alone truncates so a long name never blows out the fixed column. */
+.mem-name-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Member plan cell: plan name truncates, the track label never does. */
+.mem-plan-cell{display:flex;align-items:center;gap:4px;min-width:0}
+.mem-plan-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mem-plan-track{flex:none;white-space:nowrap}
+/* Member ends cell: date + days-left meta line (cf. plan-cell-meta). */
+.mem-end-date{display:block;white-space:nowrap}
+.mem-end-left{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Bestseller chip: white-translucent + star, matching the card pill's
+   look. Replaces the Pass #2 red-tinted .badge-chip.popular in the table. */
+.plan-best-chip{display:inline-flex;align-items:center;gap:4px;flex:none;font-size:11px;font-weight:600;line-height:1;white-space:nowrap;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,0.10);color:#fff}
+.plan-best-chip svg{width:10px;height:10px;flex:none}
+/* Price box: amount + currency, never a bare number. */
+.price-box{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 10px;border-radius:6px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);font-size:12px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.price-box-cur{font-size:10px;font-weight:500;color:var(--muted);margin-inline-start:3px}
+.price-box-dash{opacity:.4}
+/* Subscribers count (§4.13): 12/600 white, tabular, centred. */
+.plans-table td.subs-cell{font-size:12px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+/* Details button (§4.13): one per row, no icons; the chevron sits in
+   .arr so it flips in RTL. */
+.plan-detail-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:transparent;color:var(--muted);font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap}
+.plan-detail-btn:hover{border-color:rgba(255,255,255,0.35);color:var(--text)}
+.plan-detail-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 /* ---- Fix pass #2 (Worker C §4.12): scrollbars hidden everywhere.
    Scrolling still works (wheel / trackpad / keyboard / touch) — never
    overflow:hidden on html/body. Pass #1 overflow-x:clip is kept. ---- */
 html,body{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
-.dash-nav,.dash-search-results,.pg-table-wrap,.c2-table-wrap,.dash-table-scroll,.pd-panel,.pg-dialog,.pg-dialog-backdrop,nav.main{scrollbar-width:none;-ms-overflow-style:none}
-.dash-nav::-webkit-scrollbar,.dash-search-results::-webkit-scrollbar,.pg-table-wrap::-webkit-scrollbar,.c2-table-wrap::-webkit-scrollbar,.dash-table-scroll::-webkit-scrollbar,.pd-panel::-webkit-scrollbar,.pg-dialog::-webkit-scrollbar,.pg-dialog-backdrop::-webkit-scrollbar,nav.main::-webkit-scrollbar{width:0;height:0;display:none}
-.mem-name{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-weight:600}
+.dash-nav,.dash-search-results,.pg-table-wrap,.c2-table-wrap,.dash-table-scroll,.pd-panel,.pg-dialog,.pg-dialog-backdrop,.pd-modal-body,nav.main{scrollbar-width:none;-ms-overflow-style:none}
+.dash-nav::-webkit-scrollbar,.dash-search-results::-webkit-scrollbar,.pg-table-wrap::-webkit-scrollbar,.c2-table-wrap::-webkit-scrollbar,.dash-table-scroll::-webkit-scrollbar,.pd-panel::-webkit-scrollbar,.pg-dialog::-webkit-scrollbar,.pg-dialog-backdrop::-webkit-scrollbar,.pd-modal-body::-webkit-scrollbar,nav.main::-webkit-scrollbar{width:0;height:0;display:none}
+.mem-name{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:600;min-width:0}
+/* (Fix pass #3 §4.14: block flex, NOT inline-flex — an inline-flex
+   link does not shrink-to-fit inside the nowrap td, so a long name
+   blew the cell out to its full width (303px) instead of truncating.
+   As a block flex it fills the cell and .mem-name-txt truncates.) */
 .mem-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .mem-filters input,.mem-filters select{height:40px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:0 10px;font-size:14px}
 .mem-filters input{flex:1;min-width:180px}
@@ -894,6 +942,39 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 .pg-dialog label{display:block;margin-top:16px;font-size:13px;font-weight:600}
 .pg-dialog input{width:100%;margin-top:6px;height:44px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:0 12px}
 .pg-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+/* ---- Fix pass #3 §4.13: plan detail panel (Worker B). Centred modal
+   (no slide direction, so no RTL issue), dashboard tokens, radius 14,
+   bg #0E0E10. z-index 180 sits under .pg-dialog (200) so the badge
+   dialog and pgConfirm open above it; #toast was raised to 300 so
+   save confirmations show above the panel. On phones it is
+   full-screen. The body scrolls internally, scrollbar hidden. ---- */
+.pd-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:180;display:flex;align-items:center;justify-content:center;padding:16px}
+.pd-modal{background:var(--surface);border:1px solid var(--line);border-radius:14px;width:100%;max-width:720px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;overflow:hidden}
+.pd-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 20px 12px;flex:none}
+.pd-modal-title{font-size:18px;font-weight:700;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+.pd-modal-meta{font-size:12px;color:var(--muted);margin-top:4px}
+.pd-modal-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.pd-modal-note{font-size:12px;color:var(--muted);margin-top:8px}
+.pd-close{flex:none;width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+.pd-close:hover{color:var(--text);border-color:rgba(255,255,255,.35)}
+.pd-close:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.pd-modal-body{overflow-y:auto;padding:0 20px 20px;min-height:0}
+.pd-modal-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+.pd-modal-actions .switch{margin-inline-start:auto}
+.pd-price-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pd-price-row label{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.pd-price-row .price-edit{width:100%;margin-top:6px;text-align:start}
+.pd-price-wrap{position:relative;display:block}
+.pd-price-wrap .price-tick{position:absolute;top:50%;inset-inline-end:10px;transform:translateY(-50%)}
+.pd-sub-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);min-height:44px}
+.pd-sub-row:last-child{border-bottom:0}
+.pd-sub-row .mem-name{font-size:13px}
+.pd-sub-row .muted{font-size:12px}
+@media (max-width:640px){
+  .pd-modal-backdrop{padding:0}
+  .pd-modal{max-width:100%;max-height:100vh;height:100vh;height:100dvh;border-radius:0;border:0}
+  .pd-price-row{grid-template-columns:1fr}
+}
 .pg-danger{background:var(--red);border-color:var(--red)}
 .toast-undo{background:none;border:0;color:#fff;text-decoration:underline;font-weight:700;font-size:14px;margin-inline-start:8px}
 .staff-login{max-width:420px;margin:48px auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:32px}
@@ -941,6 +1022,25 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
   .dash-table td{border-bottom:0;padding:6px 8px}
   .dash-table td.num{text-align:start}
   .rev-bar-row{grid-template-columns:120px 1fr 80px}
+}
+/* Plans table — Fix pass #3 §4.13: below 1024px the table becomes
+   stacked cards, one per plan (not a squeezed table). The generic
+   ≤900px stacked-table rules above also apply; these higher-
+   specificity rules shape the plans card: name + chip, meta line,
+   both price boxes side by side (each with its track label from
+   data-lbl), subscribers count with its label, full-width التفاصيل
+   button. */
+@media (max-width:1023px){
+  .dash-table.plans-table thead{display:none}
+  .dash-table.plans-table,.dash-table.plans-table tbody,.dash-table.plans-table tr,.dash-table.plans-table td{display:block;width:100%}
+  .dash-table.plans-table tr{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:10px 12px}
+  .dash-table.plans-table td{border-bottom:0;padding:4px 0;height:auto;white-space:normal}
+  .dash-table.plans-table td.price-cell{display:inline-flex;align-items:center;gap:8px;width:auto;margin-inline-end:16px;text-align:start}
+  .dash-table.plans-table td.price-cell::before{content:attr(data-lbl);font-size:11px;color:var(--muted)}
+  .dash-table.plans-table td.subs-cell{display:flex;align-items:center;gap:8px;text-align:start}
+  .dash-table.plans-table td.subs-cell::before{content:attr(data-lbl);font-size:11px;color:var(--muted)}
+  .dash-table.plans-table td.details-cell{padding-top:8px}
+  .dash-table.plans-table td.details-cell .plan-detail-btn{width:100%;justify-content:center}
 }
 
 
@@ -1241,9 +1341,15 @@ const GOOGLE_ENABLED = false;
 const CONFIGURED = SUPABASE_URL.indexOf("YOUR-PROJECT") === -1 &&
                    SUPABASE_ANON_KEY.indexOf("YOUR-PUBLISHABLE-KEY") === -1;
 let sb = null;
-if (CONFIGURED && window.supabase) {
-  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-}
+/* Fix pass #3: the Supabase CDN loads async (see the loader in <head>),
+   so the client is created when it arrives — never at parse time.
+   SB_READY resolves to the client, or to null when the CDN fails /
+   times out (preview mode, exactly as before). Data loaders await it;
+   the first render never does. */
+const SB_READY = (CONFIGURED && window.__sbReady ? window.__sbReady : Promise.resolve(false)).then(function(ok){
+  if (ok && window.supabase) { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); return sb; }
+  return null;
+});
 
 /* Seed catalogue — mirrors stage1-schema.sql seed rows EXACTLY.
    This is only the fallback shown while Supabase is not connected
@@ -1373,16 +1479,17 @@ function planMeta(p){
   parts.push(p.can_freeze ? t("canFreeze") : t("noFreeze"));
   return parts.join(" • ");
 }
-/* Fix pass #2 (Worker C §4.10): plan-TABLE meta line — short facts only.
-   No "Duration:" label (t("duration") carries one), no slug, no
-   description. Order matches the spec example: duration · sessions · freeze. */
+/* Fix pass #3 §4.13: plan-TABLE meta line — duration · discount · freeze.
+   Sessions moved out (they live in the detail panel now); the discount
+   is the live offer ("−20%") or "no discount". Order matches the spec
+   example: "30 يوم · بدون خصم · قابل للتجميد". */
 function planCellMeta(p){
   const parts = [];
   parts.push(p.duration_days === 1 ? t("d1") : p.duration_days === 2 ? t("d2") : t("dMany", { n: p.duration_days }));
-  if (p.sessions) parts.push(t("sessionsN", { n: p.sessions }));
-  else parts.push(t("unlimited"));
+  const off = liveOfferFor(p.id);
+  parts.push(off ? "−" + off.discount_percent + "%" : t("c13NoDiscount"));
   parts.push(p.can_freeze ? t("canFreeze") : t("noFreeze"));
-  return parts.join(" • ");
+  return parts.join(" · ");
 }
 /* ---- Bilingual database content (stage6-schema.sql) ----
    Plans and settings carry Arabic + English columns (name_en,
@@ -2132,6 +2239,15 @@ ar: {
   c1St_frozen:"مجمّد",
   c1St_none:"من غير اشتراك",
   c1St_pending:"قيد الانتظار",
+  c13NoDiscount:"بدون خصم",
+  c13ArchivedNote:"الباقة دي موقوفة — مش ظاهرة في الموقع العام.",
+  c13Close:"إغلاق",
+  c13EditPrices:"تعديل الأسعار",
+  c13LogEmpty:"لسه مفيش تغييرات أسعار للباقة دي.",
+  c13PriceHint:"اضغط Enter أو اخرج من الخانة عشان تحفظ السعر.",
+  c13RevEmpty:"لسه مفيش مدفوعات مؤكدة للباقة دي الشهر ده.",
+  c13SubsEmpty:"لسه مفيش مشتركين نشطين في الباقة دي.",
+  c13SubsLoading:"جارٍ تحميل المشتركين…",
   c1StaffLocked:"اسم المستخدم ده مقفول لحد {time}. حاول تاني بعدها.",
   c1StaffLoginBad:"اسم المستخدم أو كلمة السر غلط.",
   c1StaffLoginNote:"الحسابات بيعملها صاحب الجيم.",
@@ -2873,6 +2989,15 @@ en: {
   c1St_frozen:"Frozen",
   c1St_none:"No membership",
   c1St_pending:"Pending payment",
+  c13NoDiscount:"No discount",
+  c13ArchivedNote:"This plan is stopped — it is not shown on the public site.",
+  c13Close:"Close",
+  c13EditPrices:"Edit prices",
+  c13LogEmpty:"No price changes for this plan yet.",
+  c13PriceHint:"Press Enter or leave the field to save the price.",
+  c13RevEmpty:"No confirmed payments for this plan this month yet.",
+  c13SubsEmpty:"No active subscribers on this plan yet.",
+  c13SubsLoading:"Loading subscribers…",
   c1StaffLocked:"This username is locked until {time}. Try again later.",
   c1StaffLoginBad:"Wrong username or password.",
   c1StaffLoginNote:"Accounts are created by the gym owner.",
@@ -3048,9 +3173,15 @@ function planPhotoUrl(p, idx){
     const pp = String(p.photo_path);
     if (pp.indexOf("http") === 0) return pp;
     if (sb) { try { return sb.storage.from("site-media").getPublicUrl(pp).data.publicUrl; } catch (e) {} }
-  }
-  const i = ((idx || 0) % PLAN_PHOTOS.length + PLAN_PHOTOS.length) % PLAN_PHOTOS.length;
+  }  const i = ((idx || 0) % PLAN_PHOTOS.length + PLAN_PHOTOS.length) % PLAN_PHOTOS.length;
   return PLAN_PHOTOS[i];
+}
+/* Fix pass #3: Pexels thumbnails. Plan cards are 340px wide and gallery
+   tiles ~450px, so w=800 is plenty (covers 2x DPR); w=1200 stays for the
+   full-bleed uses (hero, banner, facilities, about, plan detail and the
+   gallery lightbox full view). Only the small <img> tags go through this. */
+function pxThumb(url){
+  return String(url || "").replace("w=1200", "w=800");
 }
 function coachPhotoUrl(c, idx){
   if (c && c.photo_path) {
@@ -3129,7 +3260,15 @@ async function loadPublicData(){
   if (PUB_LOADING) return;
   PUB_LOADING = true; PUB_ERROR = null;
   try {
-    if (!sb) throw new Error("db");
+    if (!sb) {
+      /* Fix pass #3: the Supabase CDN loads async — wait for it here
+         (SB_READY always settles: true on load, false on error/timeout)
+         instead of failing instantly and falling back to seed data.
+         The shell already rendered with skeletons by now, so waiting
+         here only delays the live data, never the first paint. */
+      await SB_READY;
+      if (!sb) throw new Error("db");
+    }
     let res = await sb.from("public_plans").select("*").order("sort_order");
     let rows = (!res.error && res.data) ? res.data : null;
     if (!rows) {
@@ -3286,7 +3425,7 @@ function planCard(p, idx){
   const wo = p.price_weights_only != null ? Number(p.price_weights_only) : null;
   const slug = p.slug || p.id;
   return '<article class="pg-plan reveal">' +
-    '<img class="pg-plan-img" src="' + esc(planPhotoUrl(p, idx || 0)) + '" alt="' + esc(planName(p)) + '" loading="lazy">' +
+    '<img class="pg-plan-img" src="' + esc(pxThumb(planPhotoUrl(p, idx || 0))) + '" alt="' + esc(planName(p)) + '" loading="lazy">' +
     (p.is_popular ? '<span class="pg-plan-best"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>' + esc(t("bestseller")) + '</span>' : "") +
     '<span class="pg-plan-idx">' + String(i).padStart(2, "0") + '</span>' +
     '<div class="pg-plan-content">' +
@@ -4044,7 +4183,7 @@ function viewGallery(){
     '<p class="pg-lede" style="margin-top:24px">' + esc(t("galPageSub")) + '</p>' +
     '<div class="pg-gal-grid" style="margin-top:40px">' + items.map(function(it){
       return '<button type="button" class="pg-gal-item" data-full="' + esc(it.src) + '" aria-label="' + esc(it.label) + '">' +
-        '<img src="' + esc(it.src) + '" alt="' + esc(it.label) + '" loading="lazy"></button>';
+        '<img src="' + esc(pxThumb(it.src)) + '" alt="' + esc(it.label) + '" loading="lazy"></button>';
     }).join("") + '</div></section>';
 }
 function bindGallery(){
@@ -5379,6 +5518,9 @@ function loadJsBarcode(){
 async function loadCatalog(){
   if (!CONFIGURED) { $("#configBanner").style.display = "block"; return; }
   try {
+    /* Fix pass #3: wait for the async Supabase CDN (see loadPublicData).
+       Still null after that → the catch below shows the banner, as before. */
+    if (!sb) await SB_READY;
     const { data: plans, error: pErr } = await sb.from("plans").select("*").eq("is_active", true).order("sort_order");
     if (pErr) throw pErr;
     if (!plans || !plans.length) throw new Error("no plans");
@@ -6384,7 +6526,7 @@ function dashPlansHtml(){
 }
 function bindDashPlans(){
   const np = $("#btnNewPlan");
-  if (np) np.addEventListener("click", function(){ dashPlanEdit = "new"; render(true); });
+  if (np) np.addEventListener("click", function(){ openPlanDetail("new"); });
   document.querySelectorAll("[data-edit-plan]").forEach(function(b){
     b.addEventListener("click", function(){
       const p = dashPlans.find(function(x){ return x.id === b.getAttribute("data-edit-plan"); });
@@ -7384,7 +7526,7 @@ function bindDashboard(tab){
     if (f) { f.scrollIntoView({ behavior: "smooth", block: "start" }); const n = $("#amName"); if (n) n.focus(); }
   });
   const np = $("#c1NewPlanTop");
-  if (np) np.addEventListener("click", function(){ dashPlanEdit = "new"; render(true); });
+  if (np) np.addEventListener("click", function(){ openPlanDetail("new"); });
   const ex = $("#c1ExportPlans");
   if (ex) ex.addEventListener("click", exportPlansCsv);
 }
@@ -7429,6 +7571,13 @@ render = function(keepScroll){
   const path = qIndex === -1 ? raw : raw.slice(0, qIndex);
   if (path === "staff/login") {
     renderNav();
+    /* Fix pass #3 (Worker C): this branch returns early and never
+       reaches _c1OrigRender's admin-shell toggle, so a direct entry to
+       #/staff/login (fresh load, or from a public page) showed the
+       public header above the login form. The shell is the admin's
+       own shell on this route (post-D fix intent); the next render of
+       a public route toggles it off again. */
+    document.body.classList.add("admin-shell");
     const app = $("#app");
     if (currentUser && currentStaff) {
       const dest = firstStaffScreen();
@@ -7906,16 +8055,22 @@ function dashMembersHtml(){
     /* Fix pass #2 (Worker C §4.10): horizontal-scroll wrapper so the
        min-width columns are never squeezed (same thead trade-off as
        the plans table — see dashPlansHtml). */
-    h += '<div class="dash-table-scroll"><table class="dash-table members-table"><thead><tr>' +
-      '<th>' + t("c1ThNo") + '</th><th>' + t("c1ThName") + '</th><th>' + t("c1ThPhone") + '</th><th>' + t("c1ThPlan") + '</th><th>' + t("c1ThEnds") + '</th><th>' + t("c1ThStatus") + '</th><th></th></tr></thead><tbody>' +
+    /* Fix pass #3 (Worker B2) §4.14: fixed 7-column layout (see CSS) —
+       colgroup widths 56/166/120/176/120/110/124 = 872px, and the table
+       carries that width explicitly; name + plan truncate with
+       ellipsis; Ends stacks date + days-left; actions column gets
+       its header label. */
+    h += '<div class="dash-table-scroll"><table class="dash-table members-table"><colgroup>' +
+      '<col style="width:56px"><col style="width:166px"><col style="width:120px"><col style="width:176px"><col style="width:120px"><col style="width:110px"><col style="width:124px"></colgroup><thead><tr>' +
+      '<th>' + t("c1ThNo") + '</th><th>' + t("c1ThName") + '</th><th>' + t("c1ThPhone") + '</th><th>' + t("c1ThPlan") + '</th><th>' + t("c1ThEnds") + '</th><th>' + t("c1ThStatus") + '</th><th>' + t("c2ThActions") + '</th></tr></thead><tbody>' +
       memRows.map(function(m){
         const planTxt = m.plan_name ? esc(planNameByAr(m.plan_name)) : t("noSub");
         const trackTxt = m.track ? (m.track === "weights_only" ? t("pdTrackWo") : t("pdTrackAe")) : "";
-        const endTxt = m.ends_at ? fmtDate(m.ends_at) + (m.days_left != null ? ' <span class="muted">(' + t("daysLeft", { days: daysText(m.days_left) }) + ')</span>' : "") : "—";
+        const endTxt = m.ends_at ? '<span class="mem-end-date">' + fmtDate(m.ends_at) + '</span>' + (m.days_left != null ? '<span class="muted mem-end-left">' + t("daysLeft", { days: daysText(m.days_left) }) + '</span>' : "") : "—";
         return '<tr class="reveal"><td class="num" dir="ltr">' + esc(m.member_no) + '</td>' +
-          '<td><a href="#/dashboard/member/' + m.member_no + '" class="mem-name">' + avatarHtml({ full_name: m.full_name, avatar_url: m.avatar_url }, 28) + ' ' + esc(m.full_name) + '</a></td>' +
+          '<td><a href="#/dashboard/member/' + m.member_no + '" class="mem-name">' + avatarHtml({ full_name: m.full_name, avatar_url: m.avatar_url }, 28) + '<span class="mem-name-txt">' + esc(m.full_name) + '</span></a></td>' +
           '<td dir="ltr">' + esc(m.phone || "") + '</td>' +
-          '<td>' + planTxt + (trackTxt ? ' <span class="muted">· ' + trackTxt + '</span>' : "") + '</td>' +
+          '<td><span class="mem-plan-cell"><span class="mem-plan-txt">' + planTxt + '</span>' + (trackTxt ? '<span class="muted mem-plan-track">· ' + trackTxt + '</span>' : "") + '</span></td>' +
           '<td>' + endTxt + '</td>' +
           '<td>' + statusPill(m.status) + '</td>' +
           '<td class="row-actions"><a class="btn ghost small" href="#/dashboard/member/' + m.member_no + '">' + t("openMember") + '</a></td></tr>';
@@ -8358,6 +8513,438 @@ async function loadC1PlanSubs(){
   }
   if ((location.hash || "#/").indexOf("#/dashboard/plans") === 0) render(true);
 }
+/* ---- Fix pass #3 §4.13 — plans table helpers + detail-panel entry point ---- */
+/* Effective track price for the table: the track price when set, the
+   plan's single price as fallback (seed plans only carry `price`). */
+function c1PlanTrackPrice(p, track){
+  const v = track === "all_equipment" ? p.price_all_equipment : p.price_weights_only;
+  return v != null ? v : p.price;
+}
+/* One price box: amount + currency, never a bare number; a dash at
+   40% opacity when the plan has no price for that track (null or 0). */
+function c1PriceBox(p, track){
+  const v = c1PlanTrackPrice(p, track);
+  if (v == null || Number(v) === 0) return '<span class="price-box"><span class="price-box-dash">—</span></span>';
+  const cur = LANG === "en" ? "EGP" : "ج.م";
+  return '<span class="price-box"><span>' + esc(Number(v).toLocaleString("en-US")) + '</span><span class="price-box-cur">' + esc(cur) + '</span></span>';
+}
+/* ---- Fix pass #3 §4.13 — plan detail panel (Worker B) ----
+   Centred modal, body-level (#planDetailRoot) so render(true) — which
+   only replaces #app — never wipes it. The full edit form
+   (c1PlanFormHtml) lives inside the panel; its submit/cancel/badge
+   colour bindings moved here from bindDashPlans (that function no
+   longer binds #planForm, so a re-render while the panel is open
+   cannot double-bind the form). Sections re-render in place
+   (head / actions / prices) after partial saves so unsaved form
+   edits are never wiped; the form itself is only re-rendered by
+   Duplicate (which intentionally loads the copy into it).
+   No DELETE: there is no staff_delete_plan RPC and no plan-delete
+   path in the app — archive (staff_set_plan_active, p_active:false)
+   IS the disable mechanism (subscriptions reference plan rows). A
+   raw RLS "plans delete" policy exists in v2-03 but is deliberately
+   not wired: deleting would orphan subscription history with no
+   audit row. */
+let planDetailId = null; /* saved plan id, or null in create mode */
+let planDetailReturnFocus = null;
+let planDetailSubs = null, planDetailSubsTotal = 0, planDetailSubsLoading = false;
+let planDetailLog = null;
+let planDetailBound = false; /* Escape + hashchange listeners attached */
+function planDetailOpen(){ return !!document.getElementById("planDetailRoot"); }
+function pdPlan(){ return planDetailId ? dashPlans.find(function(x){ return x.id === planDetailId; }) : null; }
+function pdIsOwner(){ return !!(currentStaff && (currentStaff.preset === "owner" || currentStaff.role === "admin")); }
+function pdCanEdit(){ return hasPerm("prices.change"); }
+function openPlanDetail(planId){
+  if (!canView("plans")) return;
+  if (planId === "new") { dashPlanEdit = "new"; planDetailId = null; }
+  else {
+    const p = dashPlans.find(function(x){ return x.id === planId; });
+    if (!p) return;
+    dashPlanEdit = p; planDetailId = p.id;
+  }
+  planDetailReturnFocus = document.activeElement;
+  planDetailSubs = null; planDetailSubsTotal = 0; planDetailSubsLoading = false;
+  planDetailLog = null;
+  renderPlanDetailPanel();
+  const c = document.querySelector("#pdClose");
+  if (c) c.focus();
+  if (!planDetailBound) {
+    document.addEventListener("keydown", planDetailKeydown);
+    window.addEventListener("hashchange", closePlanDetail);
+    planDetailBound = true;
+  }
+  if (planDetailId) { loadPlanDetailSubs(planDetailId); loadPlanDetailLog(planDetailId); }
+}
+function planDetailKeydown(e){
+  if (e.key !== "Escape" || !planDetailOpen()) return;
+  e.preventDefault();
+  /* Fix pass #3 (Worker C): a badge/archive dialog sits above the panel
+     in the same #pgDialogRoot and has no Escape handling of its own, so
+     Escape used to close the panel underneath and leave the dialog
+     orphaned over the dashboard. Escape now closes the topmost layer
+     first (the dialog — exactly what its Cancel button does: clear the
+     root); a second Escape closes the panel. */
+  var dlg = document.getElementById("pgDialogRoot");
+  if (dlg && dlg.innerHTML.trim()) { dlg.innerHTML = ""; return; }
+  closePlanDetail();
+}
+function closePlanDetail(){
+  const root = document.getElementById("planDetailRoot");
+  if (root) root.remove();
+  dashPlanEdit = null;
+  planDetailId = null;
+  if (planDetailBound) {
+    document.removeEventListener("keydown", planDetailKeydown);
+    window.removeEventListener("hashchange", closePlanDetail);
+    planDetailBound = false;
+  }
+  if (planDetailReturnFocus && document.contains(planDetailReturnFocus)) {
+    try { planDetailReturnFocus.focus(); } catch (e) {}
+  }
+  planDetailReturnFocus = null;
+}
+function pdHeadHtml(shown, isNew){
+  let h = '<div style="min-width:0"><h2 class="pd-modal-title" id="pdTitle">' + esc(isNew ? t("newPlanTitle") : planName(shown)) + '</h2>';
+  if (!isNew && shown) {
+    h += '<div class="pd-modal-meta">' + esc(planCellMeta(shown)) + '</div><div class="pd-modal-pills">';
+    h += '<span class="status-pill' + (shown.is_visible !== false ? " st-ok" : " st-mut") + '">' + esc(shown.is_visible !== false ? t("c1Visible") : t("c1Hidden")) + '</span>';
+    if (shown.is_active === false) h += '<span class="status-pill st-bad">' + esc(t("stopped")) + '</span>';
+    const b = badgeOf(shown);
+    if (b) h += '<span class="badge-chip" style="background:' + esc(b.color) + '">' + esc(b.text) + '</span>';
+    h += '</div>';
+    if (shown.is_active === false) h += '<p class="pd-modal-note">' + esc(t("c13ArchivedNote")) + '</p>';
+  }
+  h += '</div><button class="pd-close" id="pdClose" type="button" aria-label="' + esc(t("c13Close")) + '">×</button>';
+  return h;
+}
+function pdActionsHtml(p){
+  let h = "";
+  if (pdCanEdit()) {
+    h += '<button class="btn ghost small" type="button" id="pdDup">' + t("c1Duplicate") + '</button>';
+    h += '<button class="btn ghost small" type="button" id="pdBadge">' + t("planBadge") + '</button>';
+    h += '<label class="switch"><input type="checkbox" id="pdVis"' + (p.is_visible !== false ? " checked" : "") + '><span class="switch-ui"></span><span class="switch-lbl" id="pdVisLbl">' + esc(p.is_visible !== false ? t("c1Visible") : t("c1Hidden")) + '</span></label>';
+  }
+  if (pdIsOwner()) {
+    h += p.is_active !== false
+      ? '<button class="btn ghost small" type="button" id="pdArchive">' + t("c1Archive") + '</button>'
+      : '<button class="btn small" type="button" id="pdResume">' + t("resumePlan") + '</button>';
+  }
+  return h;
+}
+function pdPricesHtml(p){
+  if (!pdCanEdit()) {
+    return '<div class="panel mt"><div class="panel-head"><h3 class="panel-title">' + t("c13EditPrices") + '</h3></div>' +
+      '<div class="pd-price-row"><span>' + t("c1ThAe") + ': ' + c1PriceBox(p, "all_equipment") + '</span><span>' + t("c1ThWo") + ': ' + c1PriceBox(p, "weights_only") + '</span></div></div>';
+  }
+  const ae = c1PlanTrackPrice(p, "all_equipment");
+  const wo = c1PlanTrackPrice(p, "weights_only");
+  return '<div class="panel mt"><div class="panel-head"><h3 class="panel-title">' + t("c13EditPrices") + '</h3></div>' +
+    '<div class="pd-price-row">' +
+    '<label>' + t("c1ThAe") + '<span class="pd-price-wrap"><input class="price-edit pd-price-edit" id="pdPriceAe" data-track="all_equipment" value="' + esc(ae == null ? "" : ae) + '" inputmode="decimal" dir="ltr" aria-label="' + esc(t("c1ThAe")) + ' ' + esc(planName(p)) + '"></span></label>' +
+    '<label>' + t("c1ThWo") + '<span class="pd-price-wrap"><input class="price-edit pd-price-edit" id="pdPriceWo" data-track="weights_only" value="' + esc(wo == null ? "" : wo) + '" inputmode="decimal" dir="ltr" aria-label="' + esc(t("c1ThWo")) + ' ' + esc(planName(p)) + '"></span></label>' +
+    '</div><p class="hint">' + t("c13PriceHint") + '</p></div>';
+}
+function pdLogHtml(){
+  if (planDetailLog == null) return '<p class="muted">' + t("loadingPlans") + '</p>';
+  if (!planDetailLog.length) return '<div class="empty-state"><p>' + t("c13LogEmpty") + '</p></div>';
+  return '<div class="dash-rows">' + planDetailLog.map(function(a){
+    const det = a.details || {};
+    const before = a.before || {};
+    const after = a.after || {};
+    return '<div class="dash-row"><div class="dash-row-main"><b>' + esc(det.plan_name || "") + '</b> · ' + esc(det.track === "weights_only" ? t("pdTrackWo") : t("pdTrackAe")) +
+      '<span class="muted">' + fmtPrice(before.price != null ? before.price : det.old_price) + ' → ' + fmtPrice(after.price != null ? after.price : det.new_price) + '</span></div>' +
+      '<span class="muted">' + esc(a.actor_name || "") + ' · ' + fmtDateTime(a.created_at) + '</span></div>';
+  }).join("") + '</div>';
+}
+function pdRevHtml(p){
+  if (!c1OvPlans) return '<p class="muted">' + t("loadingPlans") + '</p>';
+  const revByPlan = c1OvPlans.revenue_by_plan || [];
+  /* revenue_by_plan carries no plan id — match by name (AR, then EN). */
+  const row = revByPlan.find(function(r){ return r.plan_name === p.name || (p.name_en && r.plan_name_en === p.name_en); });
+  if (!row || !(Number(row.total) > 0)) return '<div class="empty-state"><p>' + t("c13RevEmpty") + '</p></div>';
+  const maxRev = revByPlan.reduce(function(m, r){ return Math.max(m, Number(r.total) || 0); }, 0);
+  const w = maxRev ? Math.round((Number(row.total) || 0) / maxRev * 100) : 0;
+  return '<div class="rev-bar-row"><span class="rev-bar-name">' + esc(planName(p)) + '</span>' +
+    '<span class="rev-bar-track"><i style="width:' + w + '%"></i></span>' +
+    '<span class="num">' + fmtPrice(row.total) + '</span></div>' +
+    '<div class="panel-foot"><span class="muted">' + t("c1RevSplit", { ae: fmtPrice(row.ae), wo: fmtPrice(row.wo) }) + '</span></div>';
+}
+function pdSubsHtml(){
+  if (planDetailSubsLoading || planDetailSubs == null) return '<p class="muted">' + t("c13SubsLoading") + '</p>';
+  if (!planDetailSubs.length) return '<div class="empty-state"><p>' + t("c13SubsEmpty") + '</p></div>';
+  return '<div class="dash-rows">' + planDetailSubs.map(function(m){
+    const left = (m.plan_sessions != null)
+      ? t("sessionsLeftOf", { left: m.sessions_left, total: m.plan_sessions })
+      : (m.days_left != null ? t("daysLeft", { days: m.days_left }) : "");
+    return '<div class="pd-sub-row"><a class="mem-name" href="#/dashboard/member/' + esc(m.member_no) + '">' + esc(m.full_name || "—") + '</a>' +
+      '<span class="muted">' + t("memberNoShort") + ' ' + esc(m.member_no) + '</span>' + acctStatusChip(m.status) +
+      '<span class="muted">' + esc(m.track === "weights_only" ? t("pdTrackWo") : t("pdTrackAe")) + (left ? ' · ' + esc(left) : "") + '</span></div>';
+  }).join("") + '</div>';
+}
+function pdExtrasHtml(p){
+  const subs = c1PlanSubs(p.id);
+  return '<div class="panel mt"><div class="panel-head"><h3 class="panel-title">' + t("c1PriceLogTitle") + '</h3><a href="#/dashboard/reports" class="muted">' + t("c1FullAudit") + '</a></div><div id="pdLogBody">' + pdLogHtml() + '</div></div>' +
+    '<div class="panel mt"><div class="panel-head"><h3 class="panel-title">' + t("c1RevByPlanTitle") + '</h3></div><div id="pdRevBody">' + pdRevHtml(p) + '</div></div>' +
+    '<div class="panel mt"><div class="panel-head"><h3 class="panel-title">' + t("c1ThSubs") + '</h3><span class="muted" id="pdSubsCount">' + (subs == null ? "" : esc(subs)) + '</span></div><div id="pdSubsBody">' + pdSubsHtml() + '</div></div>';
+}
+function renderPlanDetailPanel(){
+  let root = document.getElementById("planDetailRoot");
+  if (!root) { root = document.createElement("div"); root.id = "planDetailRoot"; document.body.appendChild(root); }
+  const isNew = !planDetailId;
+  const p = pdPlan();
+  /* Duplicate mode: dashPlanEdit is the unsaved copy object (id null)
+     — the head + form show the copy, the data sections still show the
+     saved plan underneath. */
+  const shown = (!isNew && dashPlanEdit && dashPlanEdit.id == null) ? dashPlanEdit : p;
+  root.innerHTML = '<div class="pd-modal-backdrop" id="pdBackdrop"><div class="pd-modal" role="dialog" aria-modal="true" aria-labelledby="pdTitle">' +
+    '<div class="pd-modal-head" id="pdHead">' + pdHeadHtml(shown, isNew) + '</div>' +
+    '<div class="pd-modal-body">' +
+    (isNew ? "" : '<div class="pd-modal-actions" id="pdActions">' + pdActionsHtml(p) + '</div>' +
+      '<div id="pdPrices">' + pdPricesHtml(p) + '</div>') +
+    '<div id="pdFormWrap">' + c1PlanFormHtml() + '</div>' +
+    (isNew ? "" : '<div id="pdExtras">' + pdExtrasHtml(p) + '</div>') +
+    '</div></div></div>';
+  bindPlanDetailShell();
+  bindPdControls();
+  bindPlanDetailForm();
+}
+function bindPlanDetailShell(){
+  const bd = $("#pdBackdrop");
+  if (bd) bd.addEventListener("click", function(e){ if (e.target.id === "pdBackdrop") closePlanDetail(); });
+  bindPdClose();
+}
+/* The close button lives inside #pdHead, which refreshPlanDetailHead()
+   and pdDuplicate() re-render — so it is bound separately and
+   re-bound after every head re-render, or it goes dead. */
+function bindPdClose(){
+  const c = $("#pdClose");
+  if (c) c.addEventListener("click", closePlanDetail);
+}
+function bindPdControls(){
+  const dup = $("#pdDup");
+  if (dup) dup.addEventListener("click", pdDuplicate);
+  const bg = $("#pdBadge");
+  if (bg) bg.addEventListener("click", function(){ const p = pdPlan(); if (p) c1BadgeDialog(p); });
+  const vis = $("#pdVis");
+  if (vis) vis.addEventListener("change", function(){ pdToggleVisibility(vis); });
+  const ar = $("#pdArchive");
+  if (ar) ar.addEventListener("click", function(){
+    const p = pdPlan(); if (!p) return;
+    pgConfirm({
+      title: t("c1ArchiveTitle", { name: planName(p) }),
+      body: t("c1ArchiveBody"),
+      confirmLabel: t("c1Archive"),
+      danger: true,
+      onConfirm: async function(){
+        const res = await sb.rpc("staff_set_plan_active", { p_plan_id: p.id, p_active: false });
+        if (res.error) { toast("" + t("errPlanActivePrefix") + "" + res.error.message); return; }
+        const r = res.data || {};
+        if (!r.ok) { toast("" + t("errPlanActivePrefix") + "" + (r.reason || t("genericErr"))); return; }
+        toast(t("toastPlanStopped"));
+        dashPlansLoaded = false; await loadDashPlans(); loadCatalog();
+        refreshPlanDetailHead();
+      }
+    });
+  });
+  const rs = $("#pdResume");
+  if (rs) rs.addEventListener("click", async function(){
+    const p = pdPlan(); if (!p) return;
+    rs.disabled = true;
+    const res = await sb.rpc("staff_set_plan_active", { p_plan_id: p.id, p_active: true });
+    rs.disabled = false;
+    if (res.error) { toast("" + t("errPlanActivePrefix") + "" + res.error.message); return; }
+    const r = res.data || {};
+    if (!r.ok) { toast("" + t("errPlanActivePrefix") + "" + (r.reason || t("genericErr"))); return; }
+    toast(t("toastPlanResumed"));
+    dashPlansLoaded = false; await loadDashPlans(); loadCatalog();
+    refreshPlanDetailHead();
+  });
+  document.querySelectorAll(".pd-price-edit").forEach(function(inp){
+    inp.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); pdSavePrice(inp, inp.getAttribute("data-track")); } });
+    inp.addEventListener("blur", function(){ pdSavePrice(inp, inp.getAttribute("data-track")); });
+    inp.addEventListener("focus", function(){ inp.select(); });
+  });
+}
+async function pdSavePrice(inp, track){
+  const p = pdPlan(); if (!p || !sb) return;
+  const val = Number(inp.value);
+  const oldVal = c1PlanTrackPrice(p, track);
+  if (!(val >= 0) || val === oldVal) { inp.value = oldVal == null ? "" : oldVal; return; }
+  inp.disabled = true;
+  const res = await sb.rpc("staff_set_plan_price", { p_plan_id: p.id, p_track: track, p_price: val });
+  inp.disabled = false;
+  if (res.error) { toast("" + t("errPlanSavePrefix") + "" + res.error.message); inp.value = oldVal == null ? "" : oldVal; return; }
+  const r = res.data || {};
+  if (!r.ok) { toast("" + t("errPlanSavePrefix") + "" + (r.reason || t("genericErr"))); inp.value = oldVal == null ? "" : oldVal; return; }
+  if (track === "all_equipment") { p.price_all_equipment = val; p.price = val; }
+  else p.price_weights_only = val;
+  /* Keep the edit-form price fields consistent with the quick editor. */
+  const f = track === "all_equipment" ? $("#plPriceAe") : $("#plPriceWo");
+  if (f) f.value = val;
+  const wrap = inp.parentElement;
+  const oldTick = wrap ? wrap.querySelector(".price-tick") : null;
+  if (oldTick) oldTick.remove();
+  const s = document.createElement("span"); s.className = "price-tick"; s.textContent = " ✓";
+  if (wrap) wrap.appendChild(s);
+  setTimeout(function(){ if (s.isConnected) s.remove(); }, 1000);
+  c1PriceLogLoaded = false; loadC1PriceLog(); loadCatalog();
+  dashPlansLoaded = false; loadDashPlans();
+  planDetailLog = null; loadPlanDetailLog(p.id);
+}
+async function pdToggleVisibility(cb){
+  const p = pdPlan(); if (!p) return;
+  const want = cb.checked;
+  const ok = await c1SavePlanPartial(p, { p_is_visible: want });
+  if (!ok) { cb.checked = !want; return; }
+  const fresh = pdPlan();
+  if (fresh) { const f = $("#plVisible"); if (f) f.checked = fresh.is_visible !== false; }
+  refreshPlanDetailHead();
+}
+function pdDuplicate(){
+  const p = pdPlan(); if (!p) return;
+  dashPlanEdit = Object.assign({}, p, { id: null, name: p.name + " (copy)", name_en: (p.name_en || p.name) + " (copy)", slug: (p.slug || "plan") + "-copy", sort_order: (p.sort_order || 0) + 1 });
+  const head = $("#pdHead");
+  if (head) { head.innerHTML = pdHeadHtml(dashPlanEdit, false); bindPdClose(); }
+  const fw = $("#pdFormWrap");
+  if (fw) { fw.innerHTML = c1PlanFormHtml(); bindPlanDetailForm(); }
+  const f = $("#plName");
+  if (f) f.focus();
+}
+/* Re-render head + actions + prices from the fresh plan object after a
+   partial save (visibility / badge / archive / resume). The form is
+   deliberately NOT re-rendered, so unsaved edits survive. */
+function refreshPlanDetailHead(){
+  if (!planDetailOpen()) return;
+  const p = pdPlan(); if (!p) return;
+  const head = $("#pdHead"); if (head) { head.innerHTML = pdHeadHtml(p, false); bindPdClose(); }
+  const act = $("#pdActions"); if (act) act.innerHTML = pdActionsHtml(p);
+  const pr = $("#pdPrices"); if (pr) pr.innerHTML = pdPricesHtml(p);
+  bindPdControls();
+}
+async function loadPlanDetailSubs(planId){
+  if (!sb || planDetailSubsLoading) return;
+  planDetailSubsLoading = true;
+  try {
+    const res = await sb.rpc("staff_members_list", { p_plan_id: planId, p_status: "active", p_limit: 50, p_offset: 0 });
+    if (!res.error && res.data) { planDetailSubs = res.data.rows || []; planDetailSubsTotal = res.data.total || planDetailSubs.length; }
+    else planDetailSubs = [];
+  } catch (e) { planDetailSubs = []; }
+  planDetailSubsLoading = false;
+  if (planDetailOpen() && planDetailId === planId) {
+    const b = $("#pdSubsBody"); if (b) b.innerHTML = pdSubsHtml();
+    const c = $("#pdSubsCount"); if (c) c.textContent = String(planDetailSubsTotal);
+  }
+}
+async function loadPlanDetailLog(planId){
+  let rows = null;
+  try {
+    if (sb) {
+      /* staff_set_plan_price writes row_id = plan id (text) AND
+         details.plan_id — row_id is the reliable identifier. */
+      const res = await sb.from("audit_log").select("*").eq("action", "price_changed").eq("row_id", planId).order("created_at", { ascending: false }).limit(10);
+      if (!res.error && res.data) rows = res.data;
+    }
+  } catch (e) {}
+  if (rows == null) {
+    const p = pdPlan();
+    rows = c1PriceLog.filter(function(a){
+      const d = a.details || {};
+      return d.plan_id === planId || a.row_id === planId || (p && d.plan_name === p.name);
+    });
+  }
+  planDetailLog = rows;
+  if (planDetailOpen() && planDetailId === planId) {
+    const b = $("#pdLogBody"); if (b) b.innerHTML = pdLogHtml();
+  }
+}
+/* Plan form binding — moved here from bindDashPlans (fix pass #3
+   §4.13). The form only ever exists inside this panel now, so this
+   is its only binding; bindDashPlans no longer touches #planForm,
+   which is what stops a re-render while the panel is open from
+   double-binding the submit. On success the panel closes, then
+   plans + catalogue reload (same toasts as the old inline form). */
+function bindPlanDetailForm(){
+  const cf = $("#planForm");
+  if (cf) cf.addEventListener("submit", async function(e){
+    e.preventDefault();
+    const btn = $("#btnSavePlan"); btn.disabled = true;
+    try {
+      const p = dashPlanEdit === "new" ? null : dashPlanEdit;
+      const name = $("#plName").value.trim();
+      const nameEn = $("#plNameEn").value.trim();
+      const priceAe = Number($("#plPriceAe").value);
+      const priceWo = Number($("#plPriceWo").value);
+      const duration = parseInt($("#plDuration").value, 10);
+      const sessionsRaw = $("#plSessions").value.trim();
+      const sessions = sessionsRaw === "" ? null : parseInt(sessionsRaw, 10);
+      const visitsRaw = $("#plVisitsWeek").value.trim();
+      const visitsWeek = visitsRaw === "" ? null : parseInt(visitsRaw, 10);
+      const features = $("#plFeatures").value.split("\n").map(function(s){ return s.trim(); }).filter(function(s){ return s.length > 0; });
+      const featuresEn = $("#plFeaturesEn").value.split("\n").map(function(s){ return s.trim(); }).filter(function(s){ return s.length > 0; });
+      const sortOrder = parseInt($("#plSort").value, 10) || 0;
+      const canFreeze = $("#plFreeze").checked;
+      const isPopular = $("#plPopular").checked;
+      const isVisible = $("#plVisible").checked;
+      const badgeText = $("#plBadgeText").value.trim();
+      const badgeTextEn = $("#plBadgeTextEn").value.trim();
+      const badgeColor = ($("#plBadgeColorHex").value || "").trim() || $("#plBadgeColor").value;
+      const slug = $("#plSlug").value.trim() || null;
+      const descAr = $("#plDescAr").value.trim();
+      const descEn = $("#plDescEn").value.trim();
+      const kind = $("#plDurationKind").value;
+      let photoPath = $("#plPhoto").value.trim() || null;
+      const optIds = Array.from(document.querySelectorAll(".plOpt:checked")).map(function(c){ return c.value; });
+      if (name.length < 2) { toast(t("errPlanName")); return; }
+      if (!(priceAe >= 0) || !(priceWo >= 0)) { toast(t("errPlanPrice")); return; }
+      if (!(duration > 0)) { toast(t("errPlanDuration")); return; }
+      if (sessions !== null && !(sessions > 0)) { toast(t("errPlanSessions")); return; }
+      const photoFile = $("#plPhotoFile") && $("#plPhotoFile").files ? $("#plPhotoFile").files[0] : null;
+      if (photoFile) {
+        try { photoPath = await uploadSitePhoto(photoFile, "plan-" + (slug || "plan")); }
+        catch (err) { toast("" + t("errPhotoUploadPrefix") + "" + err.message); return; }
+      }
+      const planParams = {
+        p_plan_id: p ? p.id : null, p_name: name, p_name_en: nameEn || null,
+        p_price: priceAe, p_duration_days: duration, p_sessions: sessions,
+        p_features: features, p_features_en: featuresEn, p_can_freeze: canFreeze,
+        p_is_popular: isPopular, p_sort_order: sortOrder,
+        p_badge_text: badgeText || null, p_badge_text_en: badgeTextEn || null, p_badge_color: badgeColor || null,
+        p_price_ae: priceAe, p_price_wo: priceWo, p_slug: slug,
+        p_desc_ar: descAr || null, p_desc_en: descEn || null,
+        p_duration_kind: kind, p_visits_per_week: visitsWeek,
+        p_inclusions_ar: features, p_inclusions_en: featuresEn,
+        p_photo_path: photoPath, p_is_visible: isVisible
+      };
+      const res = await sb.rpc("staff_save_plan", planParams);
+      if (res.error) { toast("" + t("errPlanSavePrefix") + "" + res.error.message); return; }
+      const r = res.data || {};
+      if (!r.ok) { toast("" + t("errPlanSavePrefix") + "" + (r.reason || t("genericErr"))); return; }
+      if (HAS_STAGE7) {
+        const savedId = r.plan_id || (p && p.id);
+        if (savedId) {
+          const oRes = await sb.rpc("staff_set_plan_options", { p_plan_id: savedId, p_option_ids: optIds });
+          if (!oRes.error) {
+            PLAN_OPTIONS = PLAN_OPTIONS.filter(function(j){ return j.plan_id !== savedId; })
+              .concat(optIds.map(function(id){ return { plan_id: savedId, option_id: id }; }));
+          }
+        }
+      }
+      /* A duplicate copy has no id yet, so it is a create even
+         though dashPlanEdit holds an object (the old inline form
+         said "edited" for a copy — wrong toast). */
+      toast((p && p.id) ? t("toastPlanEdited") : t("toastPlanAdded"));
+      closePlanDetail();
+      dashPlanEdit = null; dashPlansLoaded = false;
+      loadDashPlans(); loadCatalog();
+    } finally { btn.disabled = false; }
+  });
+  const bc = $("#plBadgeColor"), bh = $("#plBadgeColorHex");
+  if (bc && bh) {
+    bc.addEventListener("input", function(){ bh.value = bc.value; });
+    bh.addEventListener("input", function(){ if (/^#[0-9a-fA-F]{6}$/.test(bh.value.trim())) bc.value = bh.value.trim(); });
+  }
+  const cx = $("#btnCancelPlan");
+  if (cx) cx.addEventListener("click", closePlanDetail);
+}
 function dashPlansHtml(){
   if (!dashPlansLoaded) return '<div class="panel"><p class="muted">' + t("loadingPlans") + '</p></div>';
   const visible = dashPlans.filter(function(p){ return p.is_visible !== false; }).length;
@@ -8371,45 +8958,55 @@ function dashPlansHtml(){
     [["", "c1PlanFilterAll"], ["visible", "c1PlanFilterVisible"], ["hidden", "c1PlanFilterHidden"]].map(function(o){
       return '<button class="chip' + (c1PlanVis === o[0] ? " on" : "") + '" data-plan-vis="' + o[0] + '">' + t(o[1]) + '</button>';
     }).join("") + '</div>';
-  if (dashPlanEdit) {
-    h += c1PlanFormHtml();
-  }
+  /* Fix pass #3 §4.13: the inline edit form is gone from above the
+     table — editing moves into the detail panel (Worker B reuses
+     c1PlanFormHtml() there). dashPlanEdit is still the shared
+     "which plan is being edited" state; the panel reads it. */
   const rows = c1SortedPlans().filter(function(p){
     if (c1PlanVis === "visible") return p.is_visible !== false;
     if (c1PlanVis === "hidden") return p.is_visible === false;
     return true;
   });
-  /* Fix pass #2 (Worker C §4.10): horizontal-scroll wrapper so the
-     min-width columns are never squeezed. Trade-off: the thead no
-     longer sticks to the viewport on page scroll (a scroll wrapper
-     becomes the sticky container); it stays sticky at the top of
-     the wrapper. */
-  h += '<div class="dash-table-scroll"><table class="dash-table plans-table"><thead><tr>' +
-    '<th>' + t("c1ThPlan") + '</th><th>' + t("c1ThDuration") + '</th>' +
-    '<th class="num">' + t("c1ThAe") + '</th><th class="num">' + t("c1ThWo") + '</th>' +
-    '<th class="num">' + t("c1ThSubs") + '</th><th>' + t("c1ThBadge") + '</th><th>' + t("c1ThVisible") + '</th><th></th></tr></thead><tbody>' +
+  /* Fix pass #3 §4.13: exactly five columns, fixed layout
+     (340/140/130/100/110 via <colgroup>). A column hides — header +
+     cells — when it carries no information for the current rows: a
+     price column hides only when every row's effective price for
+     that track is null or 0; المشتركين hides only when every row's
+     count is definitively 0 (a null "not loaded yet" never counts
+     as zero, so the column stays while any count is null). الباقة
+     and التفاصيل never hide. With zero rows all columns show. */
+  const showAe = rows.length === 0 || rows.some(function(p){ const v = c1PlanTrackPrice(p, "all_equipment"); return v != null && Number(v) !== 0; });
+  const showWo = rows.length === 0 || rows.some(function(p){ const v = c1PlanTrackPrice(p, "weights_only"); return v != null && Number(v) !== 0; });
+  const showSubs = rows.length === 0 || rows.some(function(p){ const s = c1PlanSubs(p.id); return s == null || s !== 0; });
+  const cols = [{ key: "plan", w: 340 }];
+  if (showAe) cols.push({ key: "ae", w: 140 });
+  if (showWo) cols.push({ key: "wo", w: 130 });
+  if (showSubs) cols.push({ key: "subs", w: 100 });
+  cols.push({ key: "details", w: 110 });
+  /* Fixed layout + 820px of columns: the table fits the card at
+     1280+ with room to spare, no horizontal scroll. Below 1024px
+     the table becomes stacked cards (see the ≤1023px CSS). */
+  h += '<div class="dash-table-scroll"><table class="dash-table plans-table"><colgroup>' +
+    cols.map(function(c){ return '<col style="width:' + c.w + 'px">'; }).join("") + '</colgroup><thead><tr>' +
+    '<th>' + t("c1ThPlan") + '</th>' +
+    (showAe ? '<th class="price-cell">' + t("c1ThAe") + '</th>' : "") +
+    (showWo ? '<th class="price-cell">' + t("c1ThWo") + '</th>' : "") +
+    (showSubs ? '<th class="subs-cell">' + t("c1ThSubs") + '</th>' : "") +
+    '<th class="details-cell">' + t("details") + '</th></tr></thead><tbody>' +
     rows.map(function(p){
+      /* Chip label: badgeOf decides whether the plan has a badge at
+         all (custom text, or is_popular); the label itself is the
+         custom text when set, else t("bestseller"). */
       const b = badgeOf(p);
       const customTxt = LANG === "en" ? (p.badge_text_en || p.badge_text) : (p.badge_text || p.badge_text_en);
-      const isPopChip = !!(b && p.is_popular && !(customTxt && customTxt.trim()));
-      const off = liveOfferFor(p.id);
+      const chipTxt = b ? ((customTxt && customTxt.trim()) ? customTxt.trim() : t("bestseller")) : null;
       const subs = c1PlanSubs(p.id);
-      const ae = p.price_all_equipment != null ? p.price_all_equipment : p.price;
-      const wo = p.price_weights_only != null ? p.price_weights_only : p.price;
-      return '<tr class="reveal" data-plan-row="' + p.id + '">' +
-        '<td class="plan-cell"><span class="plan-cell-name">' + esc(planName(p)) + '</span><span class="plan-cell-meta">' + esc(planCellMeta(p)) + '</span></td>' +
-        '<td>' + t("duration", { n: p.duration_days }) + (p.visits_per_week ? ' · ' + t("c1VisitsWeekShort", { n: p.visits_per_week }) : "") + '</td>' +
-        '<td class="num" dir="ltr"><input class="price-edit" data-plan="' + p.id + '" data-track="all_equipment" value="' + esc(ae) + '" inputmode="decimal" dir="ltr" aria-label="' + t("c1ThAe") + ' ' + esc(planName(p)) + '"></td>' +
-        '<td class="num" dir="ltr"><input class="price-edit" data-plan="' + p.id + '" data-track="weights_only" value="' + esc(wo) + '" inputmode="decimal" dir="ltr" aria-label="' + t("c1ThWo") + ' ' + esc(planName(p)) + '"></td>' +
-        '<td class="num" dir="ltr">' + (subs == null ? "—" : subs) + '</td>' +
-        '<td class="plan-badge-cell">' + (b ? '<button class="badge-chip' + (isPopChip ? ' popular' : '') + '" data-badge-plan="' + p.id + '"' + (isPopChip ? '' : ' style="background:' + esc(b.color) + '"') + '>' + esc(b.text) + '</button>' : '<button class="btn ghost small" data-badge-plan="' + p.id + '">—</button>') + (off ? '<span class="plan-badge-off">−' + off.discount_percent + '%</span>' : "") + '</td>' +
-        '<td><label class="switch"><input type="checkbox" data-vis-plan="' + p.id + '"' + (p.is_visible !== false ? " checked" : "") + '><span class="switch-ui"></span><span class="switch-lbl">' + (p.is_visible !== false ? t("c1Visible") : t("c1Hidden") ) + '</span></label></td>' +
-        '<td class="row-actions">' +
-        '<button class="btn ghost small" data-edit-plan="' + p.id + '">' + t("edit") + '</button>' +
-        '<button class="btn ghost small" data-dup-plan="' + p.id + '">' + t("c1Duplicate") + '</button>' +
-        '<button class="btn ghost small" data-hide-plan="' + p.id + '">' + (p.is_visible !== false ? t("c1Hide") : t("c1Show")) + '</button>' +
-        ((currentStaff && (currentStaff.preset === "owner" || currentStaff.role === "admin")) ? '<button class="btn ghost small" data-archive-plan="' + p.id + '">' + t("c1Archive") + '</button>' : "") +
-        '</td></tr>';
+      return '<tr class="reveal" data-plan-row="' + p.id + '" data-plan-detail="' + p.id + '">' +
+        '<td class="plan-cell"><span class="plan-cell-name"><span class="plan-cell-name-txt">' + esc(planName(p)) + '</span>' + (chipTxt ? '<span class="plan-best-chip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>' + esc(chipTxt) + '</span>' : "") + '</span><span class="plan-cell-meta">' + esc(planCellMeta(p)) + '</span></td>' +
+        (showAe ? '<td class="price-cell" dir="ltr" data-lbl="' + esc(t("c1ThAe")) + '">' + c1PriceBox(p, "all_equipment") + '</td>' : "") +
+        (showWo ? '<td class="price-cell" dir="ltr" data-lbl="' + esc(t("c1ThWo")) + '">' + c1PriceBox(p, "weights_only") + '</td>' : "") +
+        (showSubs ? '<td class="subs-cell" dir="ltr" data-lbl="' + esc(t("c1ThSubs")) + '">' + (subs == null ? "—" : subs) + '</td>' : "") +
+        '<td class="details-cell"><button class="plan-detail-btn" type="button">' + t("details") + ' <span class="arr" aria-hidden="true">›</span></button></td></tr>';
     }).join("") + '</tbody></table></div></div>';
 
   /* Price change log + revenue by plan */
@@ -8487,170 +9084,26 @@ function bindDashPlans(){
   document.querySelectorAll("[data-plan-vis]").forEach(function(b){
     b.addEventListener("click", function(){ c1PlanVis = b.getAttribute("data-plan-vis"); render(true); });
   });
-  /* In-place price edit: Enter or blur saves via staff_set_plan_price. */
-  document.querySelectorAll(".price-edit").forEach(function(inp){
-    const save = async function(){
-      const planId = inp.getAttribute("data-plan");
-      const track = inp.getAttribute("data-track");
-      const val = Number(inp.value);
-      const plan = dashPlans.find(function(x){ return x.id === planId; });
-      const oldVal = plan ? (track === "all_equipment" ? (plan.price_all_equipment != null ? plan.price_all_equipment : plan.price) : (plan.price_weights_only != null ? plan.price_weights_only : plan.price)) : null;
-      if (!(val >= 0) || val === oldVal) { inp.value = oldVal; return; }
-      inp.disabled = true;
-      const res = await sb.rpc("staff_set_plan_price", { p_plan_id: planId, p_track: track, p_price: val });
-      inp.disabled = false;
-      if (res.error) { toast("" + t("errPlanSavePrefix") + "" + res.error.message); inp.value = oldVal; return; }
-      const r = res.data || {};
-      if (!r.ok) { toast("" + t("errPlanSavePrefix") + "" + (r.reason || t("genericErr"))); inp.value = oldVal; return; }
-      if (plan) {
-        if (track === "all_equipment") { plan.price_all_equipment = val; plan.price = val; }
-        else plan.price_weights_only = val;
-      }
-      const tick = inp.parentElement.querySelector(".price-tick");
-      if (tick) tick.remove();
-      const s = document.createElement("span"); s.className = "price-tick"; s.textContent = " ✓";
-      inp.parentElement.appendChild(s);
-      setTimeout(function(){ if (s.isConnected) s.remove(); }, 1000);
-      c1PriceLogLoaded = false; loadC1PriceLog(); loadCatalog();
-    };
-    inp.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); save(); } if (e.key === "Escape") { render(true); } });
-    inp.addEventListener("blur", save);
-    inp.addEventListener("focus", function(){ inp.select(); });
-  });
-  /* Badge editor (small dialog, AR+EN + colour). */
-  document.querySelectorAll("[data-badge-plan]").forEach(function(b){
-    b.addEventListener("click", function(){
-      const p = dashPlans.find(function(x){ return x.id === b.getAttribute("data-badge-plan"); });
-      if (p) c1BadgeDialog(p);
-    });
-  });
-  /* Visibility switch + hide/show/archive/duplicate. */
-  document.querySelectorAll("[data-vis-plan]").forEach(function(cb){
-    cb.addEventListener("change", async function(){
-      const p = dashPlans.find(function(x){ return x.id === cb.getAttribute("data-vis-plan"); });
-      if (!p) return;
-      await c1SavePlanPartial(p, { p_is_visible: cb.checked });
-    });
-  });
-  document.querySelectorAll("[data-hide-plan]").forEach(function(b){
-    b.addEventListener("click", async function(){
-      const p = dashPlans.find(function(x){ return x.id === b.getAttribute("data-hide-plan"); });
-      if (!p) return;
-      await c1SavePlanPartial(p, { p_is_visible: p.is_visible === false });
-    });
-  });
-  document.querySelectorAll("[data-archive-plan]").forEach(function(b){
-    b.addEventListener("click", function(){
-      const p = dashPlans.find(function(x){ return x.id === b.getAttribute("data-archive-plan"); });
-      if (!p) return;
-      pgConfirm({
-        title: t("c1ArchiveTitle", { name: planName(p) }),
-        body: t("c1ArchiveBody"),
-        confirmLabel: t("c1Archive"),
-        danger: true,
-        onConfirm: async function(){
-          const res = await sb.rpc("staff_set_plan_active", { p_plan_id: p.id, p_active: false });
-          if (res.error) { toast("" + t("errPlanActivePrefix") + "" + res.error.message); return; }
-          toast(t("toastPlanStopped"));
-          dashPlansLoaded = false; loadDashPlans(); loadCatalog();
-        }
-      });
-    });
-  });
-  document.querySelectorAll("[data-dup-plan]").forEach(function(b){
-    b.addEventListener("click", function(){
-      const p = dashPlans.find(function(x){ return x.id === b.getAttribute("data-dup-plan"); });
-      if (!p) return;
-      dashPlanEdit = Object.assign({}, p, { id: null, name: p.name + " (copy)", name_en: (p.name_en || p.name) + " (copy)", slug: (p.slug || "plan") + "-copy", sort_order: (p.sort_order || 0) + 1 });
-      render(true);
-    });
-  });
-  document.querySelectorAll("[data-edit-plan]").forEach(function(b){
-    b.addEventListener("click", function(){
-      const p = dashPlans.find(function(x){ return x.id === b.getAttribute("data-edit-plan"); });
-      if (p) { dashPlanEdit = p; render(true); }
-    });
+  /* Fix pass #3 §4.13: row click opens the plan detail panel
+     (Worker B builds it). The التفاصيل button has no listener of its
+     own — its click bubbles to the row handler, so one click opens
+     exactly once. Entry point: openPlanDetail(planId).
+     The old row bindings were REMOVED in this pass (their
+     functionality moves into the detail panel): inline price
+     editing (.price-edit + staff_set_plan_price save), the badge
+     dialog trigger, the visibility switch, hide/show, archive,
+     duplicate and edit. The underlying functions c1SavePlanPartial()
+     and c1BadgeDialog() are still defined below for Worker B to reuse. */
+  document.querySelectorAll("[data-plan-detail]").forEach(function(tr){
+    tr.addEventListener("click", function(){ openPlanDetail(tr.getAttribute("data-plan-detail")); });
   });
   const np = $("#btnNewPlan");
-  if (np) np.addEventListener("click", function(){ dashPlanEdit = "new"; render(true); });
-  /* Plan form save (new + edit share the form). */
-  const cf = $("#planForm");
-  if (cf) cf.addEventListener("submit", async function(e){
-    e.preventDefault();
-    const btn = $("#btnSavePlan"); btn.disabled = true;
-    try {
-      const p = dashPlanEdit === "new" ? null : dashPlanEdit;
-      const name = $("#plName").value.trim();
-      const nameEn = $("#plNameEn").value.trim();
-      const priceAe = Number($("#plPriceAe").value);
-      const priceWo = Number($("#plPriceWo").value);
-      const duration = parseInt($("#plDuration").value, 10);
-      const sessionsRaw = $("#plSessions").value.trim();
-      const sessions = sessionsRaw === "" ? null : parseInt(sessionsRaw, 10);
-      const visitsRaw = $("#plVisitsWeek").value.trim();
-      const visitsWeek = visitsRaw === "" ? null : parseInt(visitsRaw, 10);
-      const features = $("#plFeatures").value.split("\n").map(function(s){ return s.trim(); }).filter(function(s){ return s.length > 0; });
-      const featuresEn = $("#plFeaturesEn").value.split("\n").map(function(s){ return s.trim(); }).filter(function(s){ return s.length > 0; });
-      const sortOrder = parseInt($("#plSort").value, 10) || 0;
-      const canFreeze = $("#plFreeze").checked;
-      const isPopular = $("#plPopular").checked;
-      const isVisible = $("#plVisible").checked;
-      const badgeText = $("#plBadgeText").value.trim();
-      const badgeTextEn = $("#plBadgeTextEn").value.trim();
-      const badgeColor = ($("#plBadgeColorHex").value || "").trim() || $("#plBadgeColor").value;
-      const slug = $("#plSlug").value.trim() || null;
-      const descAr = $("#plDescAr").value.trim();
-      const descEn = $("#plDescEn").value.trim();
-      const kind = $("#plDurationKind").value;
-      let photoPath = $("#plPhoto").value.trim() || null;
-      const optIds = Array.from(document.querySelectorAll(".plOpt:checked")).map(function(c){ return c.value; });
-      if (name.length < 2) { toast(t("errPlanName")); return; }
-      if (!(priceAe >= 0) || !(priceWo >= 0)) { toast(t("errPlanPrice")); return; }
-      if (!(duration > 0)) { toast(t("errPlanDuration")); return; }
-      if (sessions !== null && !(sessions > 0)) { toast(t("errPlanSessions")); return; }
-      const photoFile = $("#plPhotoFile") && $("#plPhotoFile").files ? $("#plPhotoFile").files[0] : null;
-      if (photoFile) {
-        try { photoPath = await uploadSitePhoto(photoFile, "plan-" + (slug || "plan")); }
-        catch (err) { toast("" + t("errPhotoUploadPrefix") + "" + err.message); return; }
-      }
-      const planParams = {
-        p_plan_id: p ? p.id : null, p_name: name, p_name_en: nameEn || null,
-        p_price: priceAe, p_duration_days: duration, p_sessions: sessions,
-        p_features: features, p_features_en: featuresEn, p_can_freeze: canFreeze,
-        p_is_popular: isPopular, p_sort_order: sortOrder,
-        p_badge_text: badgeText || null, p_badge_text_en: badgeTextEn || null, p_badge_color: badgeColor || null,
-        p_price_ae: priceAe, p_price_wo: priceWo, p_slug: slug,
-        p_desc_ar: descAr || null, p_desc_en: descEn || null,
-        p_duration_kind: kind, p_visits_per_week: visitsWeek,
-        p_inclusions_ar: features, p_inclusions_en: featuresEn,
-        p_photo_path: photoPath, p_is_visible: isVisible
-      };
-      const res = await sb.rpc("staff_save_plan", planParams);
-      if (res.error) { toast("" + t("errPlanSavePrefix") + "" + res.error.message); return; }
-      const r = res.data || {};
-      if (!r.ok) { toast("" + t("errPlanSavePrefix") + "" + (r.reason || t("genericErr"))); return; }
-      if (HAS_STAGE7) {
-        const savedId = r.plan_id || (p && p.id);
-        if (savedId) {
-          const oRes = await sb.rpc("staff_set_plan_options", { p_plan_id: savedId, p_option_ids: optIds });
-          if (!oRes.error) {
-            PLAN_OPTIONS = PLAN_OPTIONS.filter(function(j){ return j.plan_id !== savedId; })
-              .concat(optIds.map(function(id){ return { plan_id: savedId, option_id: id }; }));
-          }
-        }
-      }
-      toast(p ? t("toastPlanEdited") : t("toastPlanAdded"));
-      dashPlanEdit = null; dashPlansLoaded = false;
-      loadDashPlans(); loadCatalog();
-    } finally { btn.disabled = false; }
-  });
-  const bc = $("#plBadgeColor"), bh = $("#plBadgeColorHex");
-  if (bc && bh) {
-    bc.addEventListener("input", function(){ bh.value = bc.value; });
-    bh.addEventListener("input", function(){ if (/^#[0-9a-fA-F]{6}$/.test(bh.value.trim())) bc.value = bh.value.trim(); });
-  }
-  const cx = $("#btnCancelPlan");
-  if (cx) cx.addEventListener("click", function(){ dashPlanEdit = null; render(true); });
+  if (np) np.addEventListener("click", function(){ openPlanDetail("new"); });
+  /* Plan form save (new + edit share the form) — MOVED to the detail
+     panel (fix pass #3 §4.13): the form only ever exists inside the
+     panel now, and bindPlanDetailForm() binds its submit, cancel and
+     badge-colour sync. Nothing is bound here, so a render(true) while
+     the panel is open cannot double-bind the form. */
 }
 async function c1SavePlanPartial(p, changes){
   const params = {
@@ -8674,7 +9127,11 @@ async function c1SavePlanPartial(p, changes){
   const r = res.data || {};
   if (!r.ok) { toast("" + t("errPlanSavePrefix") + "" + (r.reason || t("genericErr"))); return false; }
   toast(t("toastSettingsSaved"));
-  dashPlansLoaded = false; loadDashPlans(); loadCatalog();
+  dashPlansLoaded = false;
+  /* Fix pass #3 §4.13: await the reload so callers (panel visibility
+     toggle, badge dialog) see the fresh plan object when this
+     resolves, instead of the stale pre-save copy. */
+  await loadDashPlans(); loadCatalog();
   return true;
 }
 function c1BadgeDialog(p){
@@ -8704,6 +9161,9 @@ function c1BadgeDialog(p){
     const bcv = (document.getElementById("c1BadgeColorHex").value || "").trim() || "#E11D2E";
     close();
     await c1SavePlanPartial(p, { p_badge_text: bt, p_badge_text_en: bte, p_badge_color: bcv });
+    /* Fix pass #3 §4.13: refresh the detail panel's badge chip in
+       place (c1SavePlanPartial has already reloaded dashPlans). */
+    refreshPlanDetailHead();
   });
 }
 
@@ -9001,6 +9461,7 @@ Object.assign(I18N.en, {
   c2RepAmount: "Amount",
   c2RepAll: "All tables",
   c2RepAllActions: "All actions",
+  c2ThActions: "Actions",
   c2RepHeadline: "This month at a glance",
   c2RepNote: "Revenue counts confirmed payments only. Refunds are separate rows and are not counted as revenue.",
   c2SetSave: "Save changes",
@@ -9334,6 +9795,7 @@ Object.assign(I18N.ar, {
   c2RepAmount: "المبلغ",
   c2RepAll: "كل الجداول",
   c2RepAllActions: "كل الإجراءات",
+  c2ThActions: "إجراءات",
   c2RepHeadline: "هذا الشهر في لمحة",
   c2RepNote: "الإيراد يحسب المدفوعات المؤكدة فقط. الاستردادات سطور منفصلة ولا تُحسب كإيراد.",
   c2SetSave: "حفظ التغييرات",
@@ -9785,7 +10247,7 @@ function c2PaymentsHtml(){
     ["pending", "confirmed", "paid", "rejected", "refunded", "void"].map(function(s){ return '<option value="' + s + '"' + (c2PayF.status === s ? " selected" : "") + '>' + esc(s) + '</option>'; }).join("") + '</select></label>' +
     '<button class="btn ghost small" id="c2PayCsv">' + t("c2PayExport") + '</button></div>';
   if (!rows.length) h += '<p class="muted mt">' + t("c2PayNoPayments") + '</p>';
-  else h += '<div class="c2-table-wrap"><table class="dash-table"><thead><tr><th>' + t("c2PayDate") + '</th><th>' + t("c2PayMember") + '</th><th>' + t("c2PayPlan") + '</th><th class="num">' + t("c2PayAmount") + '</th><th>' + t("c2PayMethod") + '</th><th>' + t("c2PayStaff") + '</th><th>' + t("c2PayReceiptNo") + '</th><th>' + t("c2PayStatus") + '</th><th></th></tr></thead><tbody>' +
+  else h += '<div class="c2-table-wrap"><table class="dash-table"><thead><tr><th>' + t("c2PayDate") + '</th><th>' + t("c2PayMember") + '</th><th>' + t("c2PayPlan") + '</th><th class="num">' + t("c2PayAmount") + '</th><th>' + t("c2PayMethod") + '</th><th>' + t("c2PayStaff") + '</th><th>' + t("c2PayReceiptNo") + '</th><th>' + t("c2PayStatus") + '</th><th>' + t("c2ThActions") + '</th></tr></thead><tbody>' +
     rows.map(c2PayRowHtml).join("") + '</tbody></table></div>';
   return h + '</div>';
 }
@@ -10259,7 +10721,7 @@ function c2SessionsHtml(){
     });
     h += '</div>';
   } else {
-    h += '<div class="panel mt"><div class="c2-table-wrap"><table class="dash-table"><thead><tr><th>' + t("c2SesDay") + '</th><th>' + t("c2SesTitleF") + '</th><th>' + t("c2SesCoach") + '</th><th>' + t("c2SesStart") + '</th><th>' + t("c2SesCapacity") + '</th><th></th></tr></thead><tbody>' +
+    h += '<div class="panel mt"><div class="c2-table-wrap"><table class="dash-table"><thead><tr><th>' + t("c2SesDay") + '</th><th>' + t("c2SesTitleF") + '</th><th>' + t("c2SesCoach") + '</th><th>' + t("c2SesStart") + '</th><th>' + t("c2SesCapacity") + '</th><th>' + t("c2ThActions") + '</th></tr></thead><tbody>' +
       c2SesRows.map(function(s){
         return '<tr class="reveal"><td>' + t("day" + Number(s.weekday)) + '</td><td><b>' + esc(dbText(s.title_ar, s.title_en)) + '</b></td><td>' + esc(c2SesCoachName(s.coach_id)) + '</td>' +
           '<td dir="ltr">' + esc(String(s.starts_at || "").slice(0, 5) + " – " + String(s.ends_at || "").slice(0, 5)) + '</td>' +
@@ -10393,7 +10855,7 @@ function c2CoachesHtml(){
       '</form></div>';
   }
   if (!c2CoachRows.length) h += '<div class="panel mt"><p class="muted">' + t("c2CoachEmpty") + '</p></div>';
-  else h += '<div class="panel mt"><div class="c2-table-wrap"><table class="dash-table"><thead><tr><th></th><th>' + t("c2CoachNameAr") + '</th><th>' + t("c2CoachDiscAr") + '</th><th>' + t("c2CoachYears") + '</th><th>' + t("c2CoachOrder") + '</th><th>' + t("c2CoachVisible") + '</th><th></th></tr></thead><tbody>' +
+  else h += '<div class="panel mt"><div class="c2-table-wrap"><table class="dash-table coaches-table"><thead><tr><th>' + t("c2CoachPhoto") + '</th><th>' + t("c2CoachNameAr") + '</th><th>' + t("c2CoachDiscAr") + '</th><th>' + t("c2CoachYears") + '</th><th>' + t("c2CoachOrder") + '</th><th>' + t("c2CoachVisible") + '</th><th>' + t("c2ThActions") + '</th></tr></thead><tbody>' +
     c2CoachRows.map(function(c){
       const photo = coachPhotoUrl(c, 0);
       return '<tr><td>' + (photo ? '<img src="' + esc(photo) + '" alt="" class="c2-thumb">' : '<span class="avatar-circle">' + esc((c.name_en || c.name_ar || "?").trim().charAt(0)) + '</span>') + '</td>' +
@@ -10669,7 +11131,7 @@ function c2AuditHtml(){
     '<label>' + t("c2RepAuditAction") + ' <select id="c2AuditActionF"><option value="">' + t("c2RepAllActions") + '</option>' +
     actions.map(function(x){ return '<option value="' + esc(x) + '"' + (c2AuditF.action === x ? " selected" : "") + '>' + esc(x) + '</option>'; }).join("") + '</select></label></div>';
   if (!rows.length) return h + '<p class="muted mt">' + t("c2RepEmpty") + '</p>';
-  h += '<div class="c2-table-wrap mt"><table class="dash-table"><thead><tr><th>' + t("c2RepAuditTime") + '</th><th>' + t("c2RepAuditActor") + '</th><th>' + t("c2RepAuditAction") + '</th><th>' + t("c2RepAuditTable") + '</th><th>' + t("c2RepAuditRow") + '</th><th></th></tr></thead><tbody>' +
+  h += '<div class="c2-table-wrap mt"><table class="dash-table"><thead><tr><th>' + t("c2RepAuditTime") + '</th><th>' + t("c2RepAuditActor") + '</th><th>' + t("c2RepAuditAction") + '</th><th>' + t("c2RepAuditTable") + '</th><th>' + t("c2RepAuditRow") + '</th><th>' + t("details") + '</th></tr></thead><tbody>' +
     rows.slice(0, 100).map(function(r){
       const before = r.before ? JSON.stringify(r.before).slice(0, 120) : "";
       const after = r.after ? JSON.stringify(r.after).slice(0, 120) : "";
@@ -11257,7 +11719,7 @@ function c2StaffHtml(){
       '</form></div>';
   }
   if (!c2StaffRows.length) h += '<div class="panel mt"><p class="muted">' + t("c2StaffEmpty") + '</p></div>';
-  else h += '<div class="panel mt"><div class="c2-table-wrap"><table class="dash-table"><thead><tr><th>' + t("c2StaffName") + '</th><th>' + t("c2StaffUsername") + '</th><th>' + t("c2StaffPresetName") + '</th><th>' + t("c2StaffStatus") + '</th><th>' + t("c2StaffLastSignIn") + '</th><th></th></tr></thead><tbody>' +
+  else h += '<div class="panel mt"><div class="c2-table-wrap"><table class="dash-table"><thead><tr><th>' + t("c2StaffName") + '</th><th>' + t("c2StaffUsername") + '</th><th>' + t("c2StaffPresetName") + '</th><th>' + t("c2StaffStatus") + '</th><th>' + t("c2StaffLastSignIn") + '</th><th>' + t("c2ThActions") + '</th></tr></thead><tbody>' +
     c2StaffRows.map(function(s){
       const isSelf = currentUser && s.id === currentUser.id;
       return '<tr><td><b>' + esc(s.full_name || "—") + '</b><br><span class="muted">' + esc(s.email || "") + ' ' + esc(s.phone || "") + '</span></td>' +
@@ -11702,13 +12164,32 @@ function positionDashNavBar(){
   ind.classList.add("on");
 }
 </script>
+<script>/* JsBarcode 3.0.1 (CODE128) — embedded inline, no CDN. The old jsdelivr dist/ URL 404s. */
+!function(t){function e(r){if(n[r])return n[r].exports;var i=n[r]={i:r,l:!1,exports:{}};return t[r].call(i.exports,i,i.exports,e),i.l=!0,i.exports}var n={};return e.m=t,e.c=n,e.p="",e(e.s=11)}([function(t,e){"use strict";function n(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function r(t,e){for(var n=0;e>n;n++)t="0"+t;return t}Object.defineProperty(e,"__esModule",{value:!0});var i=function(){function t(e){n(this,t),this.string=e}return t.prototype.encode=function(){for(var t="110",e=0;e<this.string.length;e++){var n=parseInt(this.string[e]),i=n.toString(2);i=r(i,4-i.length);for(var o=0;o<i.length;o++)t+="0"==i[o]?"100":"110"}return t+="1001",{data:t,text:this.string}},t.prototype.valid=function(){return-1!==this.string.search(/^[0-9]+$/)},t}();e["default"]=i},function(t,e){"use strict";function n(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var r=function(){function t(e){n(this,t),this.bytes=[];for(var r=0;r<e.length;++r)this.bytes.push(e.charCodeAt(r));this.string=e.substring(1),this.encodings=[740,644,638,176,164,100,224,220,124,608,604,572,436,244,230,484,260,254,650,628,614,764,652,902,868,836,830,892,844,842,752,734,590,304,112,94,416,128,122,672,576,570,464,422,134,496,478,142,910,678,582,768,762,774,880,862,814,896,890,818,914,602,930,328,292,200,158,68,62,424,412,232,218,76,74,554,616,978,556,146,340,212,182,508,268,266,956,940,938,758,782,974,400,310,118,512,506,960,954,502,518,886,966,668,680,692,5379]}return t.prototype.encode=function(){var t,e=this.bytes,n=e.shift()-105;return 103===n?t=this.nextA(e,1):104===n?t=this.nextB(e,1):105===n&&(t=this.nextC(e,1)),{text:this.string.replace(/[^\x20-\x7E]/g,""),data:this.getEncoding(n)+t.result+this.getEncoding((t.checksum+n)%103)+this.getEncoding(106)}},t.prototype.getEncoding=function(t){return this.encodings[t]?(this.encodings[t]+1e3).toString(2):""},t.prototype.valid=function(){return-1!==this.string.search(/^[\x00-\x7F\xC8-\xD3]+$/)},t.prototype.nextA=function(t,e){if(t.length<=0)return{result:"",checksum:0};var n,r;if(t[0]>=200)r=t[0]-105,t.shift(),99===r?n=this.nextC(t,e+1):100===r?n=this.nextB(t,e+1):98===r?(t[0]=t[0]>95?t[0]-96:t[0],n=this.nextA(t,e+1)):n=this.nextA(t,e+1);else{var i=t[0];r=32>i?i+64:i-32,t.shift(),n=this.nextA(t,e+1)}var o=this.getEncoding(r),s=r*e;return{result:o+n.result,checksum:s+n.checksum}},t.prototype.nextB=function(t,e){if(t.length<=0)return{result:"",checksum:0};var n,r;t[0]>=200?(r=t[0]-105,t.shift(),99===r?n=this.nextC(t,e+1):101===r?n=this.nextA(t,e+1):98===r?(t[0]=t[0]<32?t[0]+96:t[0],n=this.nextB(t,e+1)):n=this.nextB(t,e+1)):(r=t[0]-32,t.shift(),n=this.nextB(t,e+1));var i=this.getEncoding(r),o=r*e;return{result:i+n.result,checksum:o+n.checksum}},t.prototype.nextC=function(t,e){if(t.length<=0)return{result:"",checksum:0};var n,r;t[0]>=200?(r=t[0]-105,t.shift(),n=100===r?this.nextB(t,e+1):101===r?this.nextA(t,e+1):this.nextC(t,e+1)):(r=10*(t[0]-48)+t[1]-48,t.shift(),t.shift(),n=this.nextC(t,e+1));var i=this.getEncoding(r),o=r*e;return{result:i+n.result,checksum:o+n.checksum}},t}();e["default"]=r},function(t,e){"use strict";function n(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var r=function(){function t(){n(this,t),this.startBin="101",this.endBin="101",this.middleBin="01010",this.Lbinary=["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"],this.Gbinary=["0100111","0110011","0011011","0100001","0011101","0111001","0000101","0010001","0001001","0010111"],this.Rbinary=["1110010","1100110","1101100","1000010","1011100","1001110","1010000","1000100","1001000","1110100"]}return t.prototype.encode=function(t,e,n){var r="";n=n||"";for(var i=0;i<t.length;i++)"L"==e[i]?r+=this.Lbinary[t[i]]:"G"==e[i]?r+=this.Gbinary[t[i]]:"R"==e[i]&&(r+=this.Rbinary[t[i]]),i<t.length-1&&(r+=n);return r},t}();e["default"]=r},function(t,e){"use strict";function n(t){for(var e=0,n=0;n<t.length;n++){var r=parseInt(t[n]);e+=(n+t.length)%2===0?r:2*r%10+Math.floor(2*r/10)}return(10-e%10)%10}function r(t){for(var e=0,n=[2,3,4,5,6,7],r=0;r<t.length;r++){var i=parseInt(t[t.length-1-r]);e+=n[r%n.length]*i}return(11-e%11)%11}Object.defineProperty(e,"__esModule",{value:!0}),e.mod10=n,e.mod11=r},function(t,e){"use strict";function n(t,e){var n,r={};for(n in t)t.hasOwnProperty(n)&&(r[n]=t[n]);for(n in e)e.hasOwnProperty(n)&&"undefined"!=typeof e[n]&&(r[n]=e[n]);return r}Object.defineProperty(e,"__esModule",{value:!0}),e["default"]=n},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var o=n(2),s=r(o),a=function(){function t(e,n){i(this,t),-1!==e.search(/^[0-9]{12}$/)?this.string=e+this.checksum(e):this.string=e,this.structure=["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"],n.fontSize>10*n.width?this.fontSize=10*n.width:this.fontSize=n.fontSize,this.guardHeight=n.height+this.fontSize/2+n.textMargin}return t.prototype.valid=function(){return-1!==this.string.search(/^[0-9]{13}$/)&&this.string[12]==this.checksum(this.string)},t.prototype.encode=function(){var t=new s["default"],e=[],n=this.structure[this.string[0]],r=this.string.substr(1,6),i=this.string.substr(7,6);return e.push({data:"000000000000",text:this.string[0],options:{textAlign:"left",fontSize:this.fontSize}}),e.push({data:"101",options:{height:this.guardHeight}}),e.push({data:t.encode(r,n),text:r,options:{fontSize:this.fontSize}}),e.push({data:"01010",options:{height:this.guardHeight}}),e.push({data:t.encode(i,"RRRRRR"),text:i,options:{fontSize:this.fontSize}}),e.push({data:"101",options:{height:this.guardHeight}}),e},t.prototype.checksum=function(t){var e,n=0;for(e=0;12>e;e+=2)n+=parseInt(t[e]);for(e=1;12>e;e+=2)n+=3*parseInt(t[e]);return(10-n%10)%10},t}();e["default"]=a},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}Object.defineProperty(e,"__esModule",{value:!0});var i=n(17),o=r(i),s=n(16),a=n(22),u=n(25),f=r(u),c=n(24),l=r(c),h=n(30),d=n(31),p=r(d),g=n(23),y=r(g);e["default"]={CODE39:o["default"],CODE128:s.CODE128,CODE128A:s.CODE128A,CODE128B:s.CODE128B,CODE128C:s.CODE128C,EAN13:a.EAN13,EAN8:a.EAN8,EAN5:a.EAN5,EAN2:a.EAN2,UPC:a.UPC,ITF14:f["default"],ITF:l["default"],MSI:h.MSI,MSI10:h.MSI10,MSI11:h.MSI11,MSI1010:h.MSI1010,MSI1110:h.MSI1110,pharmacode:p["default"],GenericBarcode:y["default"]}},function(t,e){"use strict";function n(t){return t.marginTop=t.marginTop||t.margin,t.marginBottom=t.marginBottom||t.margin,t.marginRight=t.marginRight||t.margin,t.marginLeft=t.marginLeft||t.margin,t}Object.defineProperty(e,"__esModule",{value:!0}),e["default"]=n},function(t,e){"use strict";function n(t){function e(t){if(Array.isArray(t))for(var r=0;r<t.length;r++)e(t[r]);else t.text=t.text||"",t.data=t.data||"",n.push(t)}var n=[];return e(t),n}Object.defineProperty(e,"__esModule",{value:!0}),e["default"]=n},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e,n){if(!t.getContext)throw new Error("The browser does not support canvas.");o(t,n,e);for(var r=0;r<e.length;r++){var i=(0,l["default"])(n,e[r].options);s(t,i,e[r]),a(t,i,e[r]),u(t,e[r])}f(t)}function o(t,e,n){var r=t.getContext("2d");r.save();for(var i=0,o=0,s=0;s<n.length;s++){var a=(0,l["default"])(a,n[s].options);r.font=a.fontOptions+" "+a.fontSize+"px "+a.font;var u=r.measureText(n[s].text).width,f=n[s].data.length*a.width;n[s].width=Math.ceil(Math.max(u,f));var c=a.height+(a.displayValue&&n[s].text.length>0?a.fontSize:0)+a.textMargin+a.marginTop+a.marginBottom,h=0;a.displayValue&&u>f&&("center"==a.textAlign?h=Math.floor((u-f)/2):"left"==a.textAlign?h=0:"right"==a.textAlign&&(h=Math.floor(u-f))),n[s].barcodePadding=h,c>o&&(o=c),i+=n[s].width}t.width=i+e.marginLeft+e.marginRight,t.height=o,r.clearRect(0,0,t.width,t.height),e.background&&(r.fillStyle=e.background,r.fillRect(0,0,t.width,t.height)),r.translate(e.marginLeft,0)}function s(t,e,n){var r,i,o=t.getContext("2d"),s=n.data;r="top"==e.textPosition?e.marginTop+e.fontSize+e.textMargin:e.marginTop,i=e.height,o.fillStyle=e.lineColor;for(var a=0;a<s.length;a++){var u=a*e.width+n.barcodePadding;"1"===s[a]?o.fillRect(u,r,e.width,e.height):s[a]&&o.fillRect(u,r,e.width,e.height*s[a])}}function a(t,e,n){var r=t.getContext("2d"),i=e.fontOptions+" "+e.fontSize+"px "+e.font;if(e.displayValue){var o,s;s="top"==e.textPosition?e.marginTop+e.fontSize-e.textMargin:e.height+e.textMargin+e.marginTop+e.fontSize,r.font=i,"left"==e.textAlign||n.barcodePadding>0?(o=0,r.textAlign="left"):"right"==e.textAlign?(o=n.width-1,r.textAlign="right"):(o=n.width/2,r.textAlign="center"),r.fillText(n.text,o,s)}}function u(t,e){var n=t.getContext("2d");n.translate(e.width,0)}function f(t){var e=t.getContext("2d");e.restore()}Object.defineProperty(e,"__esModule",{value:!0});var c=n(4),l=r(c);e["default"]=i},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e,n){var r=n.marginLeft;o(t,n,e);for(var i=0;i<e.length;i++){var u=(0,d["default"])(n,e[i].options),l=f(r,u.marginTop,t);c(l,u,e[i]),s(l,u,e[i]),a(l,u,e[i]),r+=e[i].width}}function o(t,e,n){for(;t.firstChild;)t.removeChild(t.firstChild);for(var r=0,i=0,o=0;o<n.length;o++){var s=(0,d["default"])(s,n[o].options),a=u(n[o].text,t,s),f=n[o].data.length*s.width;n[o].width=Math.ceil(Math.max(a,f));var c=s.height+(s.displayValue&&n[o].text.length>0?s.fontSize:0)+s.textMargin+s.marginTop+s.marginBottom,l=0;s.displayValue&&a>f&&("center"==s.textAlign?l=Math.floor((a-f)/2):"left"==s.textAlign?l=0:"right"==s.textAlign&&(l=Math.floor(a-f))),n[o].barcodePadding=l,c>i&&(i=c),r+=n[o].width}var h=r+e.marginLeft+e.marginRight,p=i;t.setAttribute("width",h+"px"),t.setAttribute("height",p+"px"),t.setAttribute("x","0px"),t.setAttribute("y","0px"),t.setAttribute("viewBox","0 0 "+h+" "+p),t.style.transform="translate(0,0)",e.background&&(t.style.background=e.background)}function s(t,e,n){var r,i,o=n.data;r="top"==e.textPosition?e.fontSize+e.textMargin:0,i=e.height;for(var s=0,a=0;a<o.length;a++){var u=a*e.width+n.barcodePadding;"1"===o[a]?s++:s>0&&(l(u-e.width*s,r,e.width*s,e.height,t),s=0)}s>0&&l(u-e.width*(s-1),r,e.width*s,e.height,t)}function a(t,e,n){var r=document.createElementNS(p,"text");if(e.displayValue){var i,o;r.setAttribute("style","font:"+e.fontOptions+" "+e.fontSize+"px "+e.font),o="top"==e.textPosition?e.fontSize-e.textMargin:e.height+e.textMargin+e.fontSize,"left"==e.textAlign||n.barcodePadding>0?(i=0,r.setAttribute("text-anchor","start")):"right"==e.textAlign?(i=n.width-1,r.setAttribute("text-anchor","end")):(i=n.width/2,r.setAttribute("text-anchor","middle")),r.setAttribute("x",i),r.setAttribute("y",o),r.appendChild(document.createTextNode(n.text)),t.appendChild(r)}}function u(t,e,n){var r=document.createElement("canvas").getContext("2d");r.font=n.fontOptions+" "+n.fontSize+"px "+n.font;var i=r.measureText(t).width;return i}function f(t,e,n){var r=document.createElementNS(p,"g");return r.setAttribute("transform","translate("+t+", "+e+")"),n.appendChild(r),r}function c(t,e,n){t.setAttribute("style","fill:"+e.lineColor+";")}function l(t,e,n,r,i){var o=document.createElementNS(p,"rect");o.setAttribute("x",t),o.setAttribute("y",e),o.setAttribute("width",n),o.setAttribute("height",r),i.appendChild(o)}Object.defineProperty(e,"__esModule",{value:!0});var h=n(4),d=r(h);e["default"]=i;var p="http://www.w3.org/2000/svg"},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){_.prototype[e]=_.prototype[e.toUpperCase()]=_.prototype[e.toLowerCase()]=function(n,r){var i=(0,p["default"])(this._options,r),o=t[e],s=new o(n,i);if(!s.valid()){if(this._options.valid===C.valid)throw new Error('"'+n+'" is not a valid input for '+e);this._options.valid(!1)}var a=s.encode();a=(0,y["default"])(a);for(var u=0;u<a.length;u++)a[u].options=(0,p["default"])(i,a[u].options);return this._encodings.push(a),this}}function o(){return u["default"].CODE128?"CODE128":Object.keys(u["default"])[0]}function s(t){if("string"==typeof t)return t=document.querySelector(t),s(t);if("undefined"!=typeof HTMLCanvasElement&&t instanceof HTMLImageElement){var e=document.createElement("canvas");return{element:e,renderer:"canvas",afterRender:function(){t.setAttribute("src",e.toDataURL())}}}if("undefined"!=typeof SVGElement&&t instanceof SVGElement)return{element:t,renderer:"svg"};if(t.getContext)return{element:t,renderer:"canvas"};throw new Error("Not supported type to render on.")}var a=n(6),u=r(a),f=n(9),c=r(f),l=n(10),h=r(l),d=n(4),p=r(d),g=n(8),y=r(g),v=n(7),b=r(v),x={canvas:c["default"],svg:h["default"]},_=function(){},m=function(t,e,n){var r=new _;if("undefined"==typeof t)throw Error("No element to render on was provided.");return r._renderProperties=s(t),r._encodings=[],r._options=C,"undefined"!=typeof e&&(n=n||{},n.format||(n.format=o()),r.options(n),r[n.format](e,n),r.render()),r};m.getModule=function(t){return u["default"][t]};for(var w in u["default"])u["default"].hasOwnProperty(w)&&i(u["default"],w);_.prototype.options=function(t){return this._options=(0,p["default"])(this._options,t),this},_.prototype.blank=function(t){var e="0".repeat(t);return this._encodings.push({data:e}),this},_.prototype.render=function(){for(var t=x[this._renderProperties.renderer],e=(0,y["default"])(this._encodings),n=0;n<e.length;n++)e[n].options=(0,p["default"])(this._options,e[n].options),(0,b["default"])(e[n].options);return(0,b["default"])(this._options),t(this._renderProperties.element,e,this._options),this._renderProperties.afterRender&&this._renderProperties.afterRender(),this._options.valid(!0),this},"undefined"!=typeof window&&(window.JsBarcode=m),"undefined"!=typeof jQuery&&(jQuery.fn.JsBarcode=function(t,e){return m(this.get(0),t,e)}),t.exports=m;var C={width:2,height:100,format:"auto",displayValue:!0,fontOptions:"",font:"monospace",textAlign:"center",textPosition:"bottom",textMargin:2,fontSize:20,background:"#ffffff",lineColor:"#000000",margin:10,marginTop:void 0,marginBottom:void 0,marginLeft:void 0,marginRight:void 0,valid:function(t){}}},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function s(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}Object.defineProperty(e,"__esModule",{value:!0});var a=n(1),u=r(a),f=function(t){function e(n){return i(this,e),o(this,t.call(this,String.fromCharCode(208)+n))}return s(e,t),e.prototype.valid=function(){return-1!==this.string.search(/^[\x00-\x5F\xC8-\xCF]+$/)},e}(u["default"]);e["default"]=f},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function s(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}Object.defineProperty(e,"__esModule",{value:!0});var a=n(1),u=r(a),f=function(t){function e(n){return i(this,e),o(this,t.call(this,String.fromCharCode(209)+n))}return s(e,t),e.prototype.valid=function(){return-1!==this.string.search(/^[\x20-\x7F\xC8-\xCF]+$/)},e}(u["default"]);e["default"]=f},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function s(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}Object.defineProperty(e,"__esModule",{value:!0});var a=n(1),u=r(a),f=function(t){function e(n){return i(this,e),o(this,t.call(this,String.fromCharCode(210)+n))}return s(e,t),e.prototype.valid=function(){return-1!==this.string.search(/^(\xCF*[0-9]{2}\xCF*)+$/)},e}(u["default"]);e["default"]=f},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function s(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}function a(t){var e,n=t.match(/^[\x00-\x5F\xC8-\xCF]*/)[0].length,r=t.match(/^[\x20-\x7F\xC8-\xCF]*/)[0].length,i=t.match(/^(\xCF*[0-9]{2}\xCF*)*/)[0].length;return e=i>=2?String.fromCharCode(210)+c(t):n>r?String.fromCharCode(208)+u(t):String.fromCharCode(209)+f(t),e=e.replace(/[\xCD\xCE]([^])[\xCD\xCE]/,function(t,e){return String.fromCharCode(203)+e})}function u(t){var e=t.match(/^([\x00-\x5F\xC8-\xCF]+?)(([0-9]{2}){2,})([^0-9]|$)/);if(e)return e[1]+String.fromCharCode(204)+c(t.substring(e[1].length));var n=t.match(/^[\x00-\x5F\xC8-\xCF]+/);return n[0].length===t.length?t:n[0]+String.fromCharCode(205)+f(t.substring(n[0].length))}function f(t){var e=t.match(/^([\x20-\x7F\xC8-\xCF]+?)(([0-9]{2}){2,})([^0-9]|$)/);if(e)return e[1]+String.fromCharCode(204)+c(t.substring(e[1].length));var n=t.match(/^[\x20-\x7F\xC8-\xCF]+/);return n[0].length===t.length?t:n[0]+String.fromCharCode(206)+u(t.substring(n[0].length))}function c(t){var e=t.match(/^(\xCF*[0-9]{2}\xCF*)+/)[0],n=e.length;if(n===t.length)return t;t=t.substring(n);var r=t.match(/^[\x00-\x5F\xC8-\xCF]*/)[0].length,i=t.match(/^[\x20-\x7F\xC8-\xCF]*/)[0].length;return r>=i?e+String.fromCharCode(206)+u(t):e+String.fromCharCode(205)+f(t)}Object.defineProperty(e,"__esModule",{value:!0});var l=n(1),h=r(l),d=function(t){function e(n){i(this,e);var r=o(this,t.call(this,n));if(-1!==n.search(/^[\x00-\x7F\xC8-\xD3]+$/))var r=o(this,t.call(this,a(n)));else var r=o(this,t.call(this,n));return o(r)}return s(e,t),e}(h["default"]);e["default"]=d},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}Object.defineProperty(e,"__esModule",{value:!0}),e.CODE128C=e.CODE128B=e.CODE128A=e.CODE128=void 0;var i=n(15),o=r(i),s=n(12),a=r(s),u=n(13),f=r(u),c=n(14),l=r(c);e.CODE128=o["default"],e.CODE128A=a["default"],e.CODE128B=f["default"],e.CODE128C=l["default"]},function(t,e){"use strict";function n(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var r=function(){function t(e){n(this,t),this.string=e.toUpperCase(),this.encodings={0:20957,1:29783,2:23639,3:30485,4:20951,5:29813,6:23669,7:20855,8:29789,9:23645,A:29975,B:23831,C:30533,D:22295,E:30149,F:24005,G:21623,H:29981,I:23837,J:22301,K:30023,L:23879,M:30545,N:22343,O:30161,P:24017,Q:21959,R:30065,S:23921,T:22385,U:29015,V:18263,W:29141,X:17879,Y:29045,Z:18293,"-":17783,".":29021," ":18269,$:17477,"/":17489,"+":17681,"%":20753,"*":35770}}return t.prototype.getEncoding=function(t){return this.encodings[t].toString(2)},t.prototype.encode=function(){for(var t=this.getEncoding("*"),e=0;e<this.string.length;e++)t+=this.getEncoding(this.string[e])+"0";return t+=this.getEncoding("*"),{data:t,text:this.string}},t.prototype.valid=function(){return-1!==this.string.search(/^[0-9A-Z\-\.\ \$\/\+\%]+$/)},t}();e["default"]=r},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var o=n(2),s=r(o),a=function(){function t(e){i(this,t),this.string=e,this.structure=["LL","LG","GL","GG"]}return t.prototype.valid=function(){return-1!==this.string.search(/^[0-9]{2}$/)},t.prototype.encode=function(){var t=new s["default"],e=this.structure[parseInt(this.string)%4],n="1011";return n+=t.encode(this.string,e,"01"),{data:n,text:this.string}},t}();e["default"]=a},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var o=n(2),s=r(o),a=function(){function t(e){i(this,t),this.string=e,this.structure=["GGLLL","GLGLL","GLLGL","GLLLG","LGGLL","LLGGL","LLLGG","LGLGL","LGLLG","LLGLG"]}return t.prototype.valid=function(){return-1!==this.string.search(/^[0-9]{5}$/)},t.prototype.encode=function(){var t=new s["default"],e=this.checksum(),n="1011";return n+=t.encode(this.string,this.structure[e],"01"),{data:n,text:this.string}},t.prototype.checksum=function(){var t=0;return t+=3*parseInt(this.string[0]),t+=9*parseInt(this.string[1]),t+=3*parseInt(this.string[2]),t+=9*parseInt(this.string[3]),t+=3*parseInt(this.string[4]),t%10},t}();e["default"]=a},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var o=n(2),s=r(o),a=function(){function t(e){i(this,t),-1!==e.search(/^[0-9]{7}$/)?this.string=e+this.checksum(e):this.string=e}return t.prototype.valid=function(){return-1!==this.string.search(/^[0-9]{8}$/)&&this.string[7]==this.checksum(this.string)},t.prototype.encode=function(){var t=new s["default"],e="",n=this.string.substr(0,4),r=this.string.substr(4,4);return e+=t.startBin,e+=t.encode(n,"LLLL"),e+=t.middleBin,e+=t.encode(r,"RRRR"),e+=t.endBin,{data:e,text:this.string}},t.prototype.checksum=function(t){var e,n=0;for(e=0;7>e;e+=2)n+=3*parseInt(t[e]);for(e=1;7>e;e+=2)n+=parseInt(t[e]);return(10-n%10)%10},t}();e["default"]=a},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function s(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}Object.defineProperty(e,"__esModule",{value:!0});var a=n(5),u=r(a),f=function(t){function e(n,r){return i(this,e),o(this,t.call(this,"0"+n,r))}return s(e,t),e}(u["default"]);e["default"]=f},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}Object.defineProperty(e,"__esModule",{value:!0}),e.UPC=e.EAN2=e.EAN5=e.EAN8=e.EAN13=void 0;var i=n(5),o=r(i),s=n(20),a=r(s),u=n(19),f=r(u),c=n(18),l=r(c),h=n(21),d=r(h);e.EAN13=o["default"],e.EAN8=a["default"],e.EAN5=f["default"],e.EAN2=l["default"],e.UPC=d["default"]},function(t,e){"use strict";function n(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var r=function(){function t(e){n(this,t),this.string=e}return t.prototype.encode=function(){return{data:"10101010101010101010101010101010101010101",text:this.string}},t.prototype.valid=function(){return!0},t}();e["default"]=r},function(t,e){"use strict";function n(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var r=function(){function t(e){n(this,t),this.string=e,this.binaryRepresentation={0:"00110",1:"10001",2:"01001",3:"11000",4:"00101",5:"10100",6:"01100",7:"00011",8:"10010",9:"01010"}}return t.prototype.valid=function(){return-1!==this.string.search(/^([0-9]{2})+$/)},t.prototype.encode=function(){for(var t="1010",e=0;e<this.string.length;e+=2)t+=this.calculatePair(this.string.substr(e,2));return t+="11101",{data:t,text:this.string}},t.prototype.calculatePair=function(t){for(var e="",n=this.binaryRepresentation[t[0]],r=this.binaryRepresentation[t[1]],i=0;5>i;i++)e+="1"==n[i]?"111":"1",e+="1"==r[i]?"000":"0";return e},t}();e["default"]=r},function(t,e){"use strict";function n(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var r=function(){function t(e){n(this,t),this.string=e,-1!==e.search(/^[0-9]{13}$/)&&(this.string+=this.checksum(e)),this.binaryRepresentation={0:"00110",1:"10001",2:"01001",3:"11000",4:"00101",5:"10100",6:"01100",7:"00011",8:"10010",9:"01010"}}return t.prototype.valid=function(){return-1!==this.string.search(/^[0-9]{14}$/)&&this.string[13]==this.checksum()},t.prototype.encode=function(){for(var t="1010",e=0;14>e;e+=2)t+=this.calculatePair(this.string.substr(e,2));return t+="11101",{data:t,text:this.string}},t.prototype.calculatePair=function(t){for(var e="",n=this.binaryRepresentation[t[0]],r=this.binaryRepresentation[t[1]],i=0;5>i;i++)e+="1"==n[i]?"111":"1",e+="1"==r[i]?"000":"0";return e},t.prototype.checksum=function(){for(var t=0,e=0;13>e;e++)t+=parseInt(this.string[e])*(3-e%2*2);return 10-t%10},t}();e["default"]=r},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function s(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}Object.defineProperty(e,"__esModule",{value:!0});var a=n(0),u=r(a),f=n(3),c=function(t){function e(n){i(this,e);var r=o(this,t.call(this,n));return r.string+=(0,f.mod10)(r.string),r}return s(e,t),e}(u["default"]);e["default"]=c},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function s(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}Object.defineProperty(e,"__esModule",{value:!0});var a=n(0),u=r(a),f=n(3),c=function(t){function e(n){i(this,e);var r=o(this,t.call(this,n));return r.string+=(0,f.mod10)(r.string),r.string+=(0,f.mod10)(r.string),r}return s(e,t),e}(u["default"]);e["default"]=c},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function s(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}Object.defineProperty(e,"__esModule",{value:!0});var a=n(0),u=r(a),f=n(3),c=function(t){function e(n){i(this,e);var r=o(this,t.call(this,n));return r.string+=(0,f.mod11)(r.string),r}return s(e,t),e}(u["default"]);e["default"]=c},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}function i(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function s(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}Object.defineProperty(e,"__esModule",{value:!0});var a=n(0),u=r(a),f=n(3),c=function(t){function e(n){i(this,e);var r=o(this,t.call(this,n));return r.string+=(0,f.mod11)(r.string),r.string+=(0,f.mod10)(r.string),r}return s(e,t),e}(u["default"]);e["default"]=c},function(t,e,n){"use strict";function r(t){return t&&t.__esModule?t:{"default":t}}Object.defineProperty(e,"__esModule",{value:!0}),e.MSI1110=e.MSI1010=e.MSI11=e.MSI10=e.MSI=void 0;var i=n(0),o=r(i),s=n(26),a=r(s),u=n(28),f=r(u),c=n(27),l=r(c),h=n(29),d=r(h);e.MSI=o["default"],e.MSI10=a["default"],e.MSI11=f["default"],e.MSI1010=l["default"],e.MSI1110=d["default"]},function(t,e){"use strict";function n(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}Object.defineProperty(e,"__esModule",{value:!0});var r=function(){function t(e){n(this,t),this.number=parseInt(e,10)}return t.prototype.encode=function(){for(var t=this.number,e="";!isNaN(t)&&0!=t;)t%2===0?(e="11100"+e,t=(t-2)/2):(e="100"+e,t=(t-1)/2);return e=e.slice(0,-2),{data:e,text:this.number+""}},t.prototype.valid=function(){return this.number>=3&&this.number<=131070},t}();e["default"]=r}]);
+</script>
 <script>
 /* ---------------- Init ---------------- */
+/* Fix pass #3: FIRST PAINT FIRST. The old init() awaited loadCatalog()
+   + loadPublicData() (+ getSession / loadAccount / loadStaff when signed
+   in) — up to ~18 sequential Supabase round-trips — before the first
+   render(), so the page sat empty for 3–4 s on a slow connection.
+   Now the shell renders immediately from local data (hero + skeletons)
+   and everything network-bound runs in bootData() in the background;
+   each loader re-renders when its data arrives. Member/staff routes
+   still wait for the session check first, so a signed-in member never
+   flashes a "you need to log in" card on refresh. */
 (async function init(){
   document.body.classList.add("loaded");
   try { history.scrollRestoration = "manual"; } catch (e) {}
   bindToggles();
   applyLang(LANG, false, false);
+  var _h0 = location.hash || "#/";
+  var _gated = /^#\/(account|barcode|inbox|settings|reception|dashboard)/.test(_h0);
+  if (!_gated) render();
+  bootData();
+})();
+async function bootData(){
+  await SB_READY;
   await loadCatalog();
   await loadPublicData();
   if (sb) {
@@ -11736,8 +12217,10 @@ function positionDashNavBar(){
       render();
     });
   }
-  render();
-})();
+  /* keepScroll: the shell already painted — swap in live data without
+     replaying the route entrance animation or jumping the scroll. */
+  render(true);
+}
 </script>
 </body>
 </html>
